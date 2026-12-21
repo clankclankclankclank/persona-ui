@@ -1,0 +1,242 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "persona-ui",
+  "homepage": "https://clankclankclankclank.github.io/persona-ui/",
+  "items": [
+    {
+      "name": "persona-base",
+      "type": "registry:block",
+      "title": "Base",
+      "description": "Colours, fonts, the magpie and the class helper every component shares.",
+      "dependencies": [
+        "@fontsource/abril-fatface",
+        "@fontsource/alfa-slab-one",
+        "@fontsource/anton",
+        "@fontsource/bowlby-one",
+        "@fontsource/sofia-sans-condensed"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/persona.css",
+          "type": "registry:file",
+          "target": "@components/persona/persona.css"
+        },
+        {
+          "path": "registry/persona/cx.ts",
+          "type": "registry:file",
+          "target": "@components/persona/cx.ts"
+        },
+        {
+          "path": "registry/persona/magpie.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/magpie.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-ransom-text",
+      "type": "registry:block",
+      "title": "Ransom Text",
+      "description": "Any string as cut-out letters.",
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/ransom-text.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/ransom-text.tsx"
+        },
+        {
+          "path": "registry/persona/ransom-text.css",
+          "type": "registry:file",
+          "target": "@components/persona/ransom-text.css"
+        },
+        {
+          "path": "registry/persona/ransom.ts",
+          "type": "registry:file",
+          "target": "@components/persona/ransom.ts"
+        }
+      ]
+    },
+    {
+      "name": "persona-slash-menu",
+      "type": "registry:block",
+      "title": "Slash Menu",
+      "description": "A keyboard-ready menu with a blade that cuts to the current item.",
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/slash-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/slash-menu.tsx"
+        },
+        {
+          "path": "registry/persona/slash-menu.css",
+          "type": "registry:file",
+          "target": "@components/persona/slash-menu.css"
+        },
+        {
+          "path": "registry/persona/menu.ts",
+          "type": "registry:file",
+          "target": "@components/persona/menu.ts"
+        }
+      ]
+    },
+    {
+      "name": "persona-button",
+      "type": "registry:block",
+      "title": "Button",
+      "description": "A torn slab that spikes on hover and focus.",
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/button.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/button.tsx"
+        },
+        {
+          "path": "registry/persona/button.css",
+          "type": "registry:file",
+          "target": "@components/persona/button.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-calling-card",
+      "type": "registry:block",
+      "title": "Calling Card",
+      "description": "A native dialog thrown onto the table.",
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-button.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-ransom-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/calling-card.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/calling-card.tsx"
+        },
+        {
+          "path": "registry/persona/calling-card.css",
+          "type": "registry:file",
+          "target": "@components/persona/calling-card.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-speech-box",
+      "type": "registry:block",
+      "title": "Speech Box",
+      "description": "Typed dialogue, one line at a time.",
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/speech-box.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/speech-box.tsx"
+        },
+        {
+          "path": "registry/persona/speech-box.css",
+          "type": "registry:file",
+          "target": "@components/persona/speech-box.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-finisher",
+      "type": "registry:block",
+      "title": "Finisher",
+      "description": "A full-screen splash for the big moment.",
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-ransom-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/finisher.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/finisher.tsx"
+        },
+        {
+          "path": "registry/persona/finisher.css",
+          "type": "registry:file",
+          "target": "@components/persona/finisher.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-stat-star",
+      "type": "registry:block",
+      "title": "Stat Star",
+      "description": "A radar chart with teeth.",
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/stat-star.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/stat-star.tsx"
+        },
+        {
+          "path": "registry/persona/stat-star.css",
+          "type": "registry:file",
+          "target": "@components/persona/stat-star.css"
+        },
+        {
+          "path": "registry/persona/star.ts",
+          "type": "registry:file",
+          "target": "@components/persona/star.ts"
+        }
+      ]
+    },
+    {
+      "name": "persona-wipe",
+      "type": "registry:block",
+      "title": "Wipe",
+      "description": "Run a state update behind a star-shaped page wipe.",
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/wipe.ts",
+          "type": "registry:file",
+          "target": "@components/persona/wipe.ts"
+        },
+        {
+          "path": "registry/persona/wipe.css",
+          "type": "registry:file",
+          "target": "@components/persona/wipe.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-all",
+      "type": "registry:block",
+      "title": "Everything",
+      "description": "All eight components.",
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-ransom-text.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-slash-menu.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-button.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-calling-card.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-speech-box.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-finisher.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-stat-star.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-wipe.json"
+      ],
+      "files": []
+    }
+  ]
+}
