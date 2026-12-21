@@ -1,0 +1,36 @@
+.persona-combo { --left: 1; position: relative; display: grid; justify-items: end; gap: 0.3rem; width: max-content; color: var(--persona-paper); font-family: var(--persona-display); line-height: 1; }
+.persona-combo[data-idle] { visibility: hidden; }
+
+.persona-combo__count { position: relative; display: flex; align-items: flex-end; gap: 0.4rem; }
+.persona-combo__count strong {
+  position: relative;
+  font-size: calc(5rem + var(--heat) * 3rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  -webkit-text-stroke: 0.08em var(--persona-ink);
+  paint-order: stroke;
+  text-shadow: 0.07em 0.07em 0 var(--persona-main);
+  rotate: -6deg;
+}
+
+.persona-combo__count > span:not(.persona-combo__shards) { margin-bottom: 0.7rem; padding: 0.12em 0.5em 0.16em; background: var(--persona-paper); color: var(--persona-ink); font-size: 1.6rem; clip-path: polygon(0 8%, 100% 0, 94% 100%, 4% 92%); rotate: -6deg; }
+
+.persona-combo__shards { position: absolute; z-index: -1; top: 50%; left: 40%; }
+.persona-combo__shards i { position: absolute; width: 1.6rem; height: 0.55rem; background: var(--persona-main); clip-path: polygon(0 50%, 100% 0, 80% 100%); rotate: var(--a); translate: -50% -50%; opacity: 0; }
+.persona-combo__shards i:nth-child(3n) { background: var(--persona-paper); }
+
+.persona-combo__word { padding: 0.1em 0.7em 0.16em; background: var(--persona-main); color: var(--persona-on-main); font-size: 1.9rem; font-weight: 400; text-transform: uppercase; clip-path: polygon(4% 0, 100% 10%, 96% 100%, 0 88%); rotate: -4deg; }
+.persona-combo__damage { font: 800 1.15rem/1.2 var(--persona-body); }
+.persona-combo__timer { width: 100%; height: 0.45rem; background: linear-gradient(90deg, var(--persona-paper) calc(var(--left) * 100%), rgb(255 255 255 / 0.2) 0); transform: skewX(-30deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-combo__count strong { animation: persona-combo-land 0.32s cubic-bezier(0.2, 1.8, 0.4, 1); }
+  .persona-combo__shards i { animation: persona-combo-shard 0.45s cubic-bezier(0.1, 0.8, 0.3, 1); }
+  .persona-combo__word { animation: persona-combo-word 0.35s var(--persona-snap); }
+}
+
+@keyframes persona-combo-land { from { scale: 1.9; translate: 0.6rem -0.4rem; } }
+@keyframes persona-combo-shard { 0% { opacity: 1; translate: -50% -50%; } 100% { opacity: 0; transform: rotate(var(--a)) translateX(5rem) rotate(calc(var(--a) * -1)); } }
+@keyframes persona-combo-word { from { transform: translateX(3rem) scale(1.4); opacity: 0; } }
