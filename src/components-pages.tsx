@@ -104,7 +104,7 @@ export function ComponentPage({ entry }: { entry: Entry }) {
         ]}
       />
       {view === "preview" ? (
-        <div className="stage persona-slab">
+        <div className="stage persona-slab" data-flush={entry.group === "Showpieces" || undefined}>
           <Demo />
         </div>
       ) : (

@@ -6,7 +6,7 @@ const demoSources = import.meta.glob<string>("./demos/*.tsx", { eager: true, que
 const sources = import.meta.glob<string>("../registry/persona/*", { eager: true, query: "?raw", import: "default" });
 
 export const REGISTRY = `${registry.homepage}r`;
-export const GROUPS = ["Inputs", "Display", "Overlay", "Navigation", "Data"];
+export const GROUPS = ["Showpieces", "Inputs", "Display", "Overlay", "Navigation", "Data"];
 
 export const catalog = registry.items
   .filter((item) => "categories" in item)

@@ -40,6 +40,16 @@
           "path": "registry/persona/use-splash.ts",
           "type": "registry:file",
           "target": "@components/persona/use-splash.ts"
+        },
+        {
+          "path": "registry/persona/use-frame.ts",
+          "type": "registry:file",
+          "target": "@components/persona/use-frame.ts"
+        },
+        {
+          "path": "registry/persona/glyphs.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/glyphs.tsx"
         }
       ]
     },
@@ -376,30 +386,6 @@
           "path": "registry/persona/chat-log.css",
           "type": "registry:file",
           "target": "@components/persona/chat-log.css"
-        }
-      ]
-    },
-    {
-      "name": "persona-date-card",
-      "type": "registry:block",
-      "title": "Date Card",
-      "description": "Today's date, the weather and the part of the day.",
-      "categories": [
-        "display"
-      ],
-      "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
-      ],
-      "files": [
-        {
-          "path": "registry/persona/date-card.tsx",
-          "type": "registry:component",
-          "target": "@components/persona/date-card.tsx"
-        },
-        {
-          "path": "registry/persona/date-card.css",
-          "type": "registry:file",
-          "target": "@components/persona/date-card.css"
         }
       ]
     },
@@ -1041,6 +1027,151 @@
       ]
     },
     {
+      "name": "persona-command-wheel",
+      "type": "registry:block",
+      "title": "Command Wheel",
+      "description": "A battle menu that spins to face your pick.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/command-wheel.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/command-wheel.tsx"
+        },
+        {
+          "path": "registry/persona/command-wheel.css",
+          "type": "registry:file",
+          "target": "@components/persona/command-wheel.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-route-map",
+      "type": "registry:block",
+      "title": "Route Map",
+      "description": "A transit map with running trains and a marker that takes the shortest way.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/route-map.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/route-map.tsx"
+        },
+        {
+          "path": "registry/persona/route-map.css",
+          "type": "registry:file",
+          "target": "@components/persona/route-map.css"
+        },
+        {
+          "path": "registry/persona/route.ts",
+          "type": "registry:file",
+          "target": "@components/persona/route.ts"
+        }
+      ]
+    },
+    {
+      "name": "persona-day-roll",
+      "type": "registry:block",
+      "title": "Day Roll",
+      "description": "A calendar that slashes to the next day, weather and all.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/day-roll.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/day-roll.tsx"
+        },
+        {
+          "path": "registry/persona/day-roll.css",
+          "type": "registry:file",
+          "target": "@components/persona/day-roll.css"
+        },
+        {
+          "path": "registry/persona/weather.ts",
+          "type": "registry:file",
+          "target": "@components/persona/weather.ts"
+        },
+        {
+          "path": "registry/persona/weather-field.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/weather-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-arcana-card",
+      "type": "registry:block",
+      "title": "Arcana Card",
+      "description": "Six tarot cards with foil, and a hand to fan them out in.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/arcana-card.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/arcana-card.tsx"
+        },
+        {
+          "path": "registry/persona/arcana-card.css",
+          "type": "registry:file",
+          "target": "@components/persona/arcana-card.css"
+        },
+        {
+          "path": "registry/persona/arcana-art.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/arcana-art.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-date-card",
+      "type": "registry:block",
+      "title": "Date Card",
+      "description": "Today's date, the weather and the part of the day.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/date-card.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/date-card.tsx"
+        },
+        {
+          "path": "registry/persona/date-card.css",
+          "type": "registry:file",
+          "target": "@components/persona/date-card.css"
+        },
+        {
+          "path": "registry/persona/weather.ts",
+          "type": "registry:file",
+          "target": "@components/persona/weather.ts"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1085,7 +1216,11 @@
         "https://clankclankclankclank.github.io/persona-ui/r/persona-party-bar.json",
         "https://clankclankclankclank.github.io/persona-ui/r/persona-progress.json",
         "https://clankclankclankclank.github.io/persona-ui/r/persona-rank.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-stat-star.json"
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-stat-star.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-command-wheel.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-route-map.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-day-roll.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-arcana-card.json"
       ],
       "files": []
     }
