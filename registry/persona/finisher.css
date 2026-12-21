@@ -1,0 +1,66 @@
+.persona-finisher {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--persona-red);
+}
+
+.persona-finisher__rays {
+  position: absolute;
+  inset: -60vmax;
+  background: repeating-conic-gradient(from 4deg at 50% 50%, var(--persona-ink) 0 5deg, transparent 5deg 13deg, var(--persona-ink) 13deg 15deg, transparent 15deg 24deg);
+  mask: radial-gradient(circle, transparent 18vmax, #000 18.2vmax);
+}
+
+.persona-finisher__bird {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(92vw, 110vh);
+  color: var(--persona-ink);
+  translate: -50% -66%;
+  rotate: -8deg;
+}
+
+.persona-finisher__band {
+  position: absolute;
+  bottom: 9%;
+  left: -5vw;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  width: 110vw;
+  padding: 5vmin 8vw 5.5vmin;
+  background: var(--persona-paper);
+  clip-path: polygon(0 16%, 34% 6%, 70% 12%, 100% 0, 100% 86%, 62% 92%, 28% 86%, 0 100%);
+  font-size: clamp(2.6rem, 6.6vw, 7.5rem);
+  transform: rotate(-5deg);
+}
+
+.persona-finisher .persona-ransom__words { justify-content: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-finisher:popover-open { animation: persona-finish var(--duration) linear both; }
+  .persona-finisher__rays { animation: persona-spin var(--duration) linear both; }
+  .persona-finisher__bird { animation: persona-swoop 0.42s var(--persona-snap) 0.08s both; }
+  .persona-finisher__band { animation: persona-band 0.3s cubic-bezier(0.1, 0.9, 0.2, 1) 0.2s both; }
+  .persona-finisher .persona-ransom__scrap { animation-delay: calc(0.36s + var(--i) * 32ms); }
+}
+
+/* One cut in, one cut out: no strobing. */
+@keyframes persona-finish {
+  0% { clip-path: polygon(0 62%, 100% 38%, 100% 38%, 0 62%); }
+  9%, 88% { clip-path: polygon(0 -60%, 100% -60%, 100% 160%, 0 160%); }
+  100% { clip-path: polygon(0 62%, 100% 38%, 100% 38%, 0 62%); }
+}
+
+@keyframes persona-spin { to { transform: rotate(14deg); } }
+@keyframes persona-swoop { from { transform: translate(70vw, -50vh) scale(0.3) rotate(30deg); } }
+@keyframes persona-band { from { transform: translateX(-110%) rotate(-5deg); } }
