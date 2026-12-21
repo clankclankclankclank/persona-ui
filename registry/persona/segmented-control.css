@@ -1,0 +1,43 @@
+.persona-segments,
+.persona-toggles {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  font: 400 1.05rem/1.2 var(--persona-display);
+}
+
+.persona-segments label { position: relative; cursor: pointer; }
+
+.persona-segments span,
+.persona-toggles button {
+  display: block;
+  margin-inline: -0.2rem;
+  padding: 0.5em 1.3em 0.55em;
+  border: 0;
+  background: var(--persona-ink);
+  color: var(--persona-paper);
+  font: inherit;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  clip-path: polygon(0.7em 0, 100% 0, calc(100% - 0.7em) 100%, 0 100%);
+  transition: transform 0.14s var(--persona-snap);
+}
+
+.persona-segments label:hover span,
+.persona-toggles button:hover { transform: translateY(-2px); }
+
+.persona-segments input:checked + span,
+.persona-toggles button[aria-pressed="true"] {
+  background: var(--persona-paper);
+  color: var(--persona-ink);
+  transform: rotate(-3deg) scale(1.1);
+}
+
+.persona-segments label:has(:focus-visible),
+.persona-toggles button:focus-visible { text-decoration: underline 3px; text-underline-offset: 0.25em; }
+.persona-segments label:has(:focus-visible) { outline: 3px solid var(--persona-paper); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-segments span,
+  .persona-toggles button { transition: none; }
+}
