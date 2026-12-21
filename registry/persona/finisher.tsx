@@ -2,9 +2,10 @@
 
 import "./persona.css";
 import "./finisher.css";
-import { useEffect, useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { Magpie } from "./magpie";
 import { RansomText } from "./ransom-text";
+import { useSplash } from "./use-splash";
 
 export interface FinisherProps {
   open: boolean;
@@ -16,28 +17,7 @@ export interface FinisherProps {
 }
 
 export function Finisher({ open, title, onDone, duration = 2200 }: FinisherProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const done = useRef(onDone);
-  useEffect(() => {
-    done.current = onDone;
-  });
-
-  useEffect(() => {
-    const splash = ref.current;
-    if (!open || !splash) return;
-    // A popover sits in the top layer, above dialogs and any z-index.
-    splash.showPopover();
-    const timer = setTimeout(() => done.current(), duration);
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") done.current();
-    };
-    addEventListener("keydown", onKey);
-    return () => {
-      clearTimeout(timer);
-      removeEventListener("keydown", onKey);
-      splash.hidePopover();
-    };
-  }, [open, duration]);
+  const ref = useSplash(open, duration, onDone);
 
   return (
     <>
