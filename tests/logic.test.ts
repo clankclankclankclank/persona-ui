@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { nextIndex } from "../registry/persona/menu.ts";
+import { readFileSync } from "node:fs";
+import { niceMax } from "../registry/persona/chart.ts";
+import { nextIndex } from "../registry/persona/keys.ts";
+import { pageWindow } from "../registry/persona/pages.ts";
 import { cutLetters } from "../registry/persona/ransom.ts";
 import { starClip, starPoints } from "../registry/persona/star.ts";
+import { readApi } from "../src/props.ts";
 
 test("ransom letters are stable, keep the text, and never repeat a tone or face", () => {
   const words = cutLetters("  steal the 👨‍👩‍👧 show ", 7);
@@ -27,6 +31,8 @@ test("menu keys wrap at both ends", () => {
   assert.equal(nextIndex("End", 0, 3), 2);
   assert.equal(nextIndex("a", 1, 3), undefined);
   assert.equal(nextIndex("ArrowDown", 0, 0), undefined);
+  assert.equal(nextIndex("ArrowDown", 0, 3, "horizontal"), undefined);
+  assert.equal(nextIndex("ArrowRight", 2, 3, "horizontal"), 0);
 });
 
 test("star has a tip and a valley per stat and clamps out-of-range values", () => {
@@ -37,4 +43,36 @@ test("star has a tip and a valley per stat and clamps out-of-range values", () =
   assert.equal(top[0], 50);
   assert.ok(top[1] < 50);
   assert.doesNotMatch(starClip([0, 0, 0], 5), /NaN/);
+});
+
+test("pagination always shows the first, last and current page once", () => {
+  assert.deepEqual(pageWindow(1, 3), [1, 2, 3]);
+  assert.deepEqual(pageWindow(1, 12), [1, 2, 3, 4, null, 12]);
+  assert.deepEqual(pageWindow(6, 12), [1, null, 5, 6, 7, null, 12]);
+  assert.deepEqual(pageWindow(12, 12), [1, null, 9, 10, 11, 12]);
+  for (let count = 1; count < 15; count++) {
+    for (let page = 1; page <= count; page++) {
+      const shown = pageWindow(page, count).filter((n) => n !== null);
+      assert.ok(shown.includes(1) && shown.includes(page) && shown.includes(count), `${page}/${count}`);
+      assert.equal(new Set(shown).size, shown.length, `${page}/${count}`);
+    }
+  }
+});
+
+test("chart scale rounds up and survives empty data", () => {
+  assert.equal(niceMax([430]), 500);
+  assert.equal(niceMax([14, 2]), 20);
+  assert.equal(niceMax([100]), 100);
+  assert.equal(niceMax([0.3]), 0.5);
+  assert.equal(niceMax([]), 1);
+});
+
+test("docs read props, defaults and inherited fields from the source", () => {
+  const read = (file: string) => readApi(readFileSync(new URL(`../registry/persona/${file}`, import.meta.url), "utf8"));
+  const [slider] = read("slider.tsx");
+  assert.deepEqual(slider.props.find((p) => p.name === "max"), { name: "max", type: "number", required: false, fallback: "100", about: undefined });
+  assert.equal(slider.props.find((p) => p.name === "unit")?.about, 'Shown after the number, like "%".');
+  const input = read("input.tsx").find((part) => part.name === "InputProps")!;
+  assert.deepEqual(input.props.map((p) => p.name), ["label", "hint", "error"]);
+  assert.equal(input.also, "InputHTMLAttributes<HTMLInputElement>");
 });
