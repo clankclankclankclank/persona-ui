@@ -1,0 +1,26 @@
+.persona-popover__body {
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 2rem));
+  padding: 0.6rem;
+  overflow: visible;
+  border: 0;
+  background: none;
+}
+
+.persona-popover__body > div { --rim: var(--persona-ink); padding: 0.9rem 1.3rem 1rem; rotate: -1.5deg; }
+
+/* The button is the implicit anchor. Older browsers centre it instead. */
+@supports (position-area: bottom) {
+  .persona-popover__body {
+    inset: auto;
+    margin: 0.5rem 0;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-popover__body:popover-open { animation: persona-pop 0.18s var(--persona-snap); }
+}
+
+@keyframes persona-pop { from { transform: scale(0.6) rotate(-8deg); } }
