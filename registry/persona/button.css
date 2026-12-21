@@ -1,0 +1,57 @@
+.persona-button {
+  position: relative;
+  isolation: isolate;
+  min-height: 2.6em;
+  padding: 0.45em 1.5em 0.5em;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 400 1.25rem/1.2 var(--persona-display);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transform: rotate(-2deg);
+  transition: transform 0.14s var(--persona-snap);
+}
+
+.persona-button[data-tone="red"] { --text: var(--persona-paper); --fill: var(--persona-red); --back: var(--persona-paper); }
+.persona-button[data-tone="paper"] { --text: var(--persona-ink); --fill: var(--persona-paper); --back: var(--persona-red); }
+.persona-button[data-tone="ink"] { --text: var(--persona-paper); --fill: var(--persona-ink); --back: var(--persona-paper); }
+
+.persona-button::before,
+.persona-button::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--fill);
+  clip-path: polygon(2% 12%, 30% 4%, 62% 8%, 97% 0, 100% 48%, 96% 92%, 66% 96%, 34% 100%, 4% 94%, 0 50%);
+  transition: clip-path 0.16s var(--persona-snap), transform 0.1s;
+}
+
+.persona-button::before {
+  z-index: -2;
+  inset: -4px -6px -7px -4px;
+  background: var(--back);
+}
+
+.persona-button:is(:hover, :focus-visible):not(:disabled) { transform: rotate(1deg) scale(1.05); }
+
+.persona-button:is(:hover, :focus-visible):not(:disabled)::after,
+.persona-button:is(:hover, :focus-visible):not(:disabled)::before {
+  clip-path: polygon(-5% -22%, 28% 6%, 58% -16%, 106% -20%, 97% 46%, 107% 118%, 70% 95%, 32% 122%, -6% 108%, 3% 52%);
+}
+
+.persona-button:active:not(:disabled)::after { transform: translate(3px, 4px); }
+
+.persona-button:focus-visible {
+  outline: 3px solid var(--persona-paper);
+  outline-offset: 12px;
+}
+
+.persona-button:disabled { cursor: not-allowed; opacity: 0.45; }
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-button,
+  .persona-button::before,
+  .persona-button::after { transition: none; }
+}
