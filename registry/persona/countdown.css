@@ -1,0 +1,17 @@
+.persona-countdown { width: fit-content; font-size: 1rem; }
+.persona-countdown > div { display: flex; align-items: center; margin-top: 0.5rem; font: 400 5.5em/1 var(--persona-display); font-variant-numeric: tabular-nums; }
+
+.persona-countdown > div > span {
+  display: grid;
+  place-items: center;
+  width: 0.72em;
+  padding: 0.1em 0 0.14em;
+  background: var(--persona-paper);
+  color: var(--persona-ink);
+  clip-path: polygon(6% 4%, 98% 0, 92% 97%, 0 100%);
+}
+
+.persona-countdown > div > span:nth-child(even) { translate: 0 0.06em; clip-path: polygon(0 0, 95% 5%, 100% 100%, 7% 95%); }
+.persona-countdown > div > span:nth-child(4) { background: var(--persona-main); color: var(--persona-on-main); }
+.persona-countdown > div > span[data-colon] { width: 0.36em; background: none; color: inherit; }
+.persona-countdown[data-urgent] > div > span:not([data-colon]) { background: var(--persona-main); color: var(--persona-on-main); }
