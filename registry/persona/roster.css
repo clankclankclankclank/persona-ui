@@ -87,3 +87,15 @@
 /* Slower than one flash a second. */
 @keyframes persona-roster-low { to { color: var(--persona-main); } }
 @keyframes persona-roster-info { from { transform: translateX(-60%); opacity: 0; } }
+
+/* The outer slices hang off the edge; keep their words on screen. */
+.persona-roster > button:first-child .persona-roster__info { left: 6cqi; }
+.persona-roster > button:last-child .persona-roster__info { right: 6cqi; }
+.persona-roster__bar span { overflow: hidden; }
+
+@container (max-width: 40rem) {
+  .persona-roster > button:not([aria-selected="true"]) .persona-roster__bar { grid-template-columns: 2.6cqi 1fr; }
+  .persona-roster > button:not([aria-selected="true"]) .persona-roster__bar span { display: none; }
+  [aria-selected="true"] .persona-roster__name em { display: none; }
+  [aria-selected="true"] .persona-roster__info { padding-right: 4cqi; }
+}
