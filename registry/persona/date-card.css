@@ -1,0 +1,66 @@
+.persona-date {
+  position: relative;
+  isolation: isolate;
+  width: 17rem;
+  height: 11rem;
+  color: var(--persona-paper);
+  font-family: var(--persona-display);
+  line-height: 1;
+}
+
+.persona-date::before,
+.persona-date::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 1.5rem 1.2rem 0;
+  background: var(--persona-ink);
+  clip-path: polygon(6% 12%, 62% 0, 100% 22%, 88% 74%, 50% 100%, 0 82%);
+}
+
+.persona-date::before {
+  z-index: -2;
+  inset: -0.5rem 0.9rem 0.6rem -0.6rem;
+  background: var(--persona-paper);
+}
+
+.persona-date__month { position: absolute; top: 1.6rem; left: 1.7rem; font-size: 3.2rem; rotate: -8deg; }
+.persona-date__day { position: absolute; top: 1.5rem; left: 5.2rem; font-size: 6.6rem; letter-spacing: -0.03em; rotate: 3deg; }
+
+.persona-date__week {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0.2rem;
+  padding: 0.1em 0.7em 0.16em;
+  background: var(--persona-main);
+  color: var(--persona-on-main);
+  font-size: 1.7rem;
+  clip-path: polygon(0 8%, 100% 0, 94% 100%, 4% 92%);
+  rotate: -6deg;
+}
+
+.persona-date svg {
+  position: absolute;
+  top: -0.4rem;
+  right: 0;
+  width: 4.2rem;
+  height: 4.2rem;
+  overflow: visible;
+  fill: var(--persona-main);
+  stroke: var(--persona-paper);
+  stroke-width: 12;
+  paint-order: stroke;
+  rotate: 9deg;
+}
+
+.persona-date__phase {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0.15em 0.9em 0.2em 0.7em;
+  background: var(--persona-paper);
+  color: var(--persona-ink);
+  font-size: 1.35rem;
+  box-shadow: inset 0 0 0 3px var(--persona-ink);
+  rotate: -3deg;
+}
