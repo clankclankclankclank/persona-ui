@@ -3,7 +3,7 @@
 import "./persona.css";
 import "./speech-box.css";
 import { useEffect, useState } from "react";
-import { PersonaButton } from "./button";
+import { Button } from "./button";
 import { cx } from "./cx";
 
 export interface SpeechBoxProps {
@@ -49,9 +49,9 @@ export function SpeechBox({ speaker, lines, onEnd, speed = 26, className }: Spee
         {chars.slice(0, shown).join("")}
         <span>{chars.slice(shown).join("")}</span>
       </p>
-      <PersonaButton className="persona-speech__next" onClick={advance}>
+      <Button className="persona-speech__next" onClick={advance}>
         {typing ? "Skip" : line < lines.length - 1 ? "Next" : "Done"}
-      </PersonaButton>
+      </Button>
     </div>
   );
 }

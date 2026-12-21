@@ -24,7 +24,7 @@
 .persona-star__fill { transition: clip-path 0.4s var(--persona-snap); }
 
 .persona-star__rim { background: var(--persona-paper); }
-.persona-star__fill { background: var(--persona-dots) 0 0 / 9px 9px, var(--persona-red); }
+.persona-star__fill { background: var(--persona-dots) 0 0 / 9px 9px, var(--persona-main); }
 
 .persona-star__label {
   position: absolute;

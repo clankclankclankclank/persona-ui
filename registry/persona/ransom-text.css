@@ -46,8 +46,8 @@
 
 .persona-ransom__scrap[data-tone="0"] { color: var(--persona-ink); --tile: var(--persona-paper); --rim: var(--persona-ink); }
 .persona-ransom__scrap[data-tone="1"] { color: var(--persona-paper); --tile: var(--persona-ink); --rim: var(--persona-paper); }
-.persona-ransom__scrap[data-tone="2"] { color: var(--persona-paper); --tile: var(--persona-red); --rim: var(--persona-ink); }
-.persona-ransom__scrap[data-tone="3"] { color: var(--persona-red); --tile: var(--persona-paper); --rim: var(--persona-ink); }
+.persona-ransom__scrap[data-tone="2"] { color: var(--persona-on-main); --tile: var(--persona-main); --rim: var(--persona-ink); }
+.persona-ransom__scrap[data-tone="3"] { color: var(--persona-main-text); --tile: var(--persona-paper); --rim: var(--persona-ink); }
 
 .persona-ransom__scrap[data-face="0"] { font-family: var(--persona-display); }
 .persona-ransom__scrap[data-face="1"] { font-family: "Alfa Slab One", serif; }

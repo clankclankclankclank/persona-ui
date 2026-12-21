@@ -1,6 +1,6 @@
 /* The old page gets a growing star cut out of it, showing red. The new page follows inside. */
 [data-persona-wipe]::view-transition-group(root) {
-  background: var(--persona-red);
+  background: var(--persona-main);
   animation: none;
 }
 
