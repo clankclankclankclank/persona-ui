@@ -1,0 +1,23 @@
+.persona-table { position: relative; width: 100%; overflow-x: auto; }
+.persona-table:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.persona-table table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.35rem;
+  font: 500 1.2rem/1.3 var(--persona-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.persona-table th { padding: 0 1rem; font: 400 1.1rem/1.3 var(--persona-display); text-align: start; white-space: nowrap; }
+
+.persona-table tbody tr {
+  background: var(--persona-paper);
+  color: var(--persona-ink);
+  clip-path: polygon(0.4rem 0, 100% 0.15rem, calc(100% - 0.5rem) 100%, 0 calc(100% - 0.1rem));
+}
+
+.persona-table tbody tr:nth-child(even) { clip-path: polygon(0 0.15rem, calc(100% - 0.4rem) 0, 100% calc(100% - 0.1rem), 0.5rem 100%); }
+.persona-table tbody tr:hover { background: var(--persona-main); color: var(--persona-on-main); }
+.persona-table td { padding: 0.45rem 1rem; }
+.persona-table td:first-child { font-weight: 800; }
