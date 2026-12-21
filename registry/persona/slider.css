@@ -1,0 +1,59 @@
+.persona-slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  width: min(100%, 24rem);
+}
+
+.persona-slider output { font: 400 1.6rem/1 var(--persona-display); }
+
+.persona-slider input {
+  --star: polygon(50% 0, 62% 35%, 100% 36%, 70% 59%, 82% 97%, 50% 75%, 18% 97%, 30% 59%, 0 36%, 38% 35%);
+  position: relative;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2.6rem;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* A wedge that gets louder to the right. */
+.persona-slider input::before,
+.persona-slider input::after {
+  content: "";
+  position: absolute;
+  inset: 0.6rem 0;
+  background: var(--persona-paper);
+  clip-path: polygon(0 78%, 100% 0, 98% 100%, 0.5% 96%);
+}
+
+.persona-slider input::after {
+  background: linear-gradient(100deg, var(--persona-main) calc(var(--at) * 100%), var(--persona-ink) calc(var(--at) * 100% + 1px));
+  clip-path: polygon(1% 82%, 99% 10%, 97% 88%, 1.2% 91%);
+}
+
+.persona-slider input::-webkit-slider-thumb {
+  position: relative;
+  z-index: 1;
+  width: 2.3rem;
+  height: 2.3rem;
+  appearance: none;
+  background: radial-gradient(circle, var(--persona-ink) 0 16%, var(--persona-paper) 17%);
+  clip-path: var(--star);
+}
+
+.persona-slider input::-moz-range-thumb {
+  position: relative;
+  z-index: 1;
+  width: 2.3rem;
+  height: 2.3rem;
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(circle, var(--persona-ink) 0 16%, var(--persona-paper) 17%);
+  clip-path: var(--star);
+}
+
+.persona-slider input:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.persona-slider:has(:disabled) { opacity: 0.45; }
