@@ -1,0 +1,22 @@
+.persona-card { min-width: 0; padding: 1.3rem 1.5rem 1.5rem; }
+
+.persona-card > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: -2.1rem 0 1.1rem -0.9rem;
+}
+
+.persona-card > header > h3 {
+  margin: 0;
+  padding: 0.12em 1.1em 0.18em 0.7em;
+  background: var(--persona-paper);
+  color: var(--persona-ink);
+  font: 400 1.35rem/1.3 var(--persona-display);
+  clip-path: polygon(0 10%, 98% 0, 100% 82%, 3% 100%);
+  rotate: -2deg;
+}
+
+.persona-card[data-tone="paper"] > header > h3 { background: var(--persona-ink); color: var(--persona-paper); }
+.persona-card > header > :last-child:not(h3) { margin-top: 1.9rem; }
