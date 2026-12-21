@@ -1,0 +1,26 @@
+@import "@fontsource/anton/latin-400.css";
+@import "@fontsource/alfa-slab-one/latin-400.css";
+@import "@fontsource/abril-fatface/latin-400.css";
+@import "@fontsource/bowlby-one/latin-400.css";
+@import "@fontsource/sofia-sans-condensed/latin-500.css";
+@import "@fontsource/sofia-sans-condensed/latin-800.css";
+
+:root {
+  --persona-red: #e3001b;
+  --persona-blood: #7d0012;
+  --persona-ink: #000;
+  --persona-paper: #fff;
+  --persona-display: "Anton", Impact, sans-serif;
+  --persona-body: "Sofia Sans Condensed", "Arial Narrow", sans-serif;
+  --persona-snap: cubic-bezier(0.2, 1.5, 0.4, 1);
+  --persona-dots: radial-gradient(circle, var(--persona-blood) 28%, transparent 31%);
+}
+
+.persona-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
