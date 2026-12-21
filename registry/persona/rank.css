@@ -1,0 +1,29 @@
+.persona-rank { display: flex; align-items: center; gap: 1rem; }
+
+.persona-rank strong {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4.6rem;
+  height: 4.4rem;
+  background: var(--persona-paper);
+  color: var(--persona-ink);
+  font: 400 2.7rem/1 var(--persona-display);
+  clip-path: polygon(50% 0, 64% 18%, 92% 12%, 86% 40%, 100% 62%, 76% 72%, 66% 100%, 44% 84%, 16% 94%, 18% 66%, 0 44%, 22% 32%, 26% 8%);
+  rotate: -6deg;
+}
+
+.persona-rank strong[data-max] { font-size: 1.6rem; }
+
+.persona-rank__stars { display: flex; flex-wrap: wrap; gap: 0.1rem; margin-top: 0.2rem; }
+
+.persona-rank i {
+  width: 1.4rem;
+  height: 1.4rem;
+  background: currentColor;
+  opacity: 0.25;
+  clip-path: polygon(50% 0, 62% 35%, 100% 36%, 70% 59%, 82% 97%, 50% 75%, 18% 97%, 30% 59%, 0 36%, 38% 35%);
+}
+
+.persona-rank i[data-on] { opacity: 1; }
+.persona-rank i[data-on]:nth-child(even) { rotate: 14deg; }
