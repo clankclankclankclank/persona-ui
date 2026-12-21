@@ -9,7 +9,8 @@
     "noEmit": true,
     "noUnusedLocals": true,
     "skipLibCheck": true,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "paths": { "@/components/persona/*": ["./registry/persona/*"] }
   },
   "include": ["src", "registry"]
 }
