@@ -1,0 +1,66 @@
+.persona-deck {
+  --kick: 0;
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 8;
+  width: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 26% 46%, rgb(from var(--persona-deep) r g b / 0.8), transparent 46%), var(--persona-ink);
+  color: var(--persona-paper);
+}
+
+.persona-deck__wave { position: absolute; z-index: -1; right: 0; bottom: 0; left: 0; width: 100%; height: 34%; }
+
+.persona-deck__record { position: absolute; top: 46%; left: 25cqi; width: 40cqi; aspect-ratio: 1; translate: -50% -50%; }
+
+.persona-deck__vinyl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--persona-main) 0 26%, var(--persona-paper) 26.5% 27.5%, transparent 28%),
+    repeating-radial-gradient(circle, #111 0 1.2%, #1e1e1e 1.4% 2%),
+    #111;
+  box-shadow: 0 0 0 0.8cqi var(--persona-paper), 1.6cqi 1.4cqi 0 0.8cqi var(--persona-main);
+  scale: calc(1 + var(--kick) * 0.025);
+}
+
+/* A wedge of light that stays still while the grooves turn under it. */
+.persona-deck__vinyl::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, transparent 0 8%, rgb(255 255 255 / 0.18) 12%, transparent 16% 58%, rgb(255 255 255 / 0.1) 62%, transparent 66%); }
+.persona-deck__vinyl svg { width: 38%; color: var(--persona-ink); }
+
+.persona-deck__arm { position: absolute; top: -6%; right: -12%; width: 7cqi; height: 30cqi; transform-origin: 50% 6%; rotate: 8deg; transition: rotate 0.8s cubic-bezier(0.3, 1.4, 0.4, 1); }
+.persona-deck__arm::before { content: ""; position: absolute; top: 0; left: 50%; width: 5cqi; aspect-ratio: 1; background: var(--persona-paper); clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); translate: -50% -20%; }
+.persona-deck__arm::after { content: ""; position: absolute; top: 4%; bottom: 0; left: 50%; width: 1.2cqi; background: linear-gradient(var(--persona-paper) 0 0) 50% 0 / 0.6cqi 100% no-repeat; translate: -50% 0; clip-path: polygon(0 0, 100% 0, 100% 86%, 240% 100%, -60% 100%, 0 86%); }
+.persona-deck[data-playing] .persona-deck__arm { rotate: 31deg; }
+
+.persona-deck__info { position: absolute; top: 9cqi; right: 4cqi; left: 50cqi; display: grid; justify-items: start; gap: 0.9cqi; }
+.persona-deck__tag { padding: 0.1em 0.8em 0.15em; background: var(--persona-main); color: var(--persona-on-main); font: 400 2.2cqi/1.2 var(--persona-display); clip-path: polygon(0 10%, 100% 0, 96% 100%, 2% 92%); }
+.persona-deck__info strong { max-width: 100%; font: 400 7.6cqi/0.98 var(--persona-display); text-transform: uppercase; transform: skewX(-8deg); transform-origin: 0 100%; text-wrap: balance; }
+.persona-deck__artist { font: 800 max(0.95rem, 2.3cqi)/1.2 var(--persona-body); }
+.persona-deck__time { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.4cqi; width: 100%; margin-top: 1.2cqi; font: 400 max(1rem, 2.6cqi)/1 var(--persona-display); font-variant-numeric: tabular-nums; }
+.persona-deck__time i { height: 1.2cqi; background: linear-gradient(90deg, var(--persona-paper) calc(var(--done, 0) * 100%), #444 0); transform: skewX(-30deg); }
+.persona-deck__bpm { padding: 0.15em 0.6em 0.2em; background: var(--persona-paper); color: var(--persona-ink); font: 400 max(0.85rem, 1.9cqi)/1 var(--persona-display); rotate: -3deg; translate: 0 calc(var(--kick) * -0.6cqi); }
+
+.persona-deck__play { position: absolute; top: 46%; left: 25cqi; display: grid; place-items: center; width: 11cqi; aspect-ratio: 1; padding: 0; border: 0; background: var(--persona-paper); color: var(--persona-ink); cursor: pointer; clip-path: polygon(50% 0, 63% 20%, 88% 12%, 84% 37%, 100% 50%, 84% 63%, 88% 88%, 63% 80%, 50% 100%, 37% 80%, 12% 88%, 16% 63%, 0 50%, 16% 37%, 12% 12%, 37% 20%); translate: -50% -50%; opacity: 0; transition: opacity 0.2s, scale 0.2s var(--persona-snap); }
+.persona-deck__play svg { width: 46%; fill: currentColor; }
+.persona-deck:not([data-playing]) .persona-deck__play, .persona-deck__play:is(:hover, :focus-visible) { opacity: 1; }
+.persona-deck__play:hover { scale: 1.12; }
+.persona-deck__play:focus-visible { outline: none; background: var(--persona-main); color: var(--persona-on-main); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-deck__vinyl > svg { animation: persona-deck-spin 1.8s linear infinite paused; }
+  .persona-deck__vinyl { animation: persona-deck-spin 1.8s linear infinite paused; }
+  .persona-deck[data-playing] .persona-deck__vinyl { animation-play-state: running; }
+  .persona-deck__vinyl::after { animation: persona-deck-spin 1.8s linear infinite reverse paused; }
+  .persona-deck[data-playing] .persona-deck__vinyl::after { animation-play-state: running; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-deck__arm { transition: none; }
+}
+
+@keyframes persona-deck-spin { to { rotate: 360deg; } }
