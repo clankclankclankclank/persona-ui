@@ -1,0 +1,23 @@
+/* The old page gets a growing star cut out of it, showing red. The new page follows inside. */
+[data-persona-wipe]::view-transition-group(root) {
+  background: var(--persona-red);
+  animation: none;
+}
+
+[data-persona-wipe]::view-transition-image-pair(root) { isolation: auto; }
+
+[data-persona-wipe]::view-transition-old(root),
+[data-persona-wipe]::view-transition-new(root) { mix-blend-mode: normal; }
+
+[data-persona-wipe]::view-transition-old(root) { animation: persona-wipe-out 0.6s cubic-bezier(0.6, 0, 0.8, 0.4) both; }
+[data-persona-wipe]::view-transition-new(root) { animation: persona-wipe-in 0.6s cubic-bezier(0.6, 0, 0.8, 0.4) 0.16s both; }
+
+@keyframes persona-wipe-out {
+  from { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 0 0); }
+  to { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(50% + -49.9vmax) calc(50% + -234.8vmax), calc(50% + 40.7vmax) calc(50% + -91.4vmax), calc(50% + 207.8vmax) calc(50% + -120.0vmax), calc(50% + 99.5vmax) calc(50% + 10.5vmax), calc(50% + 178.4vmax) calc(50% + 160.6vmax), calc(50% + 20.8vmax) calc(50% + 97.8vmax), calc(50% + -97.6vmax) calc(50% + 219.3vmax), calc(50% + -86.6vmax) calc(50% + 50.0vmax), calc(50% + -238.7vmax) calc(50% + -25.1vmax), calc(50% + -74.3vmax) calc(50% + -66.9vmax), calc(50% + -49.9vmax) calc(50% + -234.8vmax), 0 0); }
+}
+
+@keyframes persona-wipe-in {
+  from { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%); }
+  to { clip-path: polygon(calc(50% + -49.9vmax) calc(50% + -234.8vmax), calc(50% + 40.7vmax) calc(50% + -91.4vmax), calc(50% + 207.8vmax) calc(50% + -120.0vmax), calc(50% + 99.5vmax) calc(50% + 10.5vmax), calc(50% + 178.4vmax) calc(50% + 160.6vmax), calc(50% + 20.8vmax) calc(50% + 97.8vmax), calc(50% + -97.6vmax) calc(50% + 219.3vmax), calc(50% + -86.6vmax) calc(50% + 50.0vmax), calc(50% + -238.7vmax) calc(50% + -25.1vmax), calc(50% + -74.3vmax) calc(50% + -66.9vmax)); }
+}
