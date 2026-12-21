@@ -5,6 +5,7 @@ import { SegmentedControl } from "@/components/persona/segmented-control";
 import { Toaster } from "@/components/persona/toast";
 import { wipe } from "@/components/persona/wipe";
 import { ClickSpark } from "./bits/click-spark";
+import { BlocksPage } from "./blocks-page";
 import { catalog } from "./catalog";
 import { ComponentPage, IndexPage } from "./components-pages";
 import { DocsPage } from "./docs-page";
@@ -52,6 +53,9 @@ export function App() {
           <a href="#/components" aria-current={section === "components" ? "page" : undefined}>
             Components
           </a>
+          <a href="#/blocks" aria-current={section === "blocks" ? "page" : undefined}>
+            Blocks
+          </a>
           <a href="#/docs" aria-current={section === "docs" ? "page" : undefined}>
             Docs
           </a>
@@ -67,7 +71,7 @@ export function App() {
           }}
         />
       </header>
-      {entry ? <ComponentPage key={entry.id} entry={entry} /> : section === "components" ? <IndexPage /> : section === "docs" ? <DocsPage /> : <Overview />}
+      {entry ? <ComponentPage key={entry.id} entry={entry} /> : section === "components" ? <IndexPage /> : section === "docs" ? <DocsPage /> : section === "blocks" ? <BlocksPage /> : <Overview />}
       <Toaster />
       <ClickSpark />
     </>

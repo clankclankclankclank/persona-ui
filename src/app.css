@@ -91,6 +91,15 @@ code { font: 500 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; overflow-w
 .cell__body .persona-segments input:checked + span { background: var(--persona-paper); }
 .outro { display: grid; place-items: center; margin-top: 4.5rem; }
 
+/* Blocks */
+.blocks { max-width: 96rem; margin: 0 auto; padding: 2.6rem clamp(1.2rem, 3vw, 3rem) 6rem; }
+.blocks h1 { margin: 0; font: 400 clamp(2.6rem, 6vw, 5rem)/1.05 var(--persona-display); text-transform: uppercase; rotate: -2deg; transform: skewX(-9deg); transform-origin: 0 100%; }
+.blocks h2 { width: fit-content; margin: 3.4rem 0 0.6rem; padding: 0.08em 1em 0.14em 0.6em; background: var(--persona-paper); color: var(--persona-ink); font: 400 1.9rem/1.3 var(--persona-display); clip-path: polygon(0 10%, 98% 0, 100% 84%, 2% 100%); rotate: -1.5deg; }
+.blocks__uses { margin: 0 0 1rem; }
+@media (max-width: 62rem) {
+  .blocks .stage > div > div { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
 /* Docs */
 .page { display: grid; grid-template-columns: 17rem minmax(0, 1fr); align-items: start; }
 

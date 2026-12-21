@@ -74,7 +74,7 @@ export function usage(demo: string) {
   return [imports.join("\n"), jsx.replace(new RegExp(`^ {${indent}}`, "gm"), "")].filter(Boolean).join("\n\n");
 }
 
-function Example({ Demo, code, flush }: { Demo: ComponentType; code: string; flush: boolean }) {
+export function Example({ Demo, code, flush }: { Demo: ComponentType; code: string; flush: boolean }) {
   const [view, setView] = useState("preview");
   return (
     <>
