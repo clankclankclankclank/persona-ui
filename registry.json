@@ -563,31 +563,6 @@
       ]
     },
     {
-      "name": "persona-finisher",
-      "type": "registry:block",
-      "title": "Finisher",
-      "description": "A full-screen splash for the big moment.",
-      "categories": [
-        "overlay"
-      ],
-      "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-ransom-text.json"
-      ],
-      "files": [
-        {
-          "path": "registry/persona/finisher.tsx",
-          "type": "registry:component",
-          "target": "@components/persona/finisher.tsx"
-        },
-        {
-          "path": "registry/persona/finisher.css",
-          "type": "registry:file",
-          "target": "@components/persona/finisher.css"
-        }
-      ]
-    },
-    {
       "name": "persona-popover",
       "type": "registry:block",
       "title": "Popover",
@@ -1172,6 +1147,161 @@
       ]
     },
     {
+      "name": "persona-roster",
+      "type": "registry:block",
+      "title": "Roster",
+      "description": "The whole party in slices, with five animal masks to put on them.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/roster.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/roster.tsx"
+        },
+        {
+          "path": "registry/persona/roster.css",
+          "type": "registry:file",
+          "target": "@components/persona/roster.css"
+        },
+        {
+          "path": "registry/persona/masks.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/masks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-ink-field",
+      "type": "registry:block",
+      "title": "Ink Field",
+      "description": "Wet ink that breaks into halftone and runs from the pointer.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/ink-field.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/ink-field.tsx"
+        },
+        {
+          "path": "registry/persona/ink-field.css",
+          "type": "registry:file",
+          "target": "@components/persona/ink-field.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-finisher",
+      "type": "registry:block",
+      "title": "Finisher",
+      "description": "The crew slams in, the screen tears and the title lands.",
+      "categories": [
+        "overlay"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-ransom-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/finisher.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/finisher.tsx"
+        },
+        {
+          "path": "registry/persona/finisher.css",
+          "type": "registry:file",
+          "target": "@components/persona/finisher.css"
+        },
+        {
+          "path": "registry/persona/masks.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/masks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-turntable",
+      "type": "registry:block",
+      "title": "Turntable",
+      "description": "Now playing: a spinning record and the music as spikes.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/turntable.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/turntable.tsx"
+        },
+        {
+          "path": "registry/persona/turntable.css",
+          "type": "registry:file",
+          "target": "@components/persona/turntable.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-hit-counter",
+      "type": "registry:block",
+      "title": "Hit Counter",
+      "description": "A combo count that lands harder every hit and then drains.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/hit-counter.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/hit-counter.tsx"
+        },
+        {
+          "path": "registry/persona/hit-counter.css",
+          "type": "registry:file",
+          "target": "@components/persona/hit-counter.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-verdict",
+      "type": "registry:block",
+      "title": "Verdict",
+      "description": "A public poll where the split swings to the result.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/verdict.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/verdict.tsx"
+        },
+        {
+          "path": "registry/persona/verdict.css",
+          "type": "registry:file",
+          "target": "@components/persona/verdict.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1220,7 +1350,12 @@
         "https://clankclankclankclank.github.io/persona-ui/r/persona-command-wheel.json",
         "https://clankclankclankclank.github.io/persona-ui/r/persona-route-map.json",
         "https://clankclankclankclank.github.io/persona-ui/r/persona-day-roll.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-arcana-card.json"
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-arcana-card.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-roster.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-ink-field.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-turntable.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-hit-counter.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-verdict.json"
       ],
       "files": []
     }
