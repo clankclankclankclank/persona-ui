@@ -13,8 +13,8 @@
   transition: transform 0.14s var(--persona-snap);
 }
 
-.persona-button[data-tone="red"] { --text: var(--persona-paper); --fill: var(--persona-red); --back: var(--persona-paper); }
-.persona-button[data-tone="paper"] { --text: var(--persona-ink); --fill: var(--persona-paper); --back: var(--persona-red); }
+.persona-button[data-tone="main"] { --text: var(--persona-on-main); --fill: var(--persona-main); --back: var(--persona-paper); }
+.persona-button[data-tone="paper"] { --text: var(--persona-ink); --fill: var(--persona-paper); --back: var(--persona-main); }
 .persona-button[data-tone="ink"] { --text: var(--persona-paper); --fill: var(--persona-ink); --back: var(--persona-paper); }
 
 .persona-button::before,
@@ -44,7 +44,7 @@
 .persona-button:active:not(:disabled)::after { transform: translate(3px, 4px); }
 
 .persona-button:focus-visible {
-  outline: 3px solid var(--persona-paper);
+  outline: 3px solid currentColor;
   outline-offset: 12px;
 }
 
