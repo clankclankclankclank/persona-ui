@@ -136,3 +136,7 @@
 @keyframes persona-wheel-icon { from { scale: 0.2; rotate: -70deg; } }
 @keyframes persona-wheel-ghost { from { transform: translateX(30cqi); opacity: 0; } }
 @keyframes persona-wheel-hint { from { transform: translateX(100%); } }
+
+@container (max-width: 34rem) {
+  .persona-wheel__hint { bottom: 0; max-width: 46cqi; font-size: 0.8rem; }
+}

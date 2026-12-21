@@ -69,3 +69,11 @@
 
 @keyframes persona-route-card { from { transform: translateX(-100%); } }
 @keyframes persona-route-burst { to { rotate: 360deg; } }
+
+/* On a phone the map matters more than the note. */
+@container (max-width: 34rem) {
+  .persona-route__card { width: min(64cqi, 27rem); }
+  .persona-route__card p { display: none; }
+  .persona-route__card strong { font-size: 1.5rem; }
+  .persona-route__card div { font-size: 0.7rem; }
+}
