@@ -1,0 +1,14 @@
+.persona-badge {
+  display: inline-block;
+  padding: 0.12em 0.85em 0.18em 0.7em;
+  background: var(--persona-main);
+  color: var(--persona-on-main);
+  font: 400 1rem/1.3 var(--persona-display);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  clip-path: polygon(0 12%, 96% 0, 100% 80%, 5% 100%);
+  rotate: -2deg;
+}
+
+.persona-badge[data-tone="paper"] { background: var(--persona-paper); color: var(--persona-ink); }
+.persona-badge[data-tone="ink"] { background: var(--persona-ink); color: var(--persona-paper); }
