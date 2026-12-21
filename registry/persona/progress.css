@@ -1,0 +1,25 @@
+.persona-progress { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.3rem 1rem; width: 100%; }
+.persona-progress strong { font: 400 1.5rem/1.1 var(--persona-display); }
+
+.persona-progress > div {
+  grid-column: 1 / -1;
+  height: 1.7rem;
+  padding: 4px;
+  background: var(--persona-paper);
+  clip-path: polygon(0 18%, 100% 0, calc(100% - 0.6rem) 100%, 0.4rem 92%);
+}
+
+.persona-progress i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(115deg, var(--persona-main) var(--at), var(--persona-ink) calc(var(--at) + 1px));
+  clip-path: polygon(0 20%, 100% 0, calc(100% - 0.6rem) 100%, 0.4rem 90%);
+}
+
+.persona-progress[data-unknown] i { background: repeating-linear-gradient(115deg, var(--persona-main) 0 1.2rem, var(--persona-ink) 1.2rem 2.4rem) 0 0 / 2.648rem 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-progress[data-unknown] i { animation: persona-march 0.7s linear infinite; }
+}
+
+@keyframes persona-march { to { background-position-x: 2.648rem; } }
