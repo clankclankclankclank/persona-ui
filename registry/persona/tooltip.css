@@ -1,0 +1,28 @@
+.persona-tooltip { position: relative; display: inline-block; }
+
+.persona-tooltip > [role="tooltip"] {
+  position: absolute;
+  z-index: 10;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  width: max-content;
+  max-width: 15rem;
+  padding: 0.4rem 0.9rem 1rem;
+  background: var(--persona-paper);
+  color: var(--persona-ink);
+  font: 800 1.05rem/1.25 var(--persona-body);
+  clip-path: polygon(0 4px, 100% 0, calc(100% - 5px) calc(100% - 0.7rem), 58% calc(100% - 0.6rem), 47% 100%, 45% calc(100% - 0.6rem), 4px calc(100% - 0.5rem));
+  visibility: hidden;
+  transform: translateX(-50%) rotate(-2deg) scale(0.5);
+  transform-origin: 50% 100%;
+  transition: transform 0.14s var(--persona-snap), visibility 0.14s;
+}
+
+.persona-tooltip:not([data-dismissed]):is(:hover, :focus-within) > [role="tooltip"] {
+  visibility: visible;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-tooltip > [role="tooltip"] { transition: none; }
+}
