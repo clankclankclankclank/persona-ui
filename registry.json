@@ -7,7 +7,7 @@
       "name": "persona-base",
       "type": "registry:block",
       "title": "Base",
-      "description": "Colours, fonts, the magpie and the class helper every component shares.",
+      "description": "Themes, fonts, the magpie and the helpers every component shares.",
       "dependencies": [
         "@fontsource/abril-fatface",
         "@fontsource/alfa-slab-one",
@@ -27,9 +27,379 @@
           "target": "@components/persona/cx.ts"
         },
         {
+          "path": "registry/persona/keys.ts",
+          "type": "registry:file",
+          "target": "@components/persona/keys.ts"
+        },
+        {
           "path": "registry/persona/magpie.tsx",
           "type": "registry:component",
           "target": "@components/persona/magpie.tsx"
+        },
+        {
+          "path": "registry/persona/use-splash.ts",
+          "type": "registry:file",
+          "target": "@components/persona/use-splash.ts"
+        }
+      ]
+    },
+    {
+      "name": "persona-button",
+      "type": "registry:block",
+      "title": "Button",
+      "description": "A torn slab that bares its spikes on hover and focus.",
+      "categories": [
+        "inputs"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/button.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/button.tsx"
+        },
+        {
+          "path": "registry/persona/button.css",
+          "type": "registry:file",
+          "target": "@components/persona/button.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-checkbox",
+      "type": "registry:block",
+      "title": "Checkbox",
+      "description": "A box that gets ticked with a slash.",
+      "categories": [
+        "inputs"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/checkbox.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/checkbox.tsx"
+        },
+        {
+          "path": "registry/persona/checkbox.css",
+          "type": "registry:file",
+          "target": "@components/persona/checkbox.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-input",
+      "type": "registry:block",
+      "title": "Input",
+      "description": "Text field and text area, with a hint or an error underneath.",
+      "categories": [
+        "inputs"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/input.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/input.tsx"
+        },
+        {
+          "path": "registry/persona/input.css",
+          "type": "registry:file",
+          "target": "@components/persona/input.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-radio-group",
+      "type": "registry:block",
+      "title": "Radio Group",
+      "description": "Pick one. The star marks your choice.",
+      "categories": [
+        "inputs"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/radio-group.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/radio-group.tsx"
+        },
+        {
+          "path": "registry/persona/radio-group.css",
+          "type": "registry:file",
+          "target": "@components/persona/radio-group.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-segmented-control",
+      "type": "registry:block",
+      "title": "Segmented Control",
+      "description": "Pick one of a few, side by side.",
+      "categories": [
+        "inputs"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/segmented-control.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/segmented-control.tsx"
+        },
+        {
+          "path": "registry/persona/segmented-control.css",
+          "type": "registry:file",
+          "target": "@components/persona/segmented-control.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-select",
+      "type": "registry:block",
+      "title": "Select",
+      "description": "The browser's own dropdown in a torn frame.",
+      "categories": [
+        "inputs"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/select.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/select.tsx"
+        },
+        {
+          "path": "registry/persona/select.css",
+          "type": "registry:file",
+          "target": "@components/persona/select.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-slider",
+      "type": "registry:block",
+      "title": "Slider",
+      "description": "A wedge that gets louder to the right.",
+      "categories": [
+        "inputs"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/slider.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/slider.tsx"
+        },
+        {
+          "path": "registry/persona/slider.css",
+          "type": "registry:file",
+          "target": "@components/persona/slider.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-switch",
+      "type": "registry:block",
+      "title": "Switch",
+      "description": "On or off, thrown like a breaker.",
+      "categories": [
+        "inputs"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/switch.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/switch.tsx"
+        },
+        {
+          "path": "registry/persona/switch.css",
+          "type": "registry:file",
+          "target": "@components/persona/switch.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-toggle-group",
+      "type": "registry:block",
+      "title": "Toggle Group",
+      "description": "Pick any number of a few.",
+      "categories": [
+        "inputs"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/toggle-group.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/toggle-group.tsx"
+        },
+        {
+          "path": "registry/persona/segmented-control.css",
+          "type": "registry:file",
+          "target": "@components/persona/segmented-control.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-accordion",
+      "type": "registry:block",
+      "title": "Accordion",
+      "description": "Stacked strips that open to show more.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/accordion.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/accordion.tsx"
+        },
+        {
+          "path": "registry/persona/accordion.css",
+          "type": "registry:file",
+          "target": "@components/persona/accordion.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-alert",
+      "type": "registry:block",
+      "title": "Alert",
+      "description": "A message that matters, in two volumes.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/alert.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/alert.tsx"
+        },
+        {
+          "path": "registry/persona/alert.css",
+          "type": "registry:file",
+          "target": "@components/persona/alert.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-badge",
+      "type": "registry:block",
+      "title": "Badge",
+      "description": "A small crooked label.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/badge.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/badge.tsx"
+        },
+        {
+          "path": "registry/persona/badge.css",
+          "type": "registry:file",
+          "target": "@components/persona/badge.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-card",
+      "type": "registry:block",
+      "title": "Card",
+      "description": "A torn panel with a title strip. Three tones.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/card.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/card.tsx"
+        },
+        {
+          "path": "registry/persona/card.css",
+          "type": "registry:file",
+          "target": "@components/persona/card.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-chat-log",
+      "type": "registry:block",
+      "title": "Chat Log",
+      "description": "A group chat strung together with a crooked line.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/chat-log.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/chat-log.tsx"
+        },
+        {
+          "path": "registry/persona/chat-log.css",
+          "type": "registry:file",
+          "target": "@components/persona/chat-log.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-date-card",
+      "type": "registry:block",
+      "title": "Date Card",
+      "description": "Today's date, the weather and the part of the day.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/date-card.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/date-card.tsx"
+        },
+        {
+          "path": "registry/persona/date-card.css",
+          "type": "registry:file",
+          "target": "@components/persona/date-card.css"
         }
       ]
     },
@@ -37,7 +407,10 @@
       "name": "persona-ransom-text",
       "type": "registry:block",
       "title": "Ransom Text",
-      "description": "Any string as cut-out letters.",
+      "description": "Turns any string into cut-out letters. The same text and seed always cut the same way.",
+      "categories": [
+        "display"
+      ],
       "registryDependencies": [
         "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
       ],
@@ -60,49 +433,75 @@
       ]
     },
     {
-      "name": "persona-slash-menu",
+      "name": "persona-speech-box",
       "type": "registry:block",
-      "title": "Slash Menu",
-      "description": "A keyboard-ready menu with a blade that cuts to the current item.",
+      "title": "Speech Box",
+      "description": "Typed dialogue, one line at a time.",
+      "categories": [
+        "display"
+      ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-button.json"
       ],
       "files": [
         {
-          "path": "registry/persona/slash-menu.tsx",
+          "path": "registry/persona/speech-box.tsx",
           "type": "registry:component",
-          "target": "@components/persona/slash-menu.tsx"
+          "target": "@components/persona/speech-box.tsx"
         },
         {
-          "path": "registry/persona/slash-menu.css",
+          "path": "registry/persona/speech-box.css",
           "type": "registry:file",
-          "target": "@components/persona/slash-menu.css"
-        },
-        {
-          "path": "registry/persona/menu.ts",
-          "type": "registry:file",
-          "target": "@components/persona/menu.ts"
+          "target": "@components/persona/speech-box.css"
         }
       ]
     },
     {
-      "name": "persona-button",
+      "name": "persona-stat-tile",
       "type": "registry:block",
-      "title": "Button",
-      "description": "A torn slab that spikes on hover and focus.",
+      "title": "Stat Tile",
+      "description": "One number, said loudly.",
+      "categories": [
+        "display"
+      ],
       "registryDependencies": [
         "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
       ],
       "files": [
         {
-          "path": "registry/persona/button.tsx",
+          "path": "registry/persona/stat-tile.tsx",
           "type": "registry:component",
-          "target": "@components/persona/button.tsx"
+          "target": "@components/persona/stat-tile.tsx"
         },
         {
-          "path": "registry/persona/button.css",
+          "path": "registry/persona/stat-tile.css",
           "type": "registry:file",
-          "target": "@components/persona/button.css"
+          "target": "@components/persona/stat-tile.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-table",
+      "type": "registry:block",
+      "title": "Table",
+      "description": "Rows cut from paper strips.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/table.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/table.tsx"
+        },
+        {
+          "path": "registry/persona/table.css",
+          "type": "registry:file",
+          "target": "@components/persona/table.css"
         }
       ]
     },
@@ -110,7 +509,10 @@
       "name": "persona-calling-card",
       "type": "registry:block",
       "title": "Calling Card",
-      "description": "A native dialog thrown onto the table.",
+      "description": "A dialog thrown onto the table.",
+      "categories": [
+        "overlay"
+      ],
       "registryDependencies": [
         "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
         "https://clankclankclankclank.github.io/persona-ui/r/persona-button.json",
@@ -130,24 +532,47 @@
       ]
     },
     {
-      "name": "persona-speech-box",
+      "name": "persona-confirm",
       "type": "registry:block",
-      "title": "Speech Box",
-      "description": "Typed dialogue, one line at a time.",
+      "title": "Confirm",
+      "description": "A calling card that asks before doing something you can't undo.",
+      "categories": [
+        "overlay"
+      ],
       "registryDependencies": [
         "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-button.json"
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-button.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-calling-card.json"
       ],
       "files": [
         {
-          "path": "registry/persona/speech-box.tsx",
+          "path": "registry/persona/confirm.tsx",
           "type": "registry:component",
-          "target": "@components/persona/speech-box.tsx"
+          "target": "@components/persona/confirm.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-cut-in",
+      "type": "registry:block",
+      "title": "Cut-in",
+      "description": "A strip of glaring eyes that slashes across the screen.",
+      "categories": [
+        "overlay"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/cut-in.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/cut-in.tsx"
         },
         {
-          "path": "registry/persona/speech-box.css",
+          "path": "registry/persona/cut-in.css",
           "type": "registry:file",
-          "target": "@components/persona/speech-box.css"
+          "target": "@components/persona/cut-in.css"
         }
       ]
     },
@@ -156,6 +581,9 @@
       "type": "registry:block",
       "title": "Finisher",
       "description": "A full-screen splash for the big moment.",
+      "categories": [
+        "overlay"
+      ],
       "registryDependencies": [
         "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
         "https://clankclankclankclank.github.io/persona-ui/r/persona-ransom-text.json"
@@ -174,10 +602,423 @@
       ]
     },
     {
+      "name": "persona-popover",
+      "type": "registry:block",
+      "title": "Popover",
+      "description": "Extra detail that pops out of a button.",
+      "categories": [
+        "overlay"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/popover.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/popover.tsx"
+        },
+        {
+          "path": "registry/persona/popover.css",
+          "type": "registry:file",
+          "target": "@components/persona/popover.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-toast",
+      "type": "registry:block",
+      "title": "Toast",
+      "description": "A quick message that slides in and leaves by itself.",
+      "categories": [
+        "overlay"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/toast.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/toast.tsx"
+        },
+        {
+          "path": "registry/persona/toast.css",
+          "type": "registry:file",
+          "target": "@components/persona/toast.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-tooltip",
+      "type": "registry:block",
+      "title": "Tooltip",
+      "description": "A hint on hover and focus.",
+      "categories": [
+        "overlay"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/tooltip.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/tooltip.tsx"
+        },
+        {
+          "path": "registry/persona/tooltip.css",
+          "type": "registry:file",
+          "target": "@components/persona/tooltip.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-wipe",
+      "type": "registry:block",
+      "title": "Wipe",
+      "description": "Swaps the page behind a growing star. Wrap any state update in it.",
+      "categories": [
+        "overlay"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/wipe.ts",
+          "type": "registry:file",
+          "target": "@components/persona/wipe.ts"
+        },
+        {
+          "path": "registry/persona/wipe.css",
+          "type": "registry:file",
+          "target": "@components/persona/wipe.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-breadcrumb",
+      "type": "registry:block",
+      "title": "Breadcrumb",
+      "description": "Where you are, split by slashes.",
+      "categories": [
+        "navigation"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/breadcrumb.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/breadcrumb.tsx"
+        },
+        {
+          "path": "registry/persona/breadcrumb.css",
+          "type": "registry:file",
+          "target": "@components/persona/breadcrumb.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-pagination",
+      "type": "registry:block",
+      "title": "Pagination",
+      "description": "Page numbers with the current one torn out.",
+      "categories": [
+        "navigation"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/pagination.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/pagination.tsx"
+        },
+        {
+          "path": "registry/persona/pagination.css",
+          "type": "registry:file",
+          "target": "@components/persona/pagination.css"
+        },
+        {
+          "path": "registry/persona/pages.ts",
+          "type": "registry:file",
+          "target": "@components/persona/pages.ts"
+        }
+      ]
+    },
+    {
+      "name": "persona-slash-menu",
+      "type": "registry:block",
+      "title": "Slash Menu",
+      "description": "A list with a blade that cuts to the item you're on.",
+      "categories": [
+        "navigation"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/slash-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/slash-menu.tsx"
+        },
+        {
+          "path": "registry/persona/slash-menu.css",
+          "type": "registry:file",
+          "target": "@components/persona/slash-menu.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-tabs",
+      "type": "registry:block",
+      "title": "Tabs",
+      "description": "Slanted tabs over a paper panel.",
+      "categories": [
+        "navigation"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/tabs.tsx"
+        },
+        {
+          "path": "registry/persona/tabs.css",
+          "type": "registry:file",
+          "target": "@components/persona/tabs.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-alert-gauge",
+      "type": "registry:block",
+      "title": "Alert Gauge",
+      "description": "A half-dial of spikes that fills as things get worse.",
+      "categories": [
+        "data"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/alert-gauge.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/alert-gauge.tsx"
+        },
+        {
+          "path": "registry/persona/alert-gauge.css",
+          "type": "registry:file",
+          "target": "@components/persona/alert-gauge.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-bar-chart",
+      "type": "registry:block",
+      "title": "Bar Chart",
+      "description": "Torn bars, with one picked out.",
+      "categories": [
+        "data"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/bar-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/bar-chart.tsx"
+        },
+        {
+          "path": "registry/persona/chart-frame.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/chart-frame.tsx"
+        },
+        {
+          "path": "registry/persona/chart.css",
+          "type": "registry:file",
+          "target": "@components/persona/chart.css"
+        },
+        {
+          "path": "registry/persona/chart.ts",
+          "type": "registry:file",
+          "target": "@components/persona/chart.ts"
+        }
+      ]
+    },
+    {
+      "name": "persona-countdown",
+      "type": "registry:block",
+      "title": "Countdown",
+      "description": "Time running out, one tile per digit.",
+      "categories": [
+        "data"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/countdown.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/countdown.tsx"
+        },
+        {
+          "path": "registry/persona/countdown.css",
+          "type": "registry:file",
+          "target": "@components/persona/countdown.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-line-chart",
+      "type": "registry:block",
+      "title": "Line Chart",
+      "description": "One sharp line over time.",
+      "categories": [
+        "data"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/line-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/line-chart.tsx"
+        },
+        {
+          "path": "registry/persona/chart-frame.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/chart-frame.tsx"
+        },
+        {
+          "path": "registry/persona/chart.css",
+          "type": "registry:file",
+          "target": "@components/persona/chart.css"
+        },
+        {
+          "path": "registry/persona/chart.ts",
+          "type": "registry:file",
+          "target": "@components/persona/chart.ts"
+        }
+      ]
+    },
+    {
+      "name": "persona-meter",
+      "type": "registry:block",
+      "title": "Meter",
+      "description": "A count shown in slanted notches.",
+      "categories": [
+        "data"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/meter.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/meter.tsx"
+        },
+        {
+          "path": "registry/persona/meter.css",
+          "type": "registry:file",
+          "target": "@components/persona/meter.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-party-bar",
+      "type": "registry:block",
+      "title": "Party Bar",
+      "description": "One party member: face, health and spirit.",
+      "categories": [
+        "data"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/party-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/party-bar.tsx"
+        },
+        {
+          "path": "registry/persona/party-bar.css",
+          "type": "registry:file",
+          "target": "@components/persona/party-bar.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-progress",
+      "type": "registry:block",
+      "title": "Progress",
+      "description": "How far along something is, or just that it's moving.",
+      "categories": [
+        "data"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/progress.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/progress.tsx"
+        },
+        {
+          "path": "registry/persona/progress.css",
+          "type": "registry:file",
+          "target": "@components/persona/progress.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-rank",
+      "type": "registry:block",
+      "title": "Rank",
+      "description": "A bond that grows one star at a time.",
+      "categories": [
+        "data"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/rank.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/rank.tsx"
+        },
+        {
+          "path": "registry/persona/rank.css",
+          "type": "registry:file",
+          "target": "@components/persona/rank.css"
+        }
+      ]
+    },
+    {
       "name": "persona-stat-star",
       "type": "registry:block",
       "title": "Stat Star",
-      "description": "A radar chart with teeth.",
+      "description": "A radar chart with teeth. It reshapes when the numbers change.",
+      "categories": [
+        "data"
+      ],
       "registryDependencies": [
         "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
       ],
@@ -200,41 +1041,51 @@
       ]
     },
     {
-      "name": "persona-wipe",
-      "type": "registry:block",
-      "title": "Wipe",
-      "description": "Run a state update behind a star-shaped page wipe.",
-      "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
-      ],
-      "files": [
-        {
-          "path": "registry/persona/wipe.ts",
-          "type": "registry:file",
-          "target": "@components/persona/wipe.ts"
-        },
-        {
-          "path": "registry/persona/wipe.css",
-          "type": "registry:file",
-          "target": "@components/persona/wipe.css"
-        }
-      ]
-    },
-    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
-      "description": "All eight components.",
+      "description": "All 40 components.",
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-ransom-text.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-slash-menu.json",
         "https://clankclankclankclank.github.io/persona-ui/r/persona-button.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-calling-card.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-checkbox.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-input.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-radio-group.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-segmented-control.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-select.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-slider.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-switch.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-toggle-group.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-accordion.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-alert.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-badge.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-card.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-chat-log.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-date-card.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-ransom-text.json",
         "https://clankclankclankclank.github.io/persona-ui/r/persona-speech-box.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-stat-tile.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-table.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-calling-card.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-confirm.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-cut-in.json",
         "https://clankclankclankclank.github.io/persona-ui/r/persona-finisher.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-stat-star.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-wipe.json"
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-popover.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-toast.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-tooltip.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-wipe.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-breadcrumb.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-pagination.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-slash-menu.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-tabs.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-alert-gauge.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-bar-chart.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-countdown.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-line-chart.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-meter.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-party-bar.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-progress.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-rank.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-stat-star.json"
       ],
       "files": []
     }
