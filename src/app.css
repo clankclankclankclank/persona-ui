@@ -1,0 +1,139 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--persona-red);
+  color: var(--persona-paper);
+  font: 500 1.2rem/1.4 var(--persona-body);
+}
+
+.page {
+  --field: var(--persona-red);
+  --slab: var(--persona-ink);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: auto 1fr / minmax(23rem, 34vw) 1fr;
+  gap: 1.5rem 0;
+  min-height: 100dvh;
+  overflow: clip;
+  background:
+    linear-gradient(100deg, transparent 30%, var(--field) 75%),
+    radial-gradient(circle, rgb(0 0 0 / 0.42) 30%, transparent 33%) 0 0 / 14px 14px,
+    var(--field);
+}
+
+/* The wipe demo swaps the field and the slab. */
+.page[data-flipped] {
+  --field: var(--persona-ink);
+  --slab: var(--persona-red);
+  --persona-menu-shadow: var(--persona-red);
+}
+
+header { padding: 1.9rem 0 0 2.6rem; }
+header p { max-width: 21rem; margin: 0.9rem 0 0; font-weight: 800; font-size: 1.3rem; line-height: 1.25; }
+
+.logo { margin: 0; font-size: clamp(2.25rem, 3.5vw, 4.4rem); line-height: 1; }
+
+nav { padding: 0 0 2.5rem 2.6rem; font-size: clamp(1.9rem, min(3.1vw, 5.6vh), 3.4rem); }
+
+main {
+  position: relative;
+  isolation: isolate;
+  grid-area: 1 / 2 / 3 / 3;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-width: 0;
+  padding: 2.4rem 3.5rem 2rem 8.5rem;
+  --persona-menu-shadow: var(--persona-red);
+}
+
+main::before,
+main::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: var(--slab);
+  clip-path: polygon(13% 0, 100% 0, 100% 100%, 0 100%, 7% 61%, 3.5% 58%);
+}
+
+main::before {
+  z-index: -3;
+  inset: 0 0 0 -1.4rem;
+  background: var(--persona-paper);
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%, 6.4% 62%, 2% 57%);
+}
+
+.stage-bird {
+  position: absolute;
+  z-index: -1;
+  top: 1rem;
+  right: -3rem;
+  width: 24rem;
+  color: var(--field);
+}
+
+.stage-bird path:nth-child(n + 2) { fill: var(--slab); }
+
+main h2 { margin: 0 0 0 1.5rem; font: 400 clamp(2.6rem, 5vw, 4.6rem)/1 var(--persona-display); text-transform: uppercase; transform: rotate(-2deg) skewX(-9deg); transform-origin: 0 100%; }
+.about { max-width: 27rem; margin: 1.1rem 0 0 1rem; font-size: 1.3rem; }
+
+.live { display: grid; align-items: center; justify-items: start; min-height: 16rem; padding: 1.8rem 0 2.2rem 1rem; }
+
+.row { display: flex; flex-wrap: wrap; align-items: end; gap: 1.6rem 1.8rem; }
+.row > .persona-button { font-size: 1.6rem; }
+.stack { display: grid; gap: 2.2rem; width: 100%; }
+.stack--center { justify-items: center; width: min(100%, 26rem); }
+
+.ransom-live { min-height: 1.3em; font-size: clamp(2.8rem, 6.4vw, 6rem); line-height: 1; }
+.menu-live { font-size: clamp(2.2rem, 4vw, 3.6rem); }
+
+.field { display: grid; gap: 0.3rem; font-weight: 800; }
+.field input {
+  width: 17rem;
+  max-width: 100%;
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--persona-paper);
+  color: var(--persona-ink);
+  font: 500 1.25rem/1.3 var(--persona-body);
+}
+
+.field input:focus-visible,
+pre:focus-visible { outline: 3px solid var(--persona-paper); outline-offset: 4px; }
+
+.install { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem 2rem; }
+
+.install pre {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.7rem 1.2rem;
+  overflow-x: auto;
+  background: var(--persona-paper);
+  color: var(--persona-ink);
+}
+
+code { font: 500 0.95rem/1.45 ui-monospace, Menlo, Consolas, monospace; }
+.command { overflow-wrap: anywhere; }
+
+@media (max-width: 62rem) {
+  .page { grid-template: none / minmax(0, 1fr); }
+  header { padding: 1.6rem 1.4rem 0; }
+  nav { padding: 0 1.4rem 1rem; font-size: 2.1rem; }
+  main { grid-area: auto; padding: 5rem 1.4rem 2rem; }
+  main::after { clip-path: polygon(0 3.2rem, 58% 1.2rem, 62% 2.4rem, 100% 0.6rem, 100% 100%, 0 100%); }
+  main::before { inset: 0; clip-path: polygon(0 2.2rem, 57% 0.3rem, 63% 1.6rem, 100% 0, 100% 100%, 0 100%); }
+  main h2, .about, .live { margin-left: 0; padding-left: 0; }
+  .stage-bird { width: 11rem; right: -1.5rem; top: 2rem; }
+  .live { min-height: 17rem; }
+  .install { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .install pre { width: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main { animation: stage-in 0.28s cubic-bezier(0.1, 0.9, 0.2, 1); }
+}
+
+@keyframes stage-in { from { transform: translateX(9%) skewX(-5deg); } }
