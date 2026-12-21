@@ -1254,30 +1254,6 @@
       ]
     },
     {
-      "name": "persona-hit-counter",
-      "type": "registry:block",
-      "title": "Hit Counter",
-      "description": "A combo count that lands harder every hit and then drains.",
-      "categories": [
-        "showpieces"
-      ],
-      "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
-      ],
-      "files": [
-        {
-          "path": "registry/persona/hit-counter.tsx",
-          "type": "registry:component",
-          "target": "@components/persona/hit-counter.tsx"
-        },
-        {
-          "path": "registry/persona/hit-counter.css",
-          "type": "registry:file",
-          "target": "@components/persona/hit-counter.css"
-        }
-      ]
-    },
-    {
       "name": "persona-verdict",
       "type": "registry:block",
       "title": "Verdict",
@@ -1298,6 +1274,30 @@
           "path": "registry/persona/verdict.css",
           "type": "registry:file",
           "target": "@components/persona/verdict.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-combo-counter",
+      "type": "registry:block",
+      "title": "Combo Counter",
+      "description": "A combo count that lands harder every hit and then drains.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/combo-counter.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/combo-counter.tsx"
+        },
+        {
+          "path": "registry/persona/combo-counter.css",
+          "type": "registry:file",
+          "target": "@components/persona/combo-counter.css"
         }
       ]
     },
@@ -1354,8 +1354,8 @@
         "https://clankclankclankclank.github.io/persona-ui/r/persona-roster.json",
         "https://clankclankclankclank.github.io/persona-ui/r/persona-ink-field.json",
         "https://clankclankclankclank.github.io/persona-ui/r/persona-turntable.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-hit-counter.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-verdict.json"
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-verdict.json",
+        "https://clankclankclankclank.github.io/persona-ui/r/persona-combo-counter.json"
       ],
       "files": []
     }
