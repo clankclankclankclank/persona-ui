@@ -1,0 +1,89 @@
+.persona-card {
+  width: min(36rem, calc(100vw - 3rem));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: var(--persona-paper);
+  font: 500 1.25rem/1.4 var(--persona-body);
+  opacity: 0;
+  transform: rotate(-24deg) scale(0.4);
+  transition: transform 0.2s ease-in, opacity 0.2s, display 0.2s allow-discrete, overlay 0.2s allow-discrete;
+}
+
+.persona-card[open] {
+  opacity: 1;
+  transform: rotate(-3deg);
+  transition: transform 0.34s var(--persona-snap), opacity 0.08s, display 0.34s allow-discrete, overlay 0.34s allow-discrete;
+}
+
+@starting-style {
+  .persona-card[open] {
+    opacity: 0;
+    transform: rotate(22deg) scale(2.6);
+  }
+}
+
+.persona-card::before,
+.persona-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.4rem;
+  background: var(--persona-dots) 0 0 / 11px 11px, var(--persona-red);
+  clip-path: polygon(1% 3%, 48% 0, 99% 4%, 97% 52%, 100% 97%, 55% 100%, 0 95%, 2% 44%);
+}
+
+.persona-card::before {
+  z-index: -2;
+  inset: -1.1rem -1.3rem -1.4rem -1rem;
+  background: var(--persona-paper);
+  clip-path: polygon(0 6%, 40% 1%, 97% 0, 100% 60%, 96% 100%, 50% 96%, 3% 100%, 1% 50%);
+}
+
+.persona-card::backdrop {
+  background: rgb(0 0 0 / 0.82);
+}
+
+.persona-card__sheet {
+  position: relative;
+  isolation: isolate;
+  max-height: calc(100dvh - 6rem);
+  overflow: auto;
+  padding: 2rem 2.2rem 2.2rem;
+}
+
+.persona-card__mark {
+  position: absolute;
+  z-index: -1;
+  top: 1.2rem;
+  right: 0.8rem;
+  width: min(45%, 15rem);
+  color: var(--persona-ink);
+}
+
+.persona-card__title {
+  margin: 0 0 1.4rem;
+  font-size: clamp(2.2rem, 8vw, 3.5rem);
+  line-height: 1;
+}
+
+/* Solid backing: body text stays readable over the halftone. */
+.persona-card__body {
+  width: fit-content;
+  max-width: 26rem;
+  margin-bottom: 1.6rem;
+  padding: 0.7rem 1rem;
+  background: var(--persona-ink);
+}
+
+.persona-card__body > :first-child { margin-top: 0; }
+.persona-card__body > :last-child { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-card,
+  .persona-card[open] { transition: none; }
+}
