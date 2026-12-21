@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { niceMax } from "../registry/persona/chart.ts";
 import { nextIndex } from "../registry/persona/keys.ts";
 import { pageWindow } from "../registry/persona/pages.ts";
 import { cutLetters } from "../registry/persona/ransom.ts";
 import { starClip, starPoints } from "../registry/persona/star.ts";
+import { elbow, findRoute, tracePath } from "../registry/persona/route.ts";
+import { tokens } from "../src/highlight.ts";
 import { readApi } from "../src/props.ts";
 
 test("ransom letters are stable, keep the text, and never repeat a tone or face", () => {
@@ -70,9 +72,42 @@ test("chart scale rounds up and survives empty data", () => {
 test("docs read props, defaults and inherited fields from the source", () => {
   const read = (file: string) => readApi(readFileSync(new URL(`../registry/persona/${file}`, import.meta.url), "utf8"));
   const [slider] = read("slider.tsx");
-  assert.deepEqual(slider.props.find((p) => p.name === "max"), { name: "max", type: "number", required: false, fallback: "100", about: undefined });
+  assert.deepEqual(slider.props.find((p) => p.name === "max"), { name: "max", type: "number", required: false, fallback: "100", about: "Biggest value." });
   assert.equal(slider.props.find((p) => p.name === "unit")?.about, 'Shown after the number, like "%".');
   const input = read("input.tsx").find((part) => part.name === "InputProps")!;
   assert.deepEqual(input.props.map((p) => p.name), ["label", "hint", "error"]);
   assert.equal(input.also, "InputHTMLAttributes<HTMLInputElement>");
+});
+
+test("highlight keeps every character and finds each kind", () => {
+  const code = 'import { A } from "./a"; // note\n<A tone=\'ink\' />';
+  const parts = tokens(code);
+  assert.equal(parts.map(([text]) => text).join(""), code);
+  assert.deepEqual(
+    parts.filter(([, kind]) => kind).map(([text, kind]) => `${kind}:${text}`),
+    ["keyword:import", "keyword:from", 'string:"./a"', "comment:// note", "tag:<A", "string:'ink'"],
+  );
+});
+
+test("routes take the fewest stops, change lines, and bend the same both ways", () => {
+  const lines = [["a", "b", "c"], ["c", "d"], ["x"]];
+  assert.deepEqual(findRoute(lines, "a", "d"), ["a", "b", "c", "d"]);
+  assert.deepEqual(findRoute(lines, "d", "a"), ["d", "c", "b", "a"]);
+  assert.deepEqual(findRoute(lines, "a", "a"), ["a"]);
+  assert.deepEqual(findRoute(lines, "a", "x"), []);
+  assert.deepEqual(elbow({ id: "a", x: 0, y: 0 }, { id: "b", x: 10, y: 4 }), [[0, 0], [4, 4], [10, 4]]);
+  const stops = new Map(["a", "b"].map((id, i) => [id, { id, x: i * 10, y: i * 4 }]));
+  const there = tracePath(stops, [["a", "b"]], ["a", "b"]);
+  const back = tracePath(stops, [["a", "b"]], ["b", "a"]);
+  assert.equal(back, `M${there.slice(1).split("L").reverse().join("L")}`);
+});
+
+test("copied components import only react, each other and fonts", () => {
+  const dir = new URL("../registry/persona/", import.meta.url);
+  for (const file of readdirSync(dir).filter((name) => /\.(tsx?)$/.test(name))) {
+    const source = readFileSync(new URL(file, dir), "utf8");
+    for (const [, from] of source.matchAll(/(?:from|import)\s+"([^"]+)"/g)) {
+      assert.match(from, /^(react|react-dom|\.\/[\w.-]+|@fontsource[\w/@.-]*)$/, `${file} imports ${from}`);
+    }
+  }
 });
