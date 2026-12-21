@@ -1,0 +1,85 @@
+.persona-menu {
+  display: grid;
+  justify-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.persona-menu button {
+  position: relative;
+  isolation: isolate;
+  padding: 0.05em 0.5em 0.08em 0.3em;
+  border: 0;
+  background: none;
+  color: var(--persona-menu-color, var(--persona-paper));
+  font: 400 1em/1.16 var(--persona-display);
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: translateX(var(--shift, 0)) rotate(var(--tilt, 0deg)) skewX(-9deg);
+  transition: transform 0.14s var(--persona-snap), color 0.06s;
+}
+
+/* Hand-set, so a list never looks ruled. */
+.persona-menu li:nth-child(4n + 1) button { --tilt: -3deg; --shift: 0.1em; }
+.persona-menu li:nth-child(4n + 2) button { --tilt: 1.5deg; --shift: 0.55em; }
+.persona-menu li:nth-child(4n + 3) button { --tilt: -1.5deg; --shift: 0.2em; }
+.persona-menu li:nth-child(4n + 4) button { --tilt: 2.5deg; --shift: 0.75em; }
+
+.persona-menu button::before,
+.persona-menu button::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.1em -0.7em -0.12em -0.45em;
+  background: var(--persona-paper);
+  clip-path: polygon(0 34%, 9% 8%, 100% 0, 88% 46%, 97% 88%, 6% 100%, 11% 62%);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.12s ease-in;
+}
+
+.persona-menu button::before {
+  z-index: -2;
+  inset: -0.2em -1.05em -0.26em -0.7em;
+  background: var(--persona-menu-shadow, var(--persona-ink));
+  clip-path: polygon(3% 12%, 60% 14%, 100% 4%, 92% 52%, 100% 100%, 40% 88%, 0 94%);
+}
+
+.persona-menu button[data-active] {
+  color: var(--persona-ink);
+  transform: translateX(calc(var(--shift, 0em) + 0.35em)) rotate(var(--tilt)) skewX(-9deg) scale(1.1);
+}
+
+.persona-menu button[data-active]::before,
+.persona-menu button[data-active]::after {
+  transform: none;
+  transition: transform 0.18s var(--persona-snap);
+}
+
+.persona-menu button:focus-visible {
+  outline: 3px solid var(--persona-paper);
+  outline-offset: 0.3em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-menu button[data-active]::after { animation: persona-jitter 0.5s steps(1) infinite; }
+  .persona-menu button[data-active]::before { animation: persona-jitter-back 0.5s steps(1) -0.17s infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-menu button,
+  .persona-menu button::before,
+  .persona-menu button::after { transition: none !important; }
+}
+
+@keyframes persona-jitter {
+  33% { clip-path: polygon(2% 26%, 7% 2%, 98% 5%, 91% 40%, 100% 94%, 4% 95%, 9% 68%); }
+  66% { clip-path: polygon(0 40%, 11% 5%, 97% 0, 86% 52%, 95% 82%, 8% 100%, 13% 58%); }
+}
+
+@keyframes persona-jitter-back {
+  33% { clip-path: polygon(0 18%, 55% 8%, 97% 0, 94% 46%, 98% 94%, 44% 94%, 3% 100%); }
+  66% { clip-path: polygon(4% 6%, 64% 16%, 100% 8%, 90% 58%, 96% 100%, 36% 84%, 1% 90%); }
+}
