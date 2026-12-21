@@ -1,0 +1,58 @@
+.persona-verdict {
+  --yes: 50;
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 8;
+  width: 100%;
+  overflow: hidden;
+  background: var(--persona-ink);
+  color: var(--persona-paper);
+}
+
+/* Everything left of a slanted line is yes. The line sits at the share. */
+.persona-verdict__yes {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--persona-dots) 0 0 / 10px 10px, var(--persona-main);
+  clip-path: polygon(0 0, calc(var(--yes) * 1% + 7cqi) 0, calc(var(--yes) * 1% - 7cqi) 100%, 0 100%);
+}
+
+.persona-verdict__yes::after { content: ""; position: absolute; inset: 0; background: var(--persona-paper); clip-path: polygon(calc(var(--yes) * 1% + 6.2cqi) 0, calc(var(--yes) * 1% + 7.4cqi) 0, calc(var(--yes) * 1% - 6.2cqi) 100%, calc(var(--yes) * 1% - 7.4cqi) 100%); }
+
+.persona-verdict__question { position: absolute; top: 4cqi; left: 50%; max-width: 70cqi; margin: 0; padding: 0.3em 1.2em 0.4em; background: var(--persona-paper); color: var(--persona-ink); font: 400 3.4cqi/1.15 var(--persona-display); text-align: center; text-transform: uppercase; clip-path: polygon(2% 0, 100% 8%, 98% 100%, 0 92%); translate: -50% 0; rotate: -2deg; }
+
+.persona-verdict__numbers { position: absolute; inset: 0; }
+.persona-verdict__numbers > span { position: absolute; bottom: 9cqi; display: grid; gap: 0.5cqi; font-family: var(--persona-display); line-height: 0.9; }
+.persona-verdict__numbers [data-side="yes"] { left: 4cqi; justify-items: start; color: var(--persona-on-main); }
+.persona-verdict__numbers [data-side="no"] { right: 4cqi; justify-items: end; }
+.persona-verdict__numbers b { padding: 0.1em 0.6em 0.15em; background: var(--persona-ink); color: var(--persona-paper); font-size: 2.6cqi; font-weight: 400; text-transform: uppercase; }
+.persona-verdict__numbers [data-side="no"] b { background: var(--persona-paper); color: var(--persona-ink); }
+.persona-verdict__numbers strong { display: flex; align-items: flex-start; font-size: 16cqi; font-weight: 400; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; transform: skewX(-8deg); }
+.persona-verdict__numbers small { margin: 1cqi 0 0 0.6cqi; font-size: 0.4em; }
+
+.persona-verdict__votes { position: absolute; top: 12.5cqi; left: 50%; padding: 0.15em 0.8em 0.2em; background: var(--persona-ink); font: 800 max(0.85rem, 1.8cqi)/1.2 var(--persona-body); translate: -50% 0; }
+
+/* A news ticker along the bottom: the list is drawn twice so the loop has no seam. */
+.persona-verdict__crowd {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  gap: 1.2cqi;
+  width: max-content;
+  margin: 0;
+  padding: 1cqi 0;
+  list-style: none;
+}
+
+.persona-verdict__crowd li { flex: none; padding: 0.35em 0.9em 0.45em; background: var(--persona-paper); color: var(--persona-ink); font: 600 max(0.8rem, 1.7cqi)/1.2 var(--persona-body); white-space: nowrap; clip-path: polygon(0 0, 100% 6%, 98% 100%, 2% 94%); }
+.persona-verdict__crowd li:nth-child(even) { background: var(--persona-ink); color: var(--persona-paper); box-shadow: inset 0 0 0 0.2cqi var(--persona-paper); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-verdict__crowd { animation: persona-verdict-crowd calc(var(--count) * 4.5s) linear infinite; }
+}
+
+@keyframes persona-verdict-crowd { to { translate: calc(-50% - 0.6cqi) 0; } }
