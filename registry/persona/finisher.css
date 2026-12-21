@@ -9,58 +9,70 @@
   padding: 0;
   overflow: hidden;
   border: 0;
-  background: var(--persona-main);
+  background: var(--persona-dots) 0 0 / 14px 14px, var(--persona-main);
+  /* Read here, before the bird swaps paper and ink for itself. */
+  --bird: var(--persona-paper);
 }
 
-.persona-finisher__rays {
-  position: absolute;
-  inset: -60vmax;
-  background: repeating-conic-gradient(from 4deg at 50% 50%, var(--persona-ink) 0 5deg, transparent 5deg 13deg, var(--persona-ink) 13deg 15deg, transparent 15deg 24deg);
-  mask: radial-gradient(circle, transparent 18vmax, #000 18.2vmax);
-}
+.persona-finisher > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-.persona-finisher__bird {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(92vw, 110vh);
-  color: var(--persona-ink);
-  translate: -50% -66%;
-  rotate: -8deg;
-}
+.persona-finisher__bird { position: absolute; top: 42%; left: 50%; width: min(76vw, 92vh); color: var(--bird); --persona-paper: var(--persona-ink); filter: drop-shadow(1vw 1vw 0 var(--persona-main)); translate: -50% -54%; rotate: -8deg; }
 
 .persona-finisher__band {
   position: absolute;
-  bottom: 9%;
+  bottom: 7%;
   left: -5vw;
   display: grid;
   place-items: center;
-  text-align: center;
   width: 110vw;
   padding: 5vmin 8vw 5.5vmin;
   background: var(--persona-paper);
   clip-path: polygon(0 16%, 34% 6%, 70% 12%, 100% 0, 100% 86%, 62% 92%, 28% 86%, 0 100%);
   font-size: clamp(2.6rem, 6.6vw, 7.5rem);
+  text-align: center;
   transform: rotate(-5deg);
 }
 
 .persona-finisher .persona-ransom__words { justify-content: center; }
 
+/* The slices are drawn twice and each copy keeps one side of the tear. */
+.persona-finisher__crew { position: absolute; inset: 0; display: flex; gap: 1vw; background: var(--persona-paper); }
+.persona-finisher__crew[data-half="top"] { clip-path: polygon(0 0, 100% 0, 100% 34%, 0 66%); }
+.persona-finisher__crew[data-half="bottom"] { clip-path: polygon(0 65.8%, 100% 33.8%, 100% 100%, 0 100%); }
+.persona-finisher__crew > div { position: relative; flex: 1; overflow: hidden; background: var(--persona-ink); transform: skewX(-10deg); }
+.persona-finisher__crew > div:nth-child(even) { background: var(--persona-dots) 0 0 / 12px 12px, var(--persona-main); }
+.persona-finisher__crew > div:first-child { margin-left: -14vw; padding-left: 14vw; }
+.persona-finisher__crew > div:last-child { margin-right: -14vw; padding-right: 14vw; }
+.persona-finisher__crew span { position: absolute; top: 50%; left: 50%; height: min(92vh, 62vw); aspect-ratio: 3 / 4; transform: translate(-50%, -50%) skewX(10deg); }
+.persona-finisher__crew > div:first-child span { left: 64%; }
+.persona-finisher__crew > div:last-child span { left: 36%; }
+.persona-finisher__crew span > * { width: 100%; height: 100%; overflow: visible; object-fit: contain; filter: drop-shadow(1.4vw 1vw 0 rgb(0 0 0 / 0.75)); }
+
 @media (prefers-reduced-motion: no-preference) {
   .persona-finisher:popover-open { animation: persona-finish var(--duration) linear both; }
-  .persona-finisher__rays { animation: persona-spin var(--duration) linear both; }
-  .persona-finisher__bird { animation: persona-swoop 0.42s var(--persona-snap) 0.08s both; }
-  .persona-finisher__band { animation: persona-band 0.3s cubic-bezier(0.1, 0.9, 0.2, 1) 0.2s both; }
-  .persona-finisher .persona-ransom__scrap { animation-delay: calc(0.36s + var(--i) * 32ms); }
+  .persona-finisher__crew > div { animation: persona-finish-slam 0.26s cubic-bezier(0.1, 0.9, 0.2, 1) calc(0.08s + var(--i) * 0.13s) backwards; }
+  .persona-finisher__crew > div:nth-child(even) { --from: 100%; }
+  .persona-finisher__crew span { animation: persona-finish-loom calc(var(--duration) * 0.4) ease-out both; }
+  .persona-finisher__crew { animation: persona-finish-tear 0.34s cubic-bezier(0.7, 0, 0.9, 0.4) calc(var(--duration) * 0.34) forwards; }
+  .persona-finisher__crew[data-half="bottom"] { --go: 80vw, 60vh; }
+  .persona-finisher__bird { animation: persona-finish-swoop 0.5s var(--persona-snap) calc(var(--duration) * 0.4) both; }
+  .persona-finisher__band { animation: persona-finish-band 0.32s cubic-bezier(0.1, 0.9, 0.2, 1) calc(var(--duration) * 0.48) both; }
+  .persona-finisher .persona-ransom__scrap { animation-delay: calc(var(--duration) * 0.53 + var(--i) * 34ms); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-finisher__crew { display: none; }
 }
 
 /* One cut in, one cut out: no strobing. */
 @keyframes persona-finish {
   0% { clip-path: polygon(0 62%, 100% 38%, 100% 38%, 0 62%); }
-  9%, 88% { clip-path: polygon(0 -60%, 100% -60%, 100% 160%, 0 160%); }
+  6%, 92% { clip-path: polygon(0 -60%, 100% -60%, 100% 160%, 0 160%); }
   100% { clip-path: polygon(0 62%, 100% 38%, 100% 38%, 0 62%); }
 }
 
-@keyframes persona-spin { to { transform: rotate(14deg); } }
-@keyframes persona-swoop { from { transform: translate(70vw, -50vh) scale(0.3) rotate(30deg); } }
-@keyframes persona-band { from { transform: translateX(-110%) rotate(-5deg); } }
+@keyframes persona-finish-slam { from { transform: skewX(-10deg) translateY(var(--from, -100%)); } }
+@keyframes persona-finish-loom { from { scale: 0.86; } to { scale: 1.08; } }
+@keyframes persona-finish-tear { to { transform: translate(var(--go, -80vw, -60vh)) rotate(-6deg); } }
+@keyframes persona-finish-swoop { from { transform: scale(3.4) rotate(24deg); opacity: 0; } }
+@keyframes persona-finish-band { from { transform: translateX(-110%) rotate(-5deg); } }
