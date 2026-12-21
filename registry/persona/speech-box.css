@@ -1,0 +1,46 @@
+.persona-speech {
+  position: relative;
+  isolation: isolate;
+  max-width: 40rem;
+  padding: 2.4rem 2.6rem 2.6rem;
+  color: var(--persona-paper);
+  font: 500 1.4rem/1.35 var(--persona-body);
+}
+
+.persona-speech::before,
+.persona-speech::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--persona-ink);
+  clip-path: polygon(3% 12%, 52% 7%, 98% 2%, 95% 48%, 99% 90%, 40% 94%, 15% 92%, 6% 99%, 8% 90%, 1% 88%, 4% 50%);
+}
+
+.persona-speech::before {
+  z-index: -2;
+  inset: -0.5rem -0.6rem -0.7rem -0.5rem;
+  background: var(--persona-paper);
+  clip-path: polygon(2% 8%, 50% 6%, 100% 0, 96% 50%, 100% 93%, 44% 96%, 16% 95%, 3% 100%, 6% 92%, 0 92%, 3% 46%);
+}
+
+.persona-speech__name {
+  position: absolute;
+  top: -0.7rem;
+  left: 1.2rem;
+  padding: 0.1em 0.9em 0.14em 0.6em;
+  background: var(--persona-red);
+  color: var(--persona-paper);
+  font: 400 1.5rem/1.25 var(--persona-display);
+  clip-path: polygon(0 10%, 97% 0, 100% 78%, 3% 100%);
+  transform: rotate(-5deg);
+}
+
+.persona-speech__text { min-height: 2.7em; margin: 0; }
+.persona-speech__text span { visibility: hidden; }
+
+.persona-speech__next {
+  position: absolute;
+  right: 1.6rem;
+  bottom: -1.1rem;
+}
