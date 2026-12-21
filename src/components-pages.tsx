@@ -4,6 +4,7 @@ import { Pagination } from "@/components/persona/pagination";
 import { SegmentedControl } from "@/components/persona/segmented-control";
 import { Table } from "@/components/persona/table";
 import { catalog, GROUPS, REGISTRY, type Entry } from "./catalog";
+import { Boundary } from "./boundary";
 import { CopyBlock } from "./copy-block";
 import { readApi } from "./props";
 
@@ -105,7 +106,9 @@ export function ComponentPage({ entry }: { entry: Entry }) {
       />
       {view === "preview" ? (
         <div className="stage persona-slab" data-flush={entry.group === "Showpieces" || undefined}>
-          <Demo />
+          <Boundary>
+            <Demo />
+          </Boundary>
         </div>
       ) : (
         <CopyBlock text={entry.code} />
