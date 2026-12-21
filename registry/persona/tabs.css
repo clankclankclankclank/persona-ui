@@ -1,0 +1,40 @@
+.persona-tabs { width: 100%; min-width: 0; }
+.persona-tabs > [role="tablist"] { display: flex; flex-wrap: wrap; align-items: end; padding-left: 0.6rem; }
+
+.persona-tabs [role="tab"] {
+  margin-right: -0.5rem;
+  padding: 0.35rem 1.6rem 0.4rem 1.3rem;
+  border: 0;
+  background: var(--persona-deep);
+  color: #fff;
+  font: 400 1.25rem/1.3 var(--persona-display);
+  cursor: pointer;
+  clip-path: polygon(0.7rem 0, 100% 0.2rem, calc(100% - 0.5rem) 100%, 0 100%);
+}
+
+.persona-tabs [role="tab"]:hover { padding-bottom: 0.6rem; }
+
+.persona-tabs [role="tab"][aria-selected="true"] {
+  position: relative;
+  padding-block: 0.55rem 0.5rem;
+  background: var(--persona-paper);
+  color: var(--persona-ink);
+}
+
+.persona-tabs [role="tab"]:focus-visible { outline: none; text-decoration: underline 3px; text-underline-offset: 0.2em; }
+
+.persona-tabs > [role="tabpanel"] {
+  padding: 1.3rem 1.6rem 1.5rem;
+  background: var(--persona-paper);
+  color: var(--persona-ink);
+  font: 500 1.2rem/1.4 var(--persona-body);
+  clip-path: polygon(0 0, 100% 4px, calc(100% - 6px) calc(100% - 4px), 40% 100%, 5px calc(100% - 6px));
+}
+
+.persona-tabs > [role="tabpanel"] > :first-child { margin-top: 0; }
+.persona-tabs > [role="tabpanel"] > :last-child { margin-bottom: 0; }
+.persona-tabs > [role="tabpanel"]:focus-visible { outline: 3px solid var(--persona-main-text); outline-offset: -8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-tabs [role="tab"] { transition: padding 0.12s var(--persona-snap); }
+}
