@@ -1,0 +1,45 @@
+.persona-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: fit-content;
+  font: 800 1.25rem/1.3 var(--persona-body);
+  cursor: pointer;
+}
+
+.persona-switch__track {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 6rem;
+  padding: 0.3rem 0;
+  background: var(--persona-ink);
+  color: var(--persona-paper);
+  font: 400 1.05rem/1.4 var(--persona-display);
+  text-align: center;
+  clip-path: polygon(6% 6%, 100% 0, 95% 96%, 0 100%);
+}
+
+.persona-switch__track::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8% 4% 8% 48%;
+  background: var(--persona-deep);
+  clip-path: polygon(12% 0, 100% 4%, 90% 100%, 0 94%);
+  transition: translate 0.18s var(--persona-snap), background 0.1s;
+}
+
+.persona-switch__track span { opacity: 0.55; }
+.persona-switch__track span:last-child { opacity: 1; }
+.persona-switch :checked + .persona-switch__track::after { translate: -92% 0; background: var(--persona-main); }
+.persona-switch :checked + .persona-switch__track span:first-child { opacity: 1; color: var(--persona-on-main); }
+.persona-switch :checked + .persona-switch__track span:last-child { opacity: 0.55; }
+.persona-switch:has(:focus-visible) { outline: 3px solid currentColor; outline-offset: 5px; }
+.persona-switch:has(:disabled) { opacity: 0.45; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-switch__track::after { transition: none; }
+}
