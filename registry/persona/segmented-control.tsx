@@ -7,8 +7,11 @@ import { cx } from "./cx";
 
 export interface SegmentedControlProps {
   "aria-label": string;
+  /** The choices, left to right. */
   options: { value: string; label: string }[];
+  /** The picked option's value. */
   value: string;
+  /** Called with the new value. */
   onValueChange: (value: string) => void;
   className?: string;
 }

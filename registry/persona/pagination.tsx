@@ -8,7 +8,9 @@ import { pageWindow } from "./pages";
 export interface PaginationProps {
   /** Starts at 1. */
   page: number;
+  /** Number of pages. */
   count: number;
+  /** Called with the new page number, starting at 1. */
   onPageChange: (page: number) => void;
   className?: string;
 }

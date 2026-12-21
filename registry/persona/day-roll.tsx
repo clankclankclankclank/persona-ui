@@ -11,6 +11,7 @@ import { WeatherField } from "./weather-field";
 export interface Day {
   /** Like "2026-04-11". Kept as text, so it's the same day everywhere. */
   date: string;
+  /** Picks the icon on the tile, and the weather drawn behind today. */
   weather?: Weather;
   /** Something happening that day. Marked on the strip. */
   note?: string;
@@ -27,6 +28,7 @@ export interface DayRollProps {
   phase?: string;
   /** Counts down to this date in the corner. */
   deadline?: { date: string; label: string };
+  /** Language for month and weekday names. Defaults to the browser's. */
   locale?: string;
   className?: string;
 }

@@ -8,13 +8,17 @@ import { Magpie } from "./magpie";
 import { useFrame, useStill } from "./use-frame";
 
 export interface TurntableProps {
+  /** Track name, big. */
   title: string;
+  /** Printed under the title. */
   artist: string;
   /** Beats a minute. The record and the spikes keep time with it. */
   bpm?: number;
   /** Track length in seconds. */
   length: number;
+  /** Spins the record and moves the clock. */
   playing: boolean;
+  /** Called when the play button is pressed. */
   onPlayingChange: (playing: boolean) => void;
   /** Pass a Web Audio analyser to draw real sound instead of the beat. */
   analyser?: AnalyserNode;

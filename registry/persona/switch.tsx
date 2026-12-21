@@ -6,9 +6,13 @@ import type { ReactNode } from "react";
 import { cx } from "./cx";
 
 export interface SwitchProps {
+  /** What turning it on does. */
   label: ReactNode;
+  /** On or off. */
   checked: boolean;
+  /** Called with the new state. */
   onCheckedChange: (checked: boolean) => void;
+  /** Greys it out and ignores input. */
   disabled?: boolean;
   className?: string;
 }

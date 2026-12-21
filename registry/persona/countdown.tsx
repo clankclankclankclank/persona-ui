@@ -8,7 +8,9 @@ import { cx } from "./cx";
 export interface CountdownProps {
   /** Starting time. Give it a new `key` to restart. */
   seconds: number;
+  /** Printed above the digits and read out with them. */
   label: string;
+  /** Called once when the clock reaches zero. */
   onEnd?: () => void;
   className?: string;
 }

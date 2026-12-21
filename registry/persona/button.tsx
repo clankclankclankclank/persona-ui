@@ -4,6 +4,7 @@ import type { ButtonHTMLAttributes } from "react";
 import { cx } from "./cx";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Main for the one thing to do, ink or paper for everything else. */
   tone?: "main" | "paper" | "ink";
 }
 

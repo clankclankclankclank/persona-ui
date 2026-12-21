@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import { useSplash } from "./use-splash";
 
 export interface CutInProps {
+  /** Plays the cut-in. Set it to false in onDone. */
   open: boolean;
   /** Read to screen readers in place of the picture. */
   label: string;

@@ -5,11 +5,16 @@ import { Button } from "./button";
 import { CallingCard } from "./calling-card";
 
 export interface ConfirmProps {
+  /** Shows the dialog. Set it to false in onCancel and onConfirm. */
   open: boolean;
+  /** The question, phrased so Yes and No make sense. */
   title: string;
   children: ReactNode;
+  /** Says what happens, like "Delete save". */
   confirmLabel: string;
+  /** Text of the button that backs out. */
   cancelLabel?: string;
+  /** Called when the reader picks the confirm button. */
   onConfirm: () => void;
   /** Called for the cancel button, Escape and a click outside. */
   onCancel: () => void;

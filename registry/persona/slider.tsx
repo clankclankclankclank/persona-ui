@@ -6,14 +6,21 @@ import { useId, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx";
 
 export interface SliderProps {
+  /** Printed above the track and read out with the value. */
   label: ReactNode;
+  /** Where the star sits. */
   value: number;
+  /** Called with the new value while dragging or on arrow keys. */
   onValueChange: (value: number) => void;
+  /** Smallest value. */
   min?: number;
+  /** Biggest value. */
   max?: number;
+  /** How far one arrow press moves. */
   step?: number;
   /** Shown after the number, like "%". */
   unit?: string;
+  /** Greys it out and ignores input. */
   disabled?: boolean;
   className?: string;
 }

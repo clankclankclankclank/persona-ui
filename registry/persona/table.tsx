@@ -4,8 +4,11 @@ import type { ReactNode } from "react";
 import { cx } from "./cx";
 
 export interface TableProps {
+  /** Names the table for screen readers. */
   caption: string;
+  /** Left to right. Set align to end for numbers. */
   columns: { key: string; label: ReactNode; align?: "start" | "end" }[];
+  /** One object per row, keyed by column key. */
   rows: Record<string, ReactNode>[];
   className?: string;
 }

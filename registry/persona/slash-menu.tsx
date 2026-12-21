@@ -7,14 +7,18 @@ import { cx } from "./cx";
 import { nextIndex } from "./keys";
 
 export interface SlashMenuItem {
+  /** Passed to onSelect. */
   id: string;
+  /** The word on the slab. */
   label: string;
 }
 
 export interface SlashMenuProps {
+  /** Top to bottom. */
   items: SlashMenuItem[];
   /** The chosen item. The highlight returns here when the pointer leaves. */
   value?: string;
+  /** Called with the picked item's id. */
   onSelect: (id: string) => void;
   "aria-label": string;
   className?: string;

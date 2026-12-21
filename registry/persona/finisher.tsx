@@ -10,6 +10,7 @@ import { useFrame } from "./use-frame";
 import { useSplash } from "./use-splash";
 
 export interface FinisherProps {
+  /** Plays the finisher. Set it to false in onDone. */
   open: boolean;
   /** Lands in ransom letters at the end. */
   title: string;

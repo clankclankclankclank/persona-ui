@@ -2,11 +2,13 @@ import { ChartFrame, type ChartPoint } from "./chart-frame";
 import { niceMax } from "./chart";
 
 export interface BarChartProps {
+  /** Names the chart for screen readers and prints above it. */
   title: string;
   /** Up to about twelve bars. Values start at zero. */
   data: ChartPoint[];
   /** Label of the bar to pick out in the main colour. */
   highlight?: string;
+  /** Turns a value into the label on its bar, like adding a currency sign. */
   format?: (value: number) => string;
   className?: string;
 }

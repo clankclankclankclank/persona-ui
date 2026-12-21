@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { cx } from "./cx";
 
 export interface ProgressProps {
+  /** Printed above the bar and read out with the percentage. */
   label: string;
   /** 0 to 100. Leave it out when you can't tell how long it will take. */
   value?: number;

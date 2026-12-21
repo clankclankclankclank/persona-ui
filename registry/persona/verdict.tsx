@@ -13,7 +13,9 @@ export interface VerdictProps {
   value: number;
   /** How many voted. */
   votes?: number;
+  /** Word over the left number. */
   yesLabel?: string;
+  /** Word over the right number. */
   noLabel?: string;
   /** Short lines from the crowd, scrolling past. */
   comments?: string[];

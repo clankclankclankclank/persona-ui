@@ -5,7 +5,9 @@ import { cx } from "./cx";
 export interface RankProps {
   /** Who or what the bond is with. */
   label: string;
+  /** Stars lit. */
   value: number;
+  /** Stars in all. */
   max?: number;
   className?: string;
 }

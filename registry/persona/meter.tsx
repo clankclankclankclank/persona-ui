@@ -3,7 +3,9 @@ import "./meter.css";
 import { cx } from "./cx";
 
 export interface MeterProps {
+  /** Printed above the cells and read out with the value. */
   label: string;
+  /** How many cells are lit. */
   value: number;
   /** One notch per step. Works best up to about 20. */
   max?: number;

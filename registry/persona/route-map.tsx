@@ -9,6 +9,7 @@ import { findRoute, tracePath, type Stop } from "./route";
 import { useFrame, useStill } from "./use-frame";
 
 export interface Station extends Stop {
+  /** Printed on the station's tag and the card. */
   label: string;
   /** One line about the place, shown when it's picked. */
   note?: string;
@@ -17,16 +18,20 @@ export interface Station extends Stop {
 }
 
 export interface Line {
+  /** Any unique name. */
   id: string;
+  /** Shown on the card for stations on this line. */
   label: string;
   /** Station ids in order. */
   stops: string[];
+  /** Main for the line you care about, paper or ink for the rest. */
   tone?: "main" | "paper" | "deep";
 }
 
 export interface RouteMapProps {
   /** Stations on a 1000 by 620 grid. */
   stations: Station[];
+  /** Each line runs through its stops in order. Trains run along all of them. */
   lines: Line[];
   /** Where the marker is. It travels when this changes. */
   value: string;

@@ -8,6 +8,7 @@ export interface PopoverProps {
   /** Text on the button that opens it. */
   label: ReactNode;
   children: ReactNode;
+  /** Background of the panel. */
   tone?: ButtonProps["tone"];
   className?: string;
 }

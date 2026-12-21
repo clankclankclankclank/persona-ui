@@ -4,6 +4,7 @@ import type { InputHTMLAttributes, ReactNode } from "react";
 import { cx } from "./cx";
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
+  /** What ticking it means. Clicking the label ticks it too. */
   label: ReactNode;
 }
 

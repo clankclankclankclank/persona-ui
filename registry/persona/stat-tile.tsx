@@ -4,9 +4,13 @@ import type { ReactNode } from "react";
 import { cx } from "./cx";
 
 export interface StatTileProps {
+  /** What the number counts. */
   label: ReactNode;
+  /** The big number, already formatted. */
   value: ReactNode;
+  /** A short line under the number, like a change since last time. */
   note?: ReactNode;
+  /** Background of the tile. */
   tone?: "ink" | "main" | "paper";
   className?: string;
 }

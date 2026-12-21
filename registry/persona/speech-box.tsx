@@ -7,6 +7,7 @@ import { Button } from "./button";
 import { cx } from "./cx";
 
 export interface SpeechBoxProps {
+  /** Name on the tag over the box. */
   speaker: string;
   /** One entry per screen of dialogue. Give the box a new `key` to restart it. */
   lines: string[];

@@ -9,11 +9,13 @@ import { nextIndex } from "./keys";
 import { Magpie } from "./magpie";
 
 export interface ArcanaCardProps {
+  /** Which of the six pictures to print. */
   arcana: ArcanaName;
   /** Printed under the arcana, like the person it stands for. */
   subtitle?: string;
   /** Bond level, shown as stars. */
   rank?: number;
+  /** How many stars a full bond has. */
   maxRank?: number;
   /** Shows the back of the card. */
   faceDown?: boolean;
@@ -75,6 +77,7 @@ export function ArcanaCard({ arcana, subtitle, rank, maxRank = 10, faceDown, cla
 }
 
 export interface ArcanaSpreadProps {
+  /** The hand, left to right. Each card takes the same props as ArcanaCard. */
   cards: (Omit<ArcanaCardProps, "faceDown" | "className"> & { id: string })[];
   /** The card pulled from the fan. */
   value: string;

@@ -5,6 +5,7 @@ import "./tooltip.css";
 import { cloneElement, useId, useState, type ReactElement } from "react";
 
 export interface TooltipProps {
+  /** Shown on hover and focus, and read out as the description. */
   text: string;
   /** One focusable element, like a button or link. */
   children: ReactElement<{ "aria-describedby"?: string }>;

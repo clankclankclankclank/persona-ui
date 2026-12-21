@@ -6,9 +6,11 @@ import { cx } from "./cx";
 
 export interface ToggleGroupProps {
   "aria-label": string;
+  /** The buttons, left to right. */
   options: { value: string; label: string }[];
   /** Every option that is switched on. */
   value: string[];
+  /** Called with the values that are on. */
   onValueChange: (value: string[]) => void;
   className?: string;
 }

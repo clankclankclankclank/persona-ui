@@ -4,7 +4,9 @@ import { useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttri
 import { cx } from "./cx";
 
 interface FieldProps {
+  /** Printed above the field and read out with it. */
   label: ReactNode;
+  /** Help under the field. Replaced by error when there is one. */
   hint?: ReactNode;
   /** Replaces the hint and marks the field invalid. */
   error?: ReactNode;

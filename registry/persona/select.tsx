@@ -4,6 +4,7 @@ import { useId, type ReactNode, type SelectHTMLAttributes } from "react";
 import { cx } from "./cx";
 
 export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
+  /** Printed above the select and read out with it. */
   label: ReactNode;
   /** The option elements. */
   children: ReactNode;

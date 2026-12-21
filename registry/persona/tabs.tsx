@@ -8,6 +8,7 @@ import { nextIndex } from "./keys";
 
 export interface TabsProps {
   "aria-label": string;
+  /** Each tab's label and the panel it shows. */
   tabs: { label: ReactNode; content: ReactNode }[];
   className?: string;
 }

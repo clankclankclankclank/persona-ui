@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { cx } from "./cx";
 
 export interface ChatLogProps {
+  /** Oldest first. Set mine on the reader's own messages to put them on the right. */
   messages: { from: string; text: ReactNode; /** Sent by the reader: drawn on the right. */ mine?: boolean }[];
   "aria-label"?: string;
   className?: string;

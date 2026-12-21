@@ -5,6 +5,7 @@ import { cx } from "./cx";
 const SPIKES = 21;
 
 export interface AlertGaugeProps {
+  /** Read out with the level, and printed under the gauge. */
   label: string;
   /** 0 to 100. */
   value: number;

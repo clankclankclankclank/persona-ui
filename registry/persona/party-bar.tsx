@@ -4,10 +4,15 @@ import type { CSSProperties } from "react";
 import { cx } from "./cx";
 
 export interface PartyBarProps {
+  /** Printed on the bar and read out. */
   name: string;
+  /** Health left. The number turns red below a quarter. */
   hp: number;
+  /** Full health. */
   maxHp: number;
+  /** Skill points left. */
   sp: number;
+  /** Full skill points. */
   maxSp: number;
   className?: string;
 }

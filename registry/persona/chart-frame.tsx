@@ -4,7 +4,9 @@ import type { ReactNode } from "react";
 import { cx } from "./cx";
 
 export interface ChartPoint {
+  /** Shown under the bar or point, and read out with its value. */
   label: string;
+  /** Any number. The axis grows to fit the biggest one. */
   value: number;
 }
 

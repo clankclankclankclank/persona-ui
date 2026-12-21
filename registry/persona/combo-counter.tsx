@@ -7,6 +7,7 @@ import { cx } from "./cx";
 import { useFrame } from "./use-frame";
 
 export interface ComboCounterProps {
+  /** Hits in a row. Each change lands a new number; 0 hides the counter. */
   hits: number;
   /** Running total under the count. */
   damage?: number;

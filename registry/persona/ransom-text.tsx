@@ -6,6 +6,7 @@ import { cutLetters } from "./ransom";
 
 export interface RansomTextProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
   children: string;
+  /** The element to render, like h1 for a page title. */
   as?: "span" | "p" | "h1" | "h2" | "h3";
   /** Change it to deal a different set of letters. */
   seed?: number;

@@ -4,6 +4,7 @@ import { useId, type ReactNode } from "react";
 import { cx } from "./cx";
 
 export interface AccordionProps {
+  /** Sections in order. Each has a title and the content it opens to. */
   items: { title: ReactNode; content: ReactNode }[];
   /** Let more than one stay open. */
   multiple?: boolean;

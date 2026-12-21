@@ -30,6 +30,7 @@ function subscribe(listener: () => void) {
 const dismiss = (id: number) => update(items.filter((item) => item.id !== id));
 
 export interface ToastOptions {
+  /** Main for good news, ink for everything else. */
   tone?: Item["tone"];
   /** Milliseconds before it leaves. */
   duration?: number;

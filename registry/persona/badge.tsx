@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "react";
 import { cx } from "./cx";
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+  /** Colour of the tag. Ink stands out on the main colour, paper on ink. */
   tone?: "main" | "paper" | "ink";
 }
 

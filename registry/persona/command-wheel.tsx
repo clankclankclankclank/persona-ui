@@ -7,7 +7,9 @@ import { cx } from "./cx";
 import { nextIndex } from "./keys";
 
 export interface Command {
+  /** Passed to onValueChange and onCommit. */
   id: string;
+  /** Printed on the slab and read out. */
   label: string;
   /** Shown in the hub while this command is picked. */
   icon: ReactNode;
@@ -15,6 +17,7 @@ export interface Command {
   hint?: string;
   /** Small print beside the hint, like a cost. */
   cost?: string;
+  /** Shown greyed out; the wheel skips over it. */
   disabled?: boolean;
 }
 

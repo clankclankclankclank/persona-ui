@@ -2,11 +2,13 @@ import { ChartFrame, type ChartPoint } from "./chart-frame";
 import { niceMax } from "./chart";
 
 export interface LineChartProps {
+  /** Names the chart for screen readers and prints above it. */
   title: string;
   /** In order. Values start at zero. */
   data: ChartPoint[];
   /** Label of the point whose value is always shown. */
   highlight?: string;
+  /** Turns a value into the label on its point. */
   format?: (value: number) => string;
   className?: string;
 }

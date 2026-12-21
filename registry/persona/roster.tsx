@@ -7,16 +7,23 @@ import { cx } from "./cx";
 import { nextIndex } from "./keys";
 
 export interface Member {
+  /** Passed to onValueChange. */
   id: string;
+  /** Big on the slice, and read out. */
   name: string;
   /** What they do, in a word or two. */
   role: string;
   /** A picture. Fits the slice's height, like the ones in `masks`. */
   picture: ReactNode;
+  /** Shown at the top of the slice. */
   level: number;
+  /** Health left. */
   hp: number;
+  /** Full health. */
   maxHp: number;
+  /** Skill points left. */
   sp: number;
+  /** Full skill points. */
   maxSp: number;
 }
 

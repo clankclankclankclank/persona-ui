@@ -4,12 +4,15 @@ import { cx } from "./cx";
 import { WEATHER, type Weather } from "./weather";
 
 export interface DateCardProps {
+  /** The day to show. */
   date: Date;
+  /** Picks the icon. */
   weather?: Weather;
   /** Part of the day, like "After school". */
   phase?: string;
   /** Pass a fixed zone when rendering on a server, so both sides print the same day. */
   timeZone?: string;
+  /** Language for the weekday name, like "ja". Defaults to the browser's. */
   locale?: string;
   className?: string;
 }

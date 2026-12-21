@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { cx } from "./cx";
 
 export interface AlertProps {
+  /** The headline. Keep it short; the details go in children. */
   title: ReactNode;
   children?: ReactNode;
   /** "danger" is announced to screen readers at once. */

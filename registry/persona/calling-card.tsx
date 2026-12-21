@@ -9,14 +9,18 @@ import { Magpie } from "./magpie";
 import { RansomText } from "./ransom-text";
 
 export interface CallingCardProps {
+  /** Shows the card. Set it to false in onClose. */
   open: boolean;
   /** Called for the button, Escape and a click outside. Set `open` to false here. */
   onClose: () => void;
+  /** The headline, cut out in ransom letters. */
   title: string;
   children: ReactNode;
+  /** Text of the button that puts the card away. */
   closeLabel?: string;
   /** Buttons to show in place of the single close button. */
   footer?: ReactNode;
+  /** Use alertdialog when the reader has to answer before going on. */
   role?: "dialog" | "alertdialog";
   className?: string;
 }

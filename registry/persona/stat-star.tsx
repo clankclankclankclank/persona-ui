@@ -6,6 +6,7 @@ import { starClip, starPoints } from "./star";
 export interface StatStarProps {
   /** Three to eight stats read best. */
   stats: { label: string; value: number }[];
+  /** The value that reaches the tip of a point. */
   max?: number;
   className?: string;
 }

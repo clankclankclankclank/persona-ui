@@ -6,9 +6,13 @@ import { useId, type ReactNode } from "react";
 import { cx } from "./cx";
 
 export interface RadioGroupProps {
+  /** Names the group, printed above the options. */
   label: ReactNode;
+  /** The choices in order. */
   options: { value: string; label: ReactNode }[];
+  /** The picked option's value. */
   value: string;
+  /** Called with the new value. */
   onValueChange: (value: string) => void;
   className?: string;
 }
