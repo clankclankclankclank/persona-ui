@@ -1,6 +1,6 @@
 # Persona UI
 
-40 loud, angular React components in three themes. You copy the source into your project with the shadcn CLI, and it's yours to change.
+49 loud, angular React components in three themes. You copy the source into your project with the shadcn CLI, and it's yours to change.
 
 ![The Persona UI overview page in red](docs/persona-ui.jpg)
 
@@ -23,6 +23,20 @@ npx shadcn@latest add https://clankclankclankclank.github.io/persona-ui/r/person
 Files land in `components/persona`.
 
 ## Components
+
+### Showpieces
+
+| Name | What it does |
+| --- | --- |
+| `arcana-card` | Six tarot cards with foil, and a hand to fan them out in. |
+| `combo-counter` | A combo count that lands harder every hit and then drains. |
+| `command-wheel` | A battle menu that spins to face your pick. |
+| `day-roll` | A calendar that slashes to the next day, weather and all. |
+| `ink-field` | Wet ink that breaks into halftone and runs from the pointer. |
+| `roster` | The whole party in slices, with five animal masks to put on them. |
+| `route-map` | A transit map with running trains and a marker that takes the shortest way. |
+| `turntable` | Now playing: a spinning record and the music as spikes. |
+| `verdict` | A public poll where the split swings to the result. |
 
 ### Inputs
 
@@ -60,7 +74,7 @@ Files land in `components/persona`.
 | `calling-card` | A dialog thrown onto the table. |
 | `confirm` | A calling card that asks before doing something you can't undo. |
 | `cut-in` | A strip of glaring eyes that slashes across the screen. |
-| `finisher` | A full-screen splash for the big moment. |
+| `finisher` | The crew slams in, the screen tears and the title lands. |
 | `popover` | Extra detail that pops out of a button. |
 | `toast` | A quick message that slides in and leaves by itself. |
 | `tooltip` | A hint on hover and focus. |
@@ -88,19 +102,6 @@ Files land in `components/persona`.
 | `progress` | How far along something is, or just that it's moving. |
 | `rank` | A bond that grows one star at a time. |
 | `stat-star` | A radar chart with teeth. It reshapes when the numbers change. |
-
-```tsx
-import { SlashMenu } from "@/components/persona/slash-menu";
-
-<SlashMenu
-  aria-label="Main menu"
-  items={[{ id: "vault", label: "Vault" }, { id: "escape", label: "Escape" }]}
-  value={current}
-  onSelect={setCurrent}
-/>;
-```
-
-The site has a live preview, the code and a list of props for each one.
 
 ## Themes
 
@@ -131,6 +132,8 @@ Components live in `registry/persona`, and each has a demo in `src/demos`. `regi
 
 ## Licence
 
-Code is [MIT](LICENSE). Fonts come from Fontsource under the SIL Open Font License.
+Persona UI's code is [MIT](LICENSE). Fonts come from Fontsource under the SIL Open Font License.
+
+The website uses two pieces adapted from [React Bits](https://reactbits.dev): the scrolling tape and the click shards, in `src/bits`. They are under React Bits' own licence (MIT + Commons Clause, see [`src/bits/LICENSE.md`](src/bits/LICENSE.md)), not MIT, and are not part of what the CLI installs. Nothing in `registry/` uses them, and a test keeps it that way.
 
 This is an unofficial fan-inspired project. It isn't affiliated with or endorsed by Atlus or Sega, and contains no game assets. The magpie is original.
