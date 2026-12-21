@@ -13,6 +13,7 @@ import { RansomText } from "@/components/persona/ransom-text";
 import { SegmentedControl } from "@/components/persona/segmented-control";
 import { StatStar } from "@/components/persona/stat-star";
 import { Switch } from "@/components/persona/switch";
+import { ScrollVelocity } from "./bits/scroll-velocity";
 import ArcanaDemo from "./demos/arcana-card";
 import ComboDemo from "./demos/combo-counter";
 import WheelDemo from "./demos/command-wheel";
@@ -90,6 +91,15 @@ export function Overview() {
           </button>
         </div>
       </InkField>
+
+      <div className="tape">
+        <ScrollVelocity className="tape__strip">
+          {catalog.length} components <b>✦</b> three themes <b>✦</b> copy, paste, make it yours <b>✦</b> keyboard and screen reader ready <b>✦</b>{" "}
+        </ScrollVelocity>
+        <ScrollVelocity className="tape__strip tape__strip--back" velocity={-45}>
+          React 19 <b>✦</b> no other libraries <b>✦</b> reduced motion respected <b>✦</b> original art <b>✦</b>{" "}
+        </ScrollVelocity>
+      </div>
 
       <div className="grid">
         <Cell id="route-map" span={7} flush>

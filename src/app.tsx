@@ -4,6 +4,7 @@ import { RansomText } from "@/components/persona/ransom-text";
 import { SegmentedControl } from "@/components/persona/segmented-control";
 import { Toaster } from "@/components/persona/toast";
 import { wipe } from "@/components/persona/wipe";
+import { ClickSpark } from "./bits/click-spark";
 import { catalog } from "./catalog";
 import { ComponentPage, IndexPage } from "./components-pages";
 import { DocsPage } from "./docs-page";
@@ -68,6 +69,7 @@ export function App() {
       </header>
       {entry ? <ComponentPage key={entry.id} entry={entry} /> : section === "components" ? <IndexPage /> : section === "docs" ? <DocsPage /> : <Overview />}
       <Toaster />
+      <ClickSpark />
     </>
   );
 }
