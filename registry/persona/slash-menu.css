@@ -59,7 +59,7 @@
 }
 
 .persona-menu button:focus-visible {
-  outline: 3px solid var(--persona-paper);
+  outline: 3px solid var(--persona-menu-color, var(--persona-paper));
   outline-offset: 0.3em;
 }
 

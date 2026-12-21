@@ -4,7 +4,7 @@ import "./persona.css";
 import "./slash-menu.css";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { cx } from "./cx";
-import { nextIndex } from "./menu";
+import { nextIndex } from "./keys";
 
 export interface SlashMenuItem {
   id: string;
