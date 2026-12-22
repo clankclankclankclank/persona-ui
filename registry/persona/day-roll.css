@@ -97,7 +97,7 @@
 
 .persona-days__left { position: absolute; z-index: 3; bottom: 2.6cqi; left: 3cqi; display: flex; align-items: center; gap: 1.4cqi; margin: 0; rotate: -4deg; }
 .persona-days__left strong { min-width: 1.35em; padding: 0.02em 0.2em 0.08em; background: var(--persona-paper); color: var(--persona-main-text); font: 400 10cqi/1 var(--persona-display); text-align: center; clip-path: polygon(0 6%, 96% 0, 100% 94%, 5% 100%); }
-.persona-days__left span { font: 800 max(0.85rem, 1.7cqi)/1.2 var(--persona-body); }
+.persona-days__left span { font: 700 max(0.85rem, 1.7cqi)/1.2 var(--persona-body); }
 .persona-days__left b { display: block; font: 400 3.4cqi/1.15 var(--persona-display); }
 
 @media (prefers-reduced-motion: no-preference) {

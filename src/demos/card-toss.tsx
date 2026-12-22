@@ -22,7 +22,7 @@ export default function CardTossDemo() {
           content: (
             <div style={{ background: `linear-gradient(transparent 45%, var(--persona-ink) 78%), url(${job.src}) 50% / cover`, backgroundBlendMode: "normal, multiply", backgroundColor: "var(--persona-main)", display: "grid", alignContent: "end", boxSizing: "border-box", padding: "0.8rem", color: "var(--persona-paper)", font: "400 2.3rem/1.05 var(--persona-display)", textAlign: "left" }}>
               {job.title}
-              <span style={{ font: "800 1.15rem var(--persona-body)" }}>Pays {job.pay}</span>
+              <span style={{ font: "700 1.15rem var(--persona-body)" }}>Pays {job.pay}</span>
             </div>
           ),
         }))}

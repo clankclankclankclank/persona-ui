@@ -33,7 +33,7 @@
 
 .persona-shop footer { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.8rem 1.4rem; }
 .persona-shop dl { display: flex; gap: 1.6rem; margin: 0; }
-.persona-shop dt { font: 800 1rem/1.2 var(--persona-body); }
+.persona-shop dt { font: 700 1rem/1.2 var(--persona-body); }
 .persona-shop dd { margin: 0; font-size: clamp(1.7rem, 4.6cqi, 2.6rem); font-style: italic; line-height: 1.05; font-variant-numeric: tabular-nums; }
 
 .persona-shop__buy { position: relative; isolation: isolate; padding: 0.3em 1.5em 0.4em 1.2em; border: 0; background: none; color: var(--persona-on-main); font: 400 1.9rem/1.2 var(--persona-display); text-transform: uppercase; cursor: pointer; rotate: -3deg; transition: scale 0.14s var(--persona-snap), rotate 0.14s var(--persona-snap); }

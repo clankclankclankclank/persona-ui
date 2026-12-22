@@ -10,7 +10,7 @@
   padding: 0.5rem 1.2rem 1.2rem 1rem;
   isolation: isolate;
   color: var(--persona-ink);
-  font: 800 1.05rem/1.25 var(--persona-body);
+  font: 700 1.05rem/1.25 var(--persona-body);
   visibility: hidden;
   transform: translateX(-50%) rotate(16deg) scale(0.3);
   transform-origin: 50% 100%;

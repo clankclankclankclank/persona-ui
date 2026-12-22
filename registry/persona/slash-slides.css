@@ -11,7 +11,7 @@
 
 .persona-slides__text { position: absolute; bottom: 6.2cqi; left: 4cqi; display: grid; justify-items: start; gap: 0.6cqi; max-width: 60cqi; rotate: -4deg; }
 .persona-slides__text strong { padding: 0.02em 0.35em 0.08em 0.25em; background: var(--persona-main); color: var(--persona-on-main); font-size: clamp(1.7rem, 7.4cqi, 6rem); font-weight: 400; line-height: 1.08; text-transform: uppercase; clip-path: polygon(0 8%, 100% 0, 97% 94%, 1.5% 100%); }
-.persona-slides__text span { padding: 0.15em 0.9em 0.25em 0.7em; background: var(--persona-paper); color: var(--persona-ink); font: 800 clamp(1rem, 2cqi, 1.5rem)/1.25 var(--persona-body); clip-path: polygon(0 0, 100% 8%, 98% 100%, 1% 92%); }
+.persona-slides__text span { padding: 0.15em 0.9em 0.25em 0.7em; background: var(--persona-paper); color: var(--persona-ink); font: 700 clamp(1rem, 2cqi, 1.5rem)/1.25 var(--persona-body); clip-path: polygon(0 0, 100% 8%, 98% 100%, 1% 92%); }
 
 .persona-slides__keys { position: absolute; right: 2.4cqi; bottom: 2.6cqi; display: flex; align-items: center; gap: 0.35rem; }
 .persona-slides__keys button { position: relative; width: clamp(1.4rem, 7.2cqi, 5rem); height: clamp(1.6rem, 5cqi, 3.6rem); padding: 3px; border: 0; background: var(--persona-paper); cursor: pointer; clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%); transition: scale 0.16s var(--persona-snap); }

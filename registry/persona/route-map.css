@@ -52,7 +52,7 @@
   pointer-events: none;
 }
 
-.persona-route__card div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; font: 800 max(0.85rem, 1.5cqi)/1.2 var(--persona-body); }
+.persona-route__card div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; font: 700 max(0.85rem, 1.5cqi)/1.2 var(--persona-body); }
 .persona-route__card b { padding: 0 0.5em; background: var(--persona-ink); color: var(--persona-paper); font: 400 1em/1.5 var(--persona-display); }
 .persona-route__card b[data-tone="paper"] { background: var(--persona-paper); color: var(--persona-ink); }
 .persona-route__card strong { font: 400 clamp(1.7rem, 6.2cqi, 4.4rem)/1 var(--persona-display); text-transform: uppercase; transform: skewX(-8deg); transform-origin: 0 100%; }

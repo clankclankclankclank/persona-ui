@@ -17,7 +17,7 @@
 .persona-prism button:focus-visible { outline: none; }
 .persona-prism button:focus-visible > span { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
 
-.persona-prism small { display: block; margin-top: 0.35em; font: 800 clamp(1rem, 2.6cqi, 1.35rem)/1.2 var(--persona-body); text-transform: none; }
+.persona-prism small { display: block; margin-top: 0.35em; font: 700 clamp(1rem, 2.6cqi, 1.35rem)/1.2 var(--persona-body); text-transform: none; }
 .persona-prism__picture { flex: none; display: grid; place-items: center; height: 82%; aspect-ratio: 1; }
 .persona-prism__picture > * { width: 100%; height: 100%; }
 

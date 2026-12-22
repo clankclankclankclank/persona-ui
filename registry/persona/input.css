@@ -29,7 +29,7 @@
   outline: 0;
   background: none;
   color: inherit;
-  font: 800 1.35rem/1.35 var(--persona-body);
+  font: 700 1.35rem/1.35 var(--persona-body);
   caret-color: var(--persona-main);
   resize: vertical;
 }
@@ -43,7 +43,7 @@
   padding: 0.2em 0.9em 0.25em 0.7em;
   background: var(--persona-main);
   color: var(--persona-on-main);
-  font-weight: 800;
+  font-weight: 700;
   clip-path: polygon(0 6%, 100% 0, 98% 100%, 1% 92%);
   rotate: -1.5deg;
 }
