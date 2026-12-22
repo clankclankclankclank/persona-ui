@@ -1,6 +1,6 @@
 import "./persona.css";
 import "./stat-tile.css";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cx } from "./cx";
 
 export interface StatTileProps {
@@ -19,7 +19,20 @@ export function StatTile({ label, value, note, tone = "ink", className }: StatTi
   return (
     <dl data-tone={tone} className={cx("persona-slab persona-stat", className)}>
       <dt>{label}</dt>
-      <dd>{value}</dd>
+      <dd>
+        {typeof value === "string" || typeof value === "number" ? (
+          <span key={value} className="persona-stat__roll">
+            <span className="persona-sr">{value}</span>
+            {[...String(value)].map((char, i) => (
+              <span key={i} aria-hidden="true" style={{ "--i": i } as CSSProperties}>
+                {char}
+              </span>
+            ))}
+          </span>
+        ) : (
+          value
+        )}
+      </dd>
       {note && <dd>{note}</dd>}
     </dl>
   );

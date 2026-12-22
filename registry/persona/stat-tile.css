@@ -2,3 +2,12 @@
 .persona-stat dt { font-weight: 800; }
 .persona-stat dd { margin: 0; }
 .persona-stat dt + dd { font: 400 clamp(2.4rem, 4vw, 3.6rem)/1.05 var(--persona-display); rotate: -3deg; transform-origin: 0 100%; white-space: nowrap; }
+
+.persona-stat__roll { display: inline-flex; overflow: hidden; padding: 0.05em 0.04em 0.08em; }
+.persona-stat__roll > [aria-hidden] { display: inline-block; white-space: pre; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-stat__roll > [aria-hidden] { animation: persona-stat-roll 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) calc(var(--i) * 45ms) backwards; }
+}
+
+@keyframes persona-stat-roll { from { translate: 0 110%; rotate: 12deg; } }
