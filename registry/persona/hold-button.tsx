@@ -37,8 +37,9 @@ export function HoldButton({ children, doneLabel = "Done", hold = 1.2, onConfirm
     timer.current = window.setTimeout(() => setState("idle"), 1600);
   }
   function press() {
-    if (state !== "idle" || disabled) return;
+    // Noted even when it's too early to count, so the click that follows isn't taken for a screen reader's.
     pressed.current = true;
+    if (state !== "idle" || disabled) return;
     setState("held");
     timer.current = window.setTimeout(fire, hold * 1000);
   }
