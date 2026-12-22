@@ -4,6 +4,7 @@ import { CutInEyes } from "@/components/persona/cut-in";
 import { Magpie } from "@/components/persona/magpie";
 import { Mask } from "@/components/persona/masks";
 import { RansomText } from "@/components/persona/ransom-text";
+import { Shout } from "@/components/persona/shout";
 import { Tooltip } from "@/components/persona/tooltip";
 import { Boundary } from "./boundary";
 import type { Entry } from "./catalog";
@@ -75,6 +76,11 @@ const posed: Record<string, ComponentType> = {
       </Tooltip>
     </div>
   ),
+  shout: () => (
+    <div style={{ width: "11.5rem" }}>
+      <Shout every={6} lines={["Take", "everything", "but the", "dog"]} />
+    </div>
+  ),
   "ransom-text": () => (
     <RansomText seed={4} style={{ fontSize: "3.6rem", lineHeight: 1, textAlign: "center" }}>
       Nobody saw us
@@ -95,7 +101,7 @@ const posed: Record<string, ComponentType> = {
 export const PosedCutIn = posed["cut-in"];
 export const PosedFinisher = posed.finisher;
 
-const small = ["badge", "breadcrumb", "button", "pagination", "segmented-control", "select", "switch", "toggle-group"];
+const small = ["dot-text", "slash-text", "badge", "breadcrumb", "button", "pagination", "segmented-control", "select", "switch", "toggle-group"];
 
 /** A live, miniature demo. It mounts when it's nearly on screen, and can't be focused or clicked. */
 export function Preview({ entry }: { entry: Entry }) {
