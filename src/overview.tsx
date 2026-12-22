@@ -1,24 +1,32 @@
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/persona/button";
-import { ChatLog } from "@/components/persona/chat-log";
 import { Checkbox } from "@/components/persona/checkbox";
 import { Countdown } from "@/components/persona/countdown";
 import { CutIn } from "@/components/persona/cut-in";
 import { Finisher } from "@/components/persona/finisher";
 import { InkField } from "@/components/persona/ink-field";
-import { LineChart } from "@/components/persona/line-chart";
+import { Mask } from "@/components/persona/masks";
 import { Progress } from "@/components/persona/progress";
+import { Rank } from "@/components/persona/rank";
 import { RansomText } from "@/components/persona/ransom-text";
 import { SegmentedControl } from "@/components/persona/segmented-control";
 import { StatStar } from "@/components/persona/stat-star";
 import { Switch } from "@/components/persona/switch";
 import { ScrollVelocity } from "./bits/scroll-velocity";
 import ArcanaDemo from "./demos/arcana-card";
+import BarChartDemo from "./demos/bar-chart";
+import ChatLogDemo from "./demos/chat-log";
 import ComboDemo from "./demos/combo-counter";
 import WheelDemo from "./demos/command-wheel";
 import DayRollDemo from "./demos/day-roll";
+import DossierDemo from "./demos/dossier";
+import LineChartDemo from "./demos/line-chart";
+import PauseMenuDemo from "./demos/pause-menu";
+import ResultsDemo from "./demos/results";
 import RosterDemo from "./demos/roster";
 import RouteDemo from "./demos/route-map";
+import SaveSlotsDemo from "./demos/save-slots";
+import ShopDemo from "./demos/shop-counter";
 import TurntableDemo from "./demos/turntable";
 import VerdictDemo from "./demos/verdict";
 import { Boundary } from "./boundary";
@@ -32,26 +40,15 @@ const plans = [
 
 const jobs = ["Cut the cameras", "Copy the keycard", "Feed Biscuit"];
 
-/** One cell of the wall: a name tag that links to the docs, then the thing itself. */
-function Cell({
-  id,
-  span,
-  flush,
-  children,
-}: {
-  id: string;
-  span: number;
-  flush?: boolean;
-  children: ReactNode;
-}) {
+/** One panel of the wall: its name, which links to the docs, and the thing itself, filling the space. */
+function Cell({ id, span, children }: { id: string; span: number; children: ReactNode }) {
   const entry = catalog.find((item) => item.id === id)!;
   return (
     <figure className="cell" style={{ gridColumn: `span ${span}` }}>
       <figcaption>
-        <small>{entry.number}</small>
         <a href={`#/components/${id}`}>{entry.title}</a>
       </figcaption>
-      <div className="cell__body" data-flush={flush || undefined}>
+      <div className="cell__body">
         <Boundary>{children}</Boundary>
       </div>
     </figure>
@@ -67,6 +64,8 @@ export function Overview() {
   return (
     <main className="overview">
       <InkField className="hero" amount={0.42}>
+        <Mask name="fox" className="hero__mask" />
+        <Mask name="magpie" className="hero__mask" />
         <RansomText as="h1" animate seed={23}>
           Persona UI
         </RansomText>
@@ -101,97 +100,81 @@ export function Overview() {
       </div>
 
       <div className="grid">
-        <Cell id="route-map" span={7} flush>
-          <RouteDemo />
+        <Cell id="pause-menu" span={8}>
+          <PauseMenuDemo />
         </Cell>
-        <Cell id="command-wheel" span={5} flush>
-          <WheelDemo />
+        <Cell id="chat-log" span={4}>
+          <ChatLogDemo />
         </Cell>
-        <Cell id="roster" span={8} flush>
+        <Cell id="results" span={7}>
+          <ResultsDemo />
+        </Cell>
+        <Cell id="line-chart" span={5}>
+          <LineChartDemo />
+        </Cell>
+        <Cell id="roster" span={8}>
           <RosterDemo />
         </Cell>
         <Cell id="combo-counter" span={4}>
           <ComboDemo />
         </Cell>
+        <Cell id="command-wheel" span={5}>
+          <WheelDemo />
+        </Cell>
+        <Cell id="route-map" span={7}>
+          <RouteDemo />
+        </Cell>
+        <Cell id="dossier" span={7}>
+          <DossierDemo />
+        </Cell>
         <Cell id="countdown" span={5}>
-          <div className="stack">
+          <div className="board">
             <Countdown seconds={754} label="Until the vault opens" />
             <Progress label="Drilling" value={63} />
             <Progress label="Smoke bombs" steps value={7} max={10} />
-            <SegmentedControl
-              aria-label="Tonight's plan"
-              value={plan}
-              onValueChange={setPlan}
-              options={plans}
-            />
+            <SegmentedControl aria-label="Tonight's plan" value={plan} onValueChange={setPlan} options={plans} />
             <Switch label="Alarm" checked={alarm} onCheckedChange={setAlarm} />
-            {jobs.map((job, i) => (
-              <Checkbox
-                key={job}
-                label={job}
-                checked={done.includes(i)}
-                onChange={() =>
-                  setDone(
-                    done.includes(i)
-                      ? done.filter((n) => n !== i)
-                      : [...done, i],
-                  )
-                }
-              />
-            ))}
+            <div>
+              {jobs.map((job, i) => (
+                <Checkbox key={job} label={job} checked={done.includes(i)} onChange={() => setDone(done.includes(i) ? done.filter((n) => n !== i) : [...done, i])} />
+              ))}
+            </div>
           </div>
         </Cell>
-        <Cell id="turntable" span={7} flush>
-          <TurntableDemo />
-        </Cell>
-        <Cell id="arcana-card" span={7} flush>
+        <Cell id="arcana-card" span={7}>
           <ArcanaDemo />
         </Cell>
-        <Cell id="chat-log" span={5}>
-          <ChatLog
-            messages={[
-              {
-                from: "Wren",
-                text: "I'm on the roof. Why is there a dog on the roof?",
-              },
-              { from: "Me", text: "Do NOT pet the dog.", mine: true },
-              { from: "Wren", text: "His name is Biscuit." },
-              { from: "Me", text: "We're keeping him.", mine: true },
-            ]}
-          />
+        <Cell id="bar-chart" span={5}>
+          <BarChartDemo />
         </Cell>
-        <Cell id="stat-star" span={5}>
-          <StatStar
-            className="center"
-            stats={[
-              { label: "Nerve", value: 5 },
-              { label: "Wit", value: 3 },
-              { label: "Speed", value: 5 },
-              { label: "Focus", value: 2 },
-              { label: "Luck", value: 4 },
-            ]}
-          />
+        <Cell id="shop-counter" span={8}>
+          <ShopDemo />
         </Cell>
-        <Cell id="verdict" span={7} flush>
-          <VerdictDemo />
+        <Cell id="stat-star" span={4}>
+          <div className="board board--center">
+            <StatStar
+              stats={[
+                { label: "Nerve", value: 5 },
+                { label: "Wit", value: 3 },
+                { label: "Speed", value: 5 },
+                { label: "Focus", value: 2 },
+                { label: "Luck", value: 4 },
+              ]}
+            />
+            <Rank label="Clock, the lookout" value={6} />
+          </div>
         </Cell>
-        <Cell id="day-roll" span={7} flush>
+        <Cell id="day-roll" span={6}>
           <DayRollDemo />
         </Cell>
-        <Cell id="line-chart" span={5}>
-          <LineChart
-            title="Guards awake, by hour"
-            highlight="2am"
-            data={[
-              { label: "10pm", value: 14 },
-              { label: "11pm", value: 13 },
-              { label: "12am", value: 9 },
-              { label: "1am", value: 6 },
-              { label: "2am", value: 2 },
-              { label: "3am", value: 7 },
-              { label: "4am", value: 12 },
-            ]}
-          />
+        <Cell id="turntable" span={6}>
+          <TurntableDemo />
+        </Cell>
+        <Cell id="save-slots" span={5}>
+          <SaveSlotsDemo />
+        </Cell>
+        <Cell id="verdict" span={7}>
+          <VerdictDemo />
         </Cell>
       </div>
 
