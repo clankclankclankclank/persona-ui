@@ -1927,6 +1927,30 @@
       ]
     },
     {
+      "name": "persona-lock-on",
+      "type": "registry:block",
+      "title": "Lock On",
+      "description": "A sight that snaps on to whatever you're about to click.",
+      "categories": [
+        "cursors"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/lock-on.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/lock-on.tsx"
+        },
+        {
+          "path": "registry/persona/lock-on.css",
+          "type": "registry:file",
+          "target": "@components/persona/lock-on.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -2005,7 +2029,8 @@
         "https://persona-ui-six.vercel.app/r/persona-prism-menu.json",
         "https://persona-ui-six.vercel.app/r/persona-keypad.json",
         "https://persona-ui-six.vercel.app/r/persona-card-toss.json",
-        "https://persona-ui-six.vercel.app/r/persona-blade-trail.json"
+        "https://persona-ui-six.vercel.app/r/persona-blade-trail.json",
+        "https://persona-ui-six.vercel.app/r/persona-lock-on.json"
       ],
       "files": []
     }

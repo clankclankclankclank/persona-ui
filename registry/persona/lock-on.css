@@ -1,0 +1,28 @@
+.persona-lock { position: relative; width: 100%; overflow: hidden; }
+.persona-lock[data-mode="mouse"], .persona-lock[data-mode="mouse"] :not(input, textarea, select, [contenteditable]) { cursor: none; }
+
+.persona-lock__sight { position: absolute; z-index: 10; top: 0; left: 0; width: var(--w, 46px); height: var(--h, 46px); pointer-events: none; transform: translate(calc(var(--x, -99px) - 50%), calc(var(--y, -99px) - 50%)); filter: drop-shadow(2px 0 0 var(--persona-ink)) drop-shadow(-2px 0 0 var(--persona-ink)) drop-shadow(0 2px 0 var(--persona-ink)) drop-shadow(0 -2px 0 var(--persona-ink)); }
+.persona-lock[data-locked] .persona-lock__sight { transition: transform 0.24s cubic-bezier(0.2, 1.4, 0.4, 1), width 0.24s cubic-bezier(0.2, 1.7, 0.4, 1), height 0.24s cubic-bezier(0.2, 1.7, 0.4, 1); }
+.persona-lock:not([data-locked]) .persona-lock__sight { transition: width 0.18s, height 0.18s; }
+
+/* Four corner blades. Each is the same shape, turned. */
+.persona-lock__sight i { position: absolute; width: 1.05rem; height: 1.05rem; background: var(--persona-paper); clip-path: polygon(0 0, 100% 0, 78% 34%, 34% 34%, 34% 78%, 0 100%); }
+.persona-lock[data-locked] .persona-lock__sight i { width: 1.8rem; height: 1.8rem; background: linear-gradient(135deg, var(--persona-main) 26%, var(--persona-paper) 26%); }
+.persona-lock__sight i:nth-of-type(1) { top: 0; left: 0; }
+.persona-lock__sight i:nth-of-type(2) { top: 0; right: 0; rotate: 90deg; }
+.persona-lock__sight i:nth-of-type(3) { right: 0; bottom: 0; rotate: 180deg; }
+.persona-lock__sight i:nth-of-type(4) { bottom: 0; left: 0; rotate: 270deg; }
+
+.persona-lock__dot { position: absolute; top: 50%; left: 50%; width: 0.95rem; height: 0.95rem; background: var(--persona-main); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); translate: -50% -50%; }
+.persona-lock[data-locked] .persona-lock__dot { opacity: 0; }
+.persona-lock__tag { position: absolute; bottom: calc(100% - 0.5rem); left: 1.2rem; padding: 0.1em 0.9em 0.2em 0.6em; background: var(--persona-main); color: var(--persona-on-main); font: 400 1.25rem/1.25 var(--persona-display); white-space: nowrap; clip-path: polygon(0 12%, 100% 0, 94% 100%, 3% 92%); rotate: -4deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-lock__tag { animation: persona-lock-tag 0.2s cubic-bezier(0.2, 1.5, 0.4, 1) 0.1s backwards; }
+  .persona-lock[data-locked] .persona-lock__sight i { animation: persona-lock-pulse 0.55s cubic-bezier(0.4, 0, 0.6, 1) 0.25s infinite alternate; }
+  .persona-lock:not([data-locked]) .persona-lock__dot { animation: persona-lock-spin 2.4s linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .persona-lock .persona-lock__sight { transition: none !important; } }
+@keyframes persona-lock-tag { from { transform: translateX(-1.5rem) scaleX(0); transform-origin: 0 50%; } }
+@keyframes persona-lock-pulse { to { transform: translate(-5px, -5px); } }
+@keyframes persona-lock-spin { to { rotate: 360deg; } }
