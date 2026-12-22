@@ -9,8 +9,8 @@ const sources = import.meta.glob<string>("../registry/persona/*", { eager: true,
 
 export const REGISTRY = `${registry.homepage}r`;
 export const GROUPS = ["Showpieces", "Text effects", "Backgrounds", "Images & galleries", "Interface", "Inputs", "Display", "Overlay", "Navigation", "Data"];
-/** Groups whose demos are whole scenes: they fill the frame instead of sitting in the middle of it. */
-const WIDE = ["Showpieces", "Backgrounds", "Images & galleries", "3D & tactile", "Cursors"];
+/** Groups, and single components, whose demos are whole scenes: they fill the frame instead of sitting in the middle of it. */
+const WIDE = ["Showpieces", "Backgrounds", "Images & galleries", "3D & tactile", "Cursors", "reply-choices"];
 
 export const catalog = registry.items
   .filter((item) => "categories" in item)
@@ -23,7 +23,7 @@ export const catalog = registry.items
       title: item.title,
       about: item.description,
       group,
-      wide: WIDE.includes(group),
+      wide: WIDE.includes(group) || WIDE.includes(id),
       Demo: demos[`./demos/${id}.tsx`].default,
       code: demoSources[`./demos/${id}.tsx`],
       files: item.files.map((file) => ({ name: file.path.split("/").pop()!, source: sources[`../${file.path}`] })),
