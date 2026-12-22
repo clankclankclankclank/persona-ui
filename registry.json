@@ -1735,6 +1735,30 @@
       ]
     },
     {
+      "name": "persona-hold-button",
+      "type": "registry:block",
+      "title": "Hold Button",
+      "description": "Burns across while you hold it, then goes off.",
+      "categories": [
+        "interface"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/hold-button.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/hold-button.tsx"
+        },
+        {
+          "path": "registry/persona/hold-button.css",
+          "type": "registry:file",
+          "target": "@components/persona/hold-button.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1805,7 +1829,8 @@
         "https://persona-ui-six.vercel.app/r/persona-evidence-board.json",
         "https://persona-ui-six.vercel.app/r/persona-slash-slides.json",
         "https://persona-ui-six.vercel.app/r/persona-blade-compare.json",
-        "https://persona-ui-six.vercel.app/r/persona-reply-choices.json"
+        "https://persona-ui-six.vercel.app/r/persona-reply-choices.json",
+        "https://persona-ui-six.vercel.app/r/persona-hold-button.json"
       ],
       "files": []
     }
