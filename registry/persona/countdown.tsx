@@ -45,7 +45,7 @@ export function Countdown({ seconds, label, onEnd, className }: CountdownProps) 
       <div aria-hidden="true">
         {Array.from(text, (char, i) => (
           <span key={i} data-colon={char === ":" || undefined}>
-            {char}
+            <b key={char}>{char}</b>
           </span>
         ))}
       </div>

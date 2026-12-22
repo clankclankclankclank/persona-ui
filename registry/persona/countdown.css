@@ -1,17 +1,31 @@
-.persona-countdown { width: fit-content; font-size: 1rem; }
-.persona-countdown > div { display: flex; align-items: center; margin-top: 0.5rem; font: 400 5.5em/1 var(--persona-display); font-variant-numeric: tabular-nums; }
+.persona-countdown { width: fit-content; max-width: 100%; font-size: 1rem; }
+.persona-countdown > .persona-label { font: 400 1.25em/1.3 var(--persona-display); }
+.persona-countdown > div { display: flex; align-items: center; margin-top: 0.35rem; font: 400 5.8em/1 var(--persona-display); font-variant-numeric: tabular-nums; filter: drop-shadow(0.06em 0.07em 0 var(--persona-deep)); }
 
 .persona-countdown > div > span {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 0.72em;
+  width: 0.74em;
   padding: 0.1em 0 0.14em;
-  background: var(--persona-paper);
+  overflow: hidden;
+  /* The fold across the middle of a flip card. */
+  background: linear-gradient(174deg, transparent 49%, rgb(0 0 0 / 0.09) 50%), var(--persona-paper);
   color: var(--persona-ink);
   clip-path: polygon(6% 4%, 98% 0, 92% 97%, 0 100%);
 }
 
-.persona-countdown > div > span:nth-child(even) { translate: 0 0.06em; clip-path: polygon(0 0, 95% 5%, 100% 100%, 7% 95%); }
-.persona-countdown > div > span:nth-child(4) { background: var(--persona-main); color: var(--persona-on-main); }
-.persona-countdown > div > span[data-colon] { width: 0.36em; background: none; color: inherit; }
-.persona-countdown[data-urgent] > div > span:not([data-colon]) { background: var(--persona-main); color: var(--persona-on-main); }
+.persona-countdown > div > span:nth-child(even) { translate: 0 0.07em; clip-path: polygon(0 0, 95% 5%, 100% 100%, 7% 95%); }
+.persona-countdown > div > span:nth-child(4) { background-color: var(--persona-main); color: var(--persona-on-main); scale: 1.08; }
+.persona-countdown > div > span[data-colon] { width: 0.36em; background: none; color: inherit; scale: 1; }
+.persona-countdown[data-urgent] > div > span:not([data-colon]) { background-color: var(--persona-main); color: var(--persona-on-main); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-countdown b { animation: persona-tick 0.24s cubic-bezier(0.2, 1.5, 0.4, 1); }
+  .persona-countdown[data-urgent] > div { animation: persona-tick-shake 0.2s steps(2) infinite; }
+}
+
+.persona-countdown b { font-weight: 400; }
+
+@keyframes persona-tick { from { translate: 0 -100%; rotate: 14deg; } }
+@keyframes persona-tick-shake { 50% { translate: 2px -2px; } }
