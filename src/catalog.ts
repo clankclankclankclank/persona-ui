@@ -8,7 +8,7 @@ const exampleSources = import.meta.glob<string>("./examples/*/*.tsx", { eager: t
 const sources = import.meta.glob<string>("../registry/persona/*", { eager: true, query: "?raw", import: "default" });
 
 export const REGISTRY = `${registry.homepage}r`;
-export const GROUPS = ["Showpieces", "Text effects", "Backgrounds", "Images & galleries", "Inputs", "Display", "Overlay", "Navigation", "Data"];
+export const GROUPS = ["Showpieces", "Text effects", "Backgrounds", "Images & galleries", "Interface", "Inputs", "Display", "Overlay", "Navigation", "Data"];
 /** Groups whose demos are whole scenes: they fill the frame instead of sitting in the middle of it. */
 const WIDE = ["Showpieces", "Backgrounds", "Images & galleries", "3D & tactile", "Cursors"];
 

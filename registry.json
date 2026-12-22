@@ -1706,6 +1706,35 @@
       ]
     },
     {
+      "name": "persona-reply-choices",
+      "type": "registry:block",
+      "title": "Reply Choices",
+      "description": "Dialogue answers that grow and spike as you move through them.",
+      "categories": [
+        "interface"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/reply-choices.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/reply-choices.tsx"
+        },
+        {
+          "path": "registry/persona/reply-choices.css",
+          "type": "registry:file",
+          "target": "@components/persona/reply-choices.css"
+        },
+        {
+          "path": "registry/persona/keys.ts",
+          "type": "registry:file",
+          "target": "@components/persona/keys.ts"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1775,7 +1804,8 @@
         "https://persona-ui-six.vercel.app/r/persona-halftone-photo.json",
         "https://persona-ui-six.vercel.app/r/persona-evidence-board.json",
         "https://persona-ui-six.vercel.app/r/persona-slash-slides.json",
-        "https://persona-ui-six.vercel.app/r/persona-blade-compare.json"
+        "https://persona-ui-six.vercel.app/r/persona-blade-compare.json",
+        "https://persona-ui-six.vercel.app/r/persona-reply-choices.json"
       ],
       "files": []
     }
