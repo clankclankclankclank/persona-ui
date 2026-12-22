@@ -1,0 +1,19 @@
+.persona-shout { container-type: inline-size; width: 100%; margin: 0; font-family: var(--persona-display); font-weight: 400; text-transform: uppercase; }
+.persona-shout__lines { display: grid; justify-items: center; gap: 1.2cqi; }
+
+.persona-shout [data-line] { position: relative; isolation: isolate; display: block; width: fit-content; font-size: var(--fit, 14cqi); line-height: 0.98; white-space: nowrap; transform: skewX(-7deg); rotate: -2.5deg; }
+.persona-shout [data-odd] { color: var(--persona-main); rotate: -1deg; }
+.persona-shout [data-line] > span { display: block; -webkit-text-stroke: 0.05em var(--persona-ink); paint-order: stroke; }
+
+/* Echoes: the same word in outline, thrown further each time. */
+.persona-shout i { position: absolute; z-index: -1; inset: 0; color: transparent; font-style: normal; -webkit-text-stroke: max(1.5px, 0.012em) var(--persona-main); translate: 0.05em 0.06em; }
+.persona-shout [data-odd] i { -webkit-text-stroke-color: currentColor; }
+.persona-shout i + i { z-index: -2; opacity: 0.6; translate: 0.1em 0.12em; }
+.persona-shout i + i + i { z-index: -3; opacity: 0.3; translate: 0.15em 0.18em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-shout [data-line] { animation: persona-shout-in 0.34s cubic-bezier(0.2, 1.3, 0.4, 1) calc(var(--i) * 0.24s) backwards; }
+  .persona-shout i { animation: persona-shout-echo 0.7s steps(4) calc(var(--i) * 0.24s + 0.3s) backwards; }
+}
+@keyframes persona-shout-in { from { scale: 3.4; rotate: 9deg; opacity: 0; } 40% { opacity: 1; } }
+@keyframes persona-shout-echo { from { translate: 0 0; } 50% { translate: 0.24em 0.26em; } }
