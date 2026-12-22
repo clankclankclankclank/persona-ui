@@ -15,18 +15,24 @@ import { Switch } from "@/components/persona/switch";
 import { ScrollVelocity } from "./bits/scroll-velocity";
 import ArcanaDemo from "./demos/arcana-card";
 import BarChartDemo from "./demos/bar-chart";
+import BrokenGlassDemo from "./demos/broken-glass";
 import ChatLogDemo from "./demos/chat-log";
 import ComboDemo from "./demos/combo-counter";
 import WheelDemo from "./demos/command-wheel";
 import DayRollDemo from "./demos/day-roll";
 import DossierDemo from "./demos/dossier";
+import EvidenceBoardDemo from "./demos/evidence-board";
+import FlashlightDemo from "./demos/flashlight";
 import LineChartDemo from "./demos/line-chart";
 import PauseMenuDemo from "./demos/pause-menu";
+import ReplyChoicesDemo from "./demos/reply-choices";
 import ResultsDemo from "./demos/results";
 import RosterDemo from "./demos/roster";
 import RouteDemo from "./demos/route-map";
+import SafeDialDemo from "./demos/safe-dial";
 import SaveSlotsDemo from "./demos/save-slots";
 import ShopDemo from "./demos/shop-counter";
+import ShoutDemo from "./demos/shout";
 import TurntableDemo from "./demos/turntable";
 import VerdictDemo from "./demos/verdict";
 import { Boundary } from "./boundary";
@@ -106,6 +112,12 @@ export function Overview() {
         <Cell id="chat-log" span={4}>
           <ChatLogDemo />
         </Cell>
+        <Cell id="evidence-board" span={7}>
+          <EvidenceBoardDemo />
+        </Cell>
+        <Cell id="safe-dial" span={5}>
+          <SafeDialDemo />
+        </Cell>
         <Cell id="results" span={7}>
           <ResultsDemo />
         </Cell>
@@ -117,6 +129,12 @@ export function Overview() {
         </Cell>
         <Cell id="combo-counter" span={4}>
           <ComboDemo />
+        </Cell>
+        <Cell id="shout" span={4}>
+          <ShoutDemo />
+        </Cell>
+        <Cell id="broken-glass" span={8}>
+          <BrokenGlassDemo />
         </Cell>
         <Cell id="command-wheel" span={5}>
           <WheelDemo />
@@ -140,6 +158,12 @@ export function Overview() {
               ))}
             </div>
           </div>
+        </Cell>
+        <Cell id="reply-choices" span={7}>
+          <ReplyChoicesDemo />
+        </Cell>
+        <Cell id="flashlight" span={5}>
+          <FlashlightDemo />
         </Cell>
         <Cell id="arcana-card" span={7}>
           <ArcanaDemo />

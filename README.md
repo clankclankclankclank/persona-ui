@@ -1,6 +1,6 @@
 # Persona UI
 
-53 loud, angular React components in three themes. You copy the source into your project with the shadcn CLI, and it's yours to change.
+76 loud, angular React components in three themes. You copy the source into your project with the shadcn CLI, and it's yours to change.
 
 ![The Persona UI overview page in red](docs/persona-ui.jpg)
 
@@ -33,7 +33,6 @@ Files land in `components/persona`.
 | `command-wheel` | A battle menu that spins to face your pick. |
 | `day-roll` | A calendar that slashes to the next day, weather and all. |
 | `dossier` | One character on one sheet: level, weaknesses, stats and skills. |
-| `ink-field` | Wet ink that breaks into halftone and runs from the pointer. |
 | `pause-menu` | The whole-screen menu: words thrown at the wall, and a blade that cuts to the one you are on. |
 | `results` | The screen after the fight: what you took, who grew and what is in the bag. |
 | `roster` | The whole party in slices, with five animal masks to put on them. |
@@ -42,6 +41,61 @@ Files land in `components/persona`.
 | `shop-counter` | A list to buy from, with quantities, a budget and a pushy display. |
 | `turntable` | Now playing: a spinning record and the music as spikes. |
 | `verdict` | A public poll where the split swings to the result. |
+
+### Text effects
+
+| Name | What it does |
+| --- | --- |
+| `dot-text` | Type printed in halftone, with ink that pools under the pointer. |
+| `ransom-text` | Turns any string into cut-out letters. The same text and seed always cut the same way. |
+| `redacted` | Words under black tape. Click to tear it off. |
+| `shout` | Lines slammed onto the page at full width, echoes still ringing. |
+| `slash-text` | Words cut in half by a blade. They hold for a beat, then slide apart. |
+
+### Backgrounds
+
+| Name | What it does |
+| --- | --- |
+| `broken-glass` | A pane that shatters from wherever you click. |
+| `ink-field` | Wet ink that breaks into halftone and runs from the pointer. |
+| `night-city` | A paper-cut skyline sliding past, with a moon and the last train. |
+| `speed-lines` | Comic-book focus lines, redrawn by hand, that turn to the pointer. |
+| `star-tunnel` | An endless fall through paper stars. |
+
+### Images & galleries
+
+| Name | What it does |
+| --- | --- |
+| `blade-compare` | Before and after, cut along a blade you can drag. |
+| `evidence-board` | Pinned photos and string. Drag one and the string follows. |
+| `halftone-photo` | A photo in ink dots on coloured paper, with a star that shows the original. |
+| `slash-slides` | A slideshow that changes in slanted strips. |
+
+### Interface
+
+| Name | What it does |
+| --- | --- |
+| `command-palette` | Type a few letters and run any command. |
+| `hold-button` | Burns across while you hold it, then goes off. |
+| `objectives` | What to do next, with what's done slashed out. |
+| `reply-choices` | Dialogue answers that grow and spike as you move through them. |
+
+### 3D & tactile
+
+| Name | What it does |
+| --- | --- |
+| `card-toss` | A pile of cards to flick left or right. |
+| `keypad` | Deep keys on a tilted board that sink when you hit them. |
+| `prism-menu` | A heavy bar with a menu item on every side. |
+| `safe-dial` | A safe with a dial you can crack, and a door that swings open. |
+
+### Cursors
+
+| Name | What it does |
+| --- | --- |
+| `blade-trail` | A pointer that cuts the page as it moves and stabs when you click. |
+| `flashlight` | A beam that shows what's hidden in the dark. |
+| `lock-on` | A sight that snaps on to whatever you're about to click. |
 
 ### Inputs
 
@@ -67,7 +121,6 @@ Files land in `components/persona`.
 | `card` | A torn panel with a title strip. Three tones. |
 | `chat-log` | A group chat strung together by a black ribbon, with faces and a typing bubble. |
 | `loader` | A spinning star with a face in it, for when things take a while. |
-| `ransom-text` | Turns any string into cut-out letters. The same text and seed always cut the same way. |
 | `speech-box` | Typed dialogue, one line at a time. |
 | `stat-tile` | One number, said loudly. |
 | `table` | Rows cut from paper strips. A slash runs across the one you are on. |
