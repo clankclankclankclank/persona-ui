@@ -1,0 +1,12 @@
+.persona-dot-text { position: relative; display: block; width: fit-content; margin: 0; padding: 0.04em 0.06em; font-family: var(--persona-display); font-weight: 400; line-height: 1.05; text-transform: uppercase; }
+
+.persona-dot-text > span {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  background: radial-gradient(circle, var(--persona-main) calc(var(--dot) * var(--size)), transparent calc(var(--dot) * var(--size) + 0.6px)) 0 0 / var(--dot) var(--dot);
+  background-clip: text;
+  color: transparent;
+  mask: radial-gradient(circle at var(--x, 75%) var(--y, 50%), #000 calc(var(--reach) * var(--fall)), transparent calc(var(--reach) * var(--fall) + 1px));
+  pointer-events: none;
+}
