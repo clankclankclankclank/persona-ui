@@ -22,11 +22,15 @@ export default function Battle() {
   const [command, setCommand] = useState("strike");
   const [hits, setHits] = useState(0);
   const [guard, setGuard] = useState(100);
+  const [health, setHealth] = useState(312);
   const [spirit, setSpirit] = useState(96);
   const [won, setWon] = useState(false);
 
   const attack = (id: string) => {
-    if (!damage[id] || guard === 0 || (id === "mask" && spirit < 12)) return;
+    if (id === "run") return again();
+    if (guard === 0 || (id === "mask" && spirit < 12)) return;
+    setHealth(Math.max(1, health - (id === "guard" ? 16 : 32)));
+    if (id === "guard") return;
     const left = Math.max(0, guard - damage[id]);
     setHits(hits + 1);
     setGuard(left);
@@ -37,6 +41,7 @@ export default function Battle() {
     wipe(() => {
       setWon(false);
       setGuard(100);
+      setHealth(312);
       setSpirit(96);
       setHits(0);
     });
@@ -77,7 +82,7 @@ export default function Battle() {
       </div>
 
       <div style={{ flex: "1 1 100%", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 15rem), 1fr))", gap: "1rem 1.6rem", padding: "1.1rem 1.4rem" }}>
-        <PartyBar active name="Magpie" picture={<Mask name="magpie" />} hp={312} maxHp={340} sp={spirit} maxSp={180} />
+        <PartyBar active name="Magpie" picture={<Mask name="magpie" />} hp={health} maxHp={340} sp={spirit} maxSp={180} />
         <PartyBar name="Rust" picture={<Mask name="fox" />} hp={268} maxHp={290} sp={44} maxSp={120} />
         <PartyBar name="Lamp" picture={<Mask name="moth" />} hp={38} maxHp={210} sp={140} maxSp={160} />
       </div>
