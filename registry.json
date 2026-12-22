@@ -1898,6 +1898,35 @@
       ]
     },
     {
+      "name": "persona-blade-trail",
+      "type": "registry:block",
+      "title": "Blade Trail",
+      "description": "A pointer that cuts the page as it moves and stabs when you click.",
+      "categories": [
+        "cursors"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/blade-trail.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/blade-trail.tsx"
+        },
+        {
+          "path": "registry/persona/blade-trail.css",
+          "type": "registry:file",
+          "target": "@components/persona/blade-trail.css"
+        },
+        {
+          "path": "registry/persona/paint.ts",
+          "type": "registry:file",
+          "target": "@components/persona/paint.ts"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1975,7 +2004,8 @@
         "https://persona-ui-six.vercel.app/r/persona-safe-dial.json",
         "https://persona-ui-six.vercel.app/r/persona-prism-menu.json",
         "https://persona-ui-six.vercel.app/r/persona-keypad.json",
-        "https://persona-ui-six.vercel.app/r/persona-card-toss.json"
+        "https://persona-ui-six.vercel.app/r/persona-card-toss.json",
+        "https://persona-ui-six.vercel.app/r/persona-blade-trail.json"
       ],
       "files": []
     }
