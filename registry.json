@@ -1523,6 +1523,35 @@
       ]
     },
     {
+      "name": "persona-star-tunnel",
+      "type": "registry:block",
+      "title": "Star Tunnel",
+      "description": "An endless fall through paper stars.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/star-tunnel.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/star-tunnel.tsx"
+        },
+        {
+          "path": "registry/persona/star-tunnel.css",
+          "type": "registry:file",
+          "target": "@components/persona/star-tunnel.css"
+        },
+        {
+          "path": "registry/persona/paint.ts",
+          "type": "registry:file",
+          "target": "@components/persona/paint.ts"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1585,7 +1614,8 @@
         "https://persona-ui-six.vercel.app/r/persona-dot-text.json",
         "https://persona-ui-six.vercel.app/r/persona-redacted.json",
         "https://persona-ui-six.vercel.app/r/persona-shout.json",
-        "https://persona-ui-six.vercel.app/r/persona-speed-lines.json"
+        "https://persona-ui-six.vercel.app/r/persona-speed-lines.json",
+        "https://persona-ui-six.vercel.app/r/persona-star-tunnel.json"
       ],
       "files": []
     }
