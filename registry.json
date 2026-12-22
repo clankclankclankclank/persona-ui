@@ -1726,11 +1726,6 @@
           "path": "registry/persona/reply-choices.css",
           "type": "registry:file",
           "target": "@components/persona/reply-choices.css"
-        },
-        {
-          "path": "registry/persona/keys.ts",
-          "type": "registry:file",
-          "target": "@components/persona/keys.ts"
         }
       ]
     },
@@ -1803,11 +1798,6 @@
           "path": "registry/persona/command-palette.css",
           "type": "registry:file",
           "target": "@components/persona/command-palette.css"
-        },
-        {
-          "path": "registry/persona/keys.ts",
-          "type": "registry:file",
-          "target": "@components/persona/keys.ts"
         }
       ]
     },
