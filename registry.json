@@ -163,7 +163,7 @@
       "name": "persona-segmented-control",
       "type": "registry:block",
       "title": "Segmented Control",
-      "description": "Pick one of a few, side by side.",
+      "description": "Pick one of a few. The pick gets slapped down on a second sheet.",
       "categories": [
         "inputs"
       ],
@@ -259,7 +259,7 @@
       "name": "persona-toggle-group",
       "type": "registry:block",
       "title": "Toggle Group",
-      "description": "Pick any number of a few.",
+      "description": "Pick any number of a few, each with a star.",
       "categories": [
         "inputs"
       ],
@@ -283,7 +283,7 @@
       "name": "persona-accordion",
       "type": "registry:block",
       "title": "Accordion",
-      "description": "Stacked strips that open to show more.",
+      "description": "Torn strips that open to a hanging sheet.",
       "categories": [
         "display"
       ],
@@ -576,7 +576,7 @@
       "name": "persona-popover",
       "type": "registry:block",
       "title": "Popover",
-      "description": "Extra detail that pops out of a button.",
+      "description": "Extra detail that swings out of a button.",
       "categories": [
         "overlay"
       ],
@@ -601,7 +601,7 @@
       "name": "persona-toast",
       "type": "registry:block",
       "title": "Toast",
-      "description": "A quick message that slides in and leaves by itself.",
+      "description": "A quick message with a face on it. It slides in and leaves by itself.",
       "categories": [
         "overlay"
       ],
@@ -625,7 +625,7 @@
       "name": "persona-tooltip",
       "type": "registry:block",
       "title": "Tooltip",
-      "description": "A hint on hover and focus.",
+      "description": "A torn hint on hover and focus.",
       "categories": [
         "overlay"
       ],

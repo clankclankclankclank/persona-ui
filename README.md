@@ -51,17 +51,17 @@ Files land in `components/persona`.
 | `checkbox` | A box that gets ticked with a slash and a stripe of ink. |
 | `input` | Text field and text area, with a hint or an error underneath. |
 | `radio-group` | Pick one. Your choice steps forward on its own slab. |
-| `segmented-control` | Pick one of a few, side by side. |
+| `segmented-control` | Pick one of a few. The pick gets slapped down on a second sheet. |
 | `select` | The browser's own dropdown in a torn frame. |
 | `slider` | A row of blades that gets louder to the right. |
 | `switch` | On or off, thrown like a breaker. |
-| `toggle-group` | Pick any number of a few. |
+| `toggle-group` | Pick any number of a few, each with a star. |
 
 ### Display
 
 | Name | What it does |
 | --- | --- |
-| `accordion` | Stacked strips that open to show more. |
+| `accordion` | Torn strips that open to a hanging sheet. |
 | `alert` | A message that matters, in two volumes. |
 | `badge` | A small crooked label. |
 | `card` | A torn panel with a title strip. Three tones. |
@@ -80,9 +80,9 @@ Files land in `components/persona`.
 | `confirm` | A calling card that asks before doing something you can't undo. |
 | `cut-in` | A strip of glaring eyes that slashes across the screen. |
 | `finisher` | The crew slams in, the screen tears and the title lands. |
-| `popover` | Extra detail that pops out of a button. |
-| `toast` | A quick message that slides in and leaves by itself. |
-| `tooltip` | A hint on hover and focus. |
+| `popover` | Extra detail that swings out of a button. |
+| `toast` | A quick message with a face on it. It slides in and leaves by itself. |
+| `tooltip` | A torn hint on hover and focus. |
 | `wipe` | Swaps the page behind a growing star. Wrap any state update in it. |
 
 ### Navigation
