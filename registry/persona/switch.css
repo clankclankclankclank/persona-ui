@@ -1,5 +1,6 @@
 .persona-switch {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: 0.9rem;
@@ -13,33 +14,59 @@
   isolation: isolate;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  width: 6rem;
-  padding: 0.3rem 0;
-  background: var(--persona-ink);
+  width: 7.4rem;
+  padding: 0.5rem 0;
+  background: var(--persona-paper);
   color: var(--persona-paper);
-  font: 400 1.05rem/1.4 var(--persona-display);
+  font: 400 1.3rem/1.4 var(--persona-display);
   text-align: center;
   clip-path: polygon(6% 6%, 100% 0, 95% 96%, 0 100%);
+  transition: rotate 0.3s cubic-bezier(0.3, 1.7, 0.45, 1);
 }
 
+.persona-switch__track::before,
+.persona-switch__track::after { content: ""; position: absolute; z-index: -1; }
+
+.persona-switch__track::before { inset: 4px; background: var(--persona-ink); clip-path: polygon(5.5% 6%, 100% 0, 95% 96%, 0 100%); }
+
 .persona-switch__track::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 8% 4% 8% 48%;
+  inset: 12% 6% 12% 48%;
   background: var(--persona-deep);
   clip-path: polygon(12% 0, 100% 4%, 90% 100%, 0 94%);
-  transition: translate 0.18s var(--persona-snap), background 0.1s;
+  transition: translate 0.34s cubic-bezier(0.3, 1.7, 0.45, 1), background 0.1s;
 }
 
 .persona-switch__track span { opacity: 0.55; }
 .persona-switch__track span:last-child { opacity: 1; }
-.persona-switch :checked + .persona-switch__track::after { translate: -92% 0; background: var(--persona-main); }
+.persona-switch :checked + .persona-switch__track { rotate: -3deg; }
+.persona-switch :checked + .persona-switch__track::after { translate: -90% 0; background: var(--persona-main); }
 .persona-switch :checked + .persona-switch__track span:first-child { opacity: 1; color: var(--persona-on-main); }
 .persona-switch :checked + .persona-switch__track span:last-child { opacity: 0.55; }
+
+/* A star that bursts out from behind the slab the moment it turns on. */
+.persona-switch::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 2rem;
+  width: 5rem;
+  aspect-ratio: 1;
+  background: var(--persona-main);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  translate: -50% -50%;
+  scale: 0;
+}
+
 .persona-switch:has(:focus-visible) { outline: 3px solid currentColor; outline-offset: 5px; }
 .persona-switch:has(:disabled) { opacity: 0.45; cursor: not-allowed; }
 
-@media (prefers-reduced-motion: reduce) {
-  .persona-switch__track::after { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .persona-switch:has(:checked)::before { animation: persona-switch-pop 0.46s ease-out; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-switch__track, .persona-switch__track::after { transition: none; }
+}
+
+@keyframes persona-switch-pop { 0% { scale: 0.3; opacity: 1; } 60% { opacity: 1; } 100% { scale: 1.9; opacity: 0; rotate: 50deg; } }
