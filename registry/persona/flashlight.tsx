@@ -51,7 +51,13 @@ export function Flashlight({ children, hidden, beam = 0.42, className }: Flashli
         shine((event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height);
         if (event.pointerType === "mouse" && !live) setLive(true);
       }}
-      onPointerDown={() => setWide(true)}
+      onPointerDown={(event) => {
+        // A tap may come without any movement before it.
+        const box = event.currentTarget.getBoundingClientRect();
+        held.current = true;
+        shine((event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height);
+        setWide(true);
+      }}
       onPointerUp={() => setWide(false)}
       onPointerCancel={() => setWide(false)}
       onPointerLeave={() => {

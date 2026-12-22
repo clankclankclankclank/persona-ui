@@ -9,6 +9,10 @@
   mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) * 0.8), transparent calc(var(--r) * 0.81)), radial-gradient(circle, #000 34%, transparent 38%), radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) * 1.12), transparent calc(var(--r) * 1.13));
   mask-size: 100% 100%, 9px 9px, 100% 100%; mask-composite: add, intersect; }
 
+/* The mask only hides this layer: without this it would still catch every click meant for the room. */
+.persona-torch__hidden { pointer-events: none; }
+.persona-torch__hidden :is(a, button, input, select, textarea, label) { pointer-events: auto; }
+
 .persona-torch__ring { --r: calc(max(var(--beam) * 50cqi, 5.5rem) * var(--open)); position: absolute; z-index: 2; top: var(--y); left: var(--x); width: calc(var(--r) * 1.62); height: calc(var(--r) * 1.62); box-sizing: border-box; border: 0.35rem solid var(--persona-paper); border-radius: 50%; translate: -50% -50%; pointer-events: none; }
 .persona-torch__ring::after { content: ""; position: absolute; top: 9%; left: 9%; width: 24%; height: 12%; background: var(--persona-paper); rotate: -42deg; clip-path: polygon(0 60%, 30% 10%, 100% 0, 96% 40%, 34% 52%, 8% 100%); }
 
