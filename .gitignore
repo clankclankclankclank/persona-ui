@@ -2,3 +2,5 @@ node_modules
 dist
 public/r
 .DS_Store
+.vercel
+.env*
