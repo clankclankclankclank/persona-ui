@@ -1634,6 +1634,30 @@
       ]
     },
     {
+      "name": "persona-evidence-board",
+      "type": "registry:block",
+      "title": "Evidence Board",
+      "description": "Pinned photos and string. Drag one and the string follows.",
+      "categories": [
+        "images & galleries"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/evidence-board.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/evidence-board.tsx"
+        },
+        {
+          "path": "registry/persona/evidence-board.css",
+          "type": "registry:file",
+          "target": "@components/persona/evidence-board.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1700,7 +1724,8 @@
         "https://persona-ui-six.vercel.app/r/persona-star-tunnel.json",
         "https://persona-ui-six.vercel.app/r/persona-night-city.json",
         "https://persona-ui-six.vercel.app/r/persona-broken-glass.json",
-        "https://persona-ui-six.vercel.app/r/persona-halftone-photo.json"
+        "https://persona-ui-six.vercel.app/r/persona-halftone-photo.json",
+        "https://persona-ui-six.vercel.app/r/persona-evidence-board.json"
       ],
       "files": []
     }
