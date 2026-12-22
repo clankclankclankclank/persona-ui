@@ -1826,6 +1826,30 @@
       ]
     },
     {
+      "name": "persona-prism-menu",
+      "type": "registry:block",
+      "title": "Prism Menu",
+      "description": "A heavy bar with a menu item on every side.",
+      "categories": [
+        "3d & tactile"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/prism-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/prism-menu.tsx"
+        },
+        {
+          "path": "registry/persona/prism-menu.css",
+          "type": "registry:file",
+          "target": "@components/persona/prism-menu.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1900,7 +1924,8 @@
         "https://persona-ui-six.vercel.app/r/persona-hold-button.json",
         "https://persona-ui-six.vercel.app/r/persona-objectives.json",
         "https://persona-ui-six.vercel.app/r/persona-command-palette.json",
-        "https://persona-ui-six.vercel.app/r/persona-safe-dial.json"
+        "https://persona-ui-six.vercel.app/r/persona-safe-dial.json",
+        "https://persona-ui-six.vercel.app/r/persona-prism-menu.json"
       ],
       "files": []
     }
