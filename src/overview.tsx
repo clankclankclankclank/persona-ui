@@ -69,7 +69,7 @@ export function Overview() {
 
   return (
     <main className="overview">
-      <InkField className="hero" amount={0.42}>
+      <InkField className="hero" amount={0.42} reactive={false}>
         <Mask name="fox" className="hero__mask" />
         <Mask name="magpie" className="hero__mask" />
         <RansomText as="h1" animate seed={23}>
