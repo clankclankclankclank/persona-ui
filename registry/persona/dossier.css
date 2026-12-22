@@ -1,0 +1,60 @@
+.persona-dossier { container-type: inline-size; position: relative; isolation: isolate; display: grid; grid-template-columns: 34% 1fr; width: 100%; min-height: 30rem; overflow: hidden; background: var(--persona-ink); color: var(--persona-paper); font-family: var(--persona-display); }
+
+.persona-dossier__side { position: relative; }
+.persona-dossier__side::before,
+.persona-dossier__side::after { content: ""; position: absolute; z-index: -1; inset: 0 -16% 0 0; background: var(--persona-paper); clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%); }
+.persona-dossier__side::after { right: -13%; background: linear-gradient(20deg, transparent 10%, var(--persona-main) 80%), var(--persona-dots) 0 0 / 12px 12px, var(--persona-main); }
+.persona-dossier__picture { position: absolute; top: 50%; left: 54%; width: 88%; aspect-ratio: 3 / 4; translate: -50% -50%; rotate: -6deg; }
+.persona-dossier__picture > * { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(10px 9px 0 var(--persona-ink)); }
+
+.persona-dossier__level { position: absolute; bottom: 1rem; left: 1rem; isolation: isolate; display: grid; place-items: center; align-content: center; width: 7rem; height: 7rem; color: var(--persona-ink); line-height: 1; rotate: -8deg; }
+.persona-dossier__level::before,
+.persona-dossier__level::after { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--persona-paper); clip-path: polygon(50% 0, 60% 17%, 80% 5%, 77% 26%, 100% 27%, 84% 47%, 98% 66%, 76% 68%, 78% 92%, 58% 80%, 47% 100%, 38% 81%, 16% 93%, 22% 69%, 0 65%, 16% 47%, 3% 26%, 25% 27%, 22% 6%, 40% 17%); }
+.persona-dossier__level::before { z-index: -2; inset: -0.7rem; background: var(--persona-ink); }
+.persona-dossier__level strong { font-size: 2.9rem; font-style: italic; font-weight: 400; }
+.persona-dossier__level small { font-size: 1rem; }
+
+.persona-dossier__main { min-width: 0; display: grid; align-content: center; gap: 1.2rem; padding: 1.6rem 1.8rem 1.6rem 4.4rem; }
+.persona-dossier header p { width: fit-content; margin: 0; padding: 0.1em 0.9em 0.18em 0.6em; background: var(--persona-main); color: var(--persona-on-main); font-size: 1.35rem; line-height: 1.25; clip-path: polygon(0 6%, 100% 0, 95% 100%, 2% 94%); rotate: -3deg; }
+.persona-dossier h3 { margin: 0; font: 400 clamp(2.6rem, 9.5cqi, 5.6rem)/1 var(--persona-display); text-transform: uppercase; transform: skewX(-9deg) rotate(-2deg); transform-origin: 0 100%; }
+
+/* One cell per element. Weak ones are the only thing in colour. */
+.persona-dossier__affinities { display: grid; grid-template-columns: repeat(auto-fit, minmax(2.3rem, 1fr)); gap: 0.2rem; margin: 0; padding: 0; list-style: none; }
+.persona-dossier__affinities li { display: grid; justify-items: center; gap: 0.25rem; padding: 0.4rem 0 0.35rem; background: #262626; transform: skewX(-9deg); }
+.persona-dossier__affinities li > * { transform: skewX(9deg); }
+.persona-dossier__affinities svg { font-size: 1.5rem; }
+.persona-dossier__affinities b { font-size: 1.05rem; font-weight: 400; line-height: 1; }
+.persona-dossier__affinities li:not([data-is]) > * { opacity: 0.6; }
+.persona-dossier__affinities [data-is] { background: var(--persona-paper); color: var(--persona-ink); }
+.persona-dossier__affinities [data-is="weak"] { z-index: 1; background: var(--persona-main); color: var(--persona-on-main); scale: 1.14; }
+
+.persona-dossier__columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.2rem 1.8rem; }
+.persona-dossier dl { display: grid; align-content: start; gap: 0.45rem; margin: 0; }
+.persona-dossier dl > div { display: grid; grid-template-columns: 4.6rem 1fr 2.4rem; align-items: center; gap: 0.6rem; }
+.persona-dossier dt { font-size: 1.1rem; line-height: 1.2; }
+.persona-dossier dd { grid-column: 3; grid-row: 1; margin: 0; font-size: 1.45rem; font-style: italic; line-height: 1; text-align: right; }
+.persona-dossier dl i { grid-column: 2; grid-row: 1; height: 1rem; background: linear-gradient(90deg, var(--persona-paper), var(--persona-paper)) 0 0 / calc(var(--at) * 100%) 100% no-repeat, #333; mask: repeating-linear-gradient(110deg, #000 0 0.55rem, transparent 0.55rem 0.72rem); }
+
+.persona-dossier__skills { display: grid; align-content: start; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.persona-dossier__skills li { display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: center; gap: 0 0.6rem; padding: 0.25rem 1.1rem 0.32rem 0.4rem; background: var(--persona-paper); color: var(--persona-ink); clip-path: polygon(0 0, 100% 4%, calc(100% - 0.6rem) 100%, 0.4rem 96%); transition: translate 0.14s var(--persona-snap); }
+.persona-dossier__skills li:hover { background: var(--persona-main); color: var(--persona-on-main); translate: -0.5rem 0; }
+.persona-dossier__skills span { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; background: var(--persona-ink); color: var(--persona-paper); font-size: 1.25rem; rotate: -5deg; }
+.persona-dossier__skills strong { font-size: 1.25rem; font-weight: 400; line-height: 1.2; }
+.persona-dossier__skills em { font-size: 1.05rem; font-style: normal; }
+.persona-dossier__skills p { grid-column: 2 / 4; margin: 0; font: 500 1rem/1.25 var(--persona-body); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-dossier dl i { animation: persona-dossier-fill 0.6s steps(12) calc(var(--i) * 80ms) backwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .persona-dossier__skills li { transition: none; }
+}
+@keyframes persona-dossier-fill { from { background-size: 0 100%, auto; } }
+
+@container (max-width: 42rem) {
+  .persona-dossier__main { grid-column: 1 / -1; padding: 1.2rem 1.2rem 1.6rem; }
+  .persona-dossier__side { grid-column: 1 / -1; height: 15rem; }
+  .persona-dossier__side::before { inset: 0; clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%); }
+  .persona-dossier__side::after { inset: 0; clip-path: polygon(0 0, 100% 0, 100% 80%, 0 96%); }
+  .persona-dossier__picture { width: auto; height: 94%; }
+}
