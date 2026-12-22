@@ -56,9 +56,9 @@ export function SlashSlides({ slides, every, ratio = 16 / 9, className, "aria-la
           ))}
         </div>
       </div>
-      <div className="persona-slides__text" key={now} aria-live={every && !held ? "off" : "polite"}>
-        <strong>{slide.title}</strong>
-        {slide.note && <span>{slide.note}</span>}
+      <div className="persona-slides__text" aria-live={every && !held ? "off" : "polite"}>
+        <strong key={now}>{slide.title}</strong>
+        {slide.note && <span key={`${now} note`}>{slide.note}</span>}
       </div>
       <div className="persona-slides__keys">
         <button type="button" aria-label="Previous picture" onClick={() => go((now - 1 + count) % count, true)} />
