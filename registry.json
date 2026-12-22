@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "persona-ui",
-  "homepage": "https://clankclankclankclank.github.io/persona-ui/",
+  "homepage": "https://persona-ui-six.vercel.app/",
   "items": [
     {
       "name": "persona-base",
@@ -62,7 +62,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -86,7 +86,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -110,7 +110,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -134,7 +134,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -158,7 +158,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -182,7 +182,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -206,7 +206,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -230,7 +230,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -254,7 +254,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -278,7 +278,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -302,7 +302,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -326,7 +326,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -350,7 +350,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -374,7 +374,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -398,7 +398,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -427,8 +427,8 @@
         "display"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-button.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json",
+        "https://persona-ui-six.vercel.app/r/persona-button.json"
       ],
       "files": [
         {
@@ -452,7 +452,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -476,7 +476,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -500,9 +500,9 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-button.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-ransom-text.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json",
+        "https://persona-ui-six.vercel.app/r/persona-button.json",
+        "https://persona-ui-six.vercel.app/r/persona-ransom-text.json"
       ],
       "files": [
         {
@@ -526,9 +526,9 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-button.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-calling-card.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json",
+        "https://persona-ui-six.vercel.app/r/persona-button.json",
+        "https://persona-ui-six.vercel.app/r/persona-calling-card.json"
       ],
       "files": [
         {
@@ -547,7 +547,7 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -571,8 +571,8 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-button.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json",
+        "https://persona-ui-six.vercel.app/r/persona-button.json"
       ],
       "files": [
         {
@@ -596,7 +596,7 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -620,7 +620,7 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -644,7 +644,7 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -668,7 +668,7 @@
         "navigation"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -692,7 +692,7 @@
         "navigation"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -721,7 +721,7 @@
         "navigation"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -745,7 +745,7 @@
         "navigation"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -769,7 +769,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -793,7 +793,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -827,7 +827,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -851,7 +851,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -885,7 +885,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -909,7 +909,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -933,7 +933,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -957,7 +957,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -981,7 +981,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -1010,7 +1010,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -1034,7 +1034,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -1063,7 +1063,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -1097,7 +1097,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -1126,7 +1126,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -1155,7 +1155,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -1184,7 +1184,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -1208,8 +1208,8 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-ransom-text.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json",
+        "https://persona-ui-six.vercel.app/r/persona-ransom-text.json"
       ],
       "files": [
         {
@@ -1238,7 +1238,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -1262,7 +1262,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -1286,7 +1286,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-base.json"
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
       "files": [
         {
@@ -1307,55 +1307,55 @@
       "title": "Everything",
       "description": "All 40 components.",
       "registryDependencies": [
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-button.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-checkbox.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-input.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-radio-group.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-segmented-control.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-select.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-slider.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-switch.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-toggle-group.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-accordion.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-alert.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-badge.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-card.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-chat-log.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-date-card.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-ransom-text.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-speech-box.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-stat-tile.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-table.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-calling-card.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-confirm.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-cut-in.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-finisher.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-popover.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-toast.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-tooltip.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-wipe.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-breadcrumb.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-pagination.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-slash-menu.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-tabs.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-alert-gauge.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-bar-chart.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-countdown.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-line-chart.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-meter.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-party-bar.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-progress.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-rank.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-stat-star.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-command-wheel.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-route-map.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-day-roll.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-arcana-card.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-roster.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-ink-field.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-turntable.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-verdict.json",
-        "https://clankclankclankclank.github.io/persona-ui/r/persona-combo-counter.json"
+        "https://persona-ui-six.vercel.app/r/persona-button.json",
+        "https://persona-ui-six.vercel.app/r/persona-checkbox.json",
+        "https://persona-ui-six.vercel.app/r/persona-input.json",
+        "https://persona-ui-six.vercel.app/r/persona-radio-group.json",
+        "https://persona-ui-six.vercel.app/r/persona-segmented-control.json",
+        "https://persona-ui-six.vercel.app/r/persona-select.json",
+        "https://persona-ui-six.vercel.app/r/persona-slider.json",
+        "https://persona-ui-six.vercel.app/r/persona-switch.json",
+        "https://persona-ui-six.vercel.app/r/persona-toggle-group.json",
+        "https://persona-ui-six.vercel.app/r/persona-accordion.json",
+        "https://persona-ui-six.vercel.app/r/persona-alert.json",
+        "https://persona-ui-six.vercel.app/r/persona-badge.json",
+        "https://persona-ui-six.vercel.app/r/persona-card.json",
+        "https://persona-ui-six.vercel.app/r/persona-chat-log.json",
+        "https://persona-ui-six.vercel.app/r/persona-date-card.json",
+        "https://persona-ui-six.vercel.app/r/persona-ransom-text.json",
+        "https://persona-ui-six.vercel.app/r/persona-speech-box.json",
+        "https://persona-ui-six.vercel.app/r/persona-stat-tile.json",
+        "https://persona-ui-six.vercel.app/r/persona-table.json",
+        "https://persona-ui-six.vercel.app/r/persona-calling-card.json",
+        "https://persona-ui-six.vercel.app/r/persona-confirm.json",
+        "https://persona-ui-six.vercel.app/r/persona-cut-in.json",
+        "https://persona-ui-six.vercel.app/r/persona-finisher.json",
+        "https://persona-ui-six.vercel.app/r/persona-popover.json",
+        "https://persona-ui-six.vercel.app/r/persona-toast.json",
+        "https://persona-ui-six.vercel.app/r/persona-tooltip.json",
+        "https://persona-ui-six.vercel.app/r/persona-wipe.json",
+        "https://persona-ui-six.vercel.app/r/persona-breadcrumb.json",
+        "https://persona-ui-six.vercel.app/r/persona-pagination.json",
+        "https://persona-ui-six.vercel.app/r/persona-slash-menu.json",
+        "https://persona-ui-six.vercel.app/r/persona-tabs.json",
+        "https://persona-ui-six.vercel.app/r/persona-alert-gauge.json",
+        "https://persona-ui-six.vercel.app/r/persona-bar-chart.json",
+        "https://persona-ui-six.vercel.app/r/persona-countdown.json",
+        "https://persona-ui-six.vercel.app/r/persona-line-chart.json",
+        "https://persona-ui-six.vercel.app/r/persona-meter.json",
+        "https://persona-ui-six.vercel.app/r/persona-party-bar.json",
+        "https://persona-ui-six.vercel.app/r/persona-progress.json",
+        "https://persona-ui-six.vercel.app/r/persona-rank.json",
+        "https://persona-ui-six.vercel.app/r/persona-stat-star.json",
+        "https://persona-ui-six.vercel.app/r/persona-command-wheel.json",
+        "https://persona-ui-six.vercel.app/r/persona-route-map.json",
+        "https://persona-ui-six.vercel.app/r/persona-day-roll.json",
+        "https://persona-ui-six.vercel.app/r/persona-arcana-card.json",
+        "https://persona-ui-six.vercel.app/r/persona-roster.json",
+        "https://persona-ui-six.vercel.app/r/persona-ink-field.json",
+        "https://persona-ui-six.vercel.app/r/persona-turntable.json",
+        "https://persona-ui-six.vercel.app/r/persona-verdict.json",
+        "https://persona-ui-six.vercel.app/r/persona-combo-counter.json"
       ],
       "files": []
     }

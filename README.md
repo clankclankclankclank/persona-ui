@@ -4,20 +4,20 @@
 
 ![The Persona UI overview page in red](docs/persona-ui.jpg)
 
-**[Try them live](https://clankclankclankclank.github.io/persona-ui/)**
+**[Try them live](https://persona-ui-six.vercel.app/)**
 
 ## Install
 
 You need React 19 and a project set up with `npx shadcn@latest init`. Then add everything:
 
 ```sh
-npx shadcn@latest add https://clankclankclankclank.github.io/persona-ui/r/persona-all.json
+npx shadcn@latest add https://persona-ui-six.vercel.app/r/persona-all.json
 ```
 
 Or add one component, using a name from the table:
 
 ```sh
-npx shadcn@latest add https://clankclankclankclank.github.io/persona-ui/r/persona-slash-menu.json
+npx shadcn@latest add https://persona-ui-six.vercel.app/r/persona-slash-menu.json
 ```
 
 Files land in `components/persona`.
