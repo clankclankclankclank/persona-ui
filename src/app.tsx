@@ -1,3 +1,4 @@
+import {PersonaProvider} from "@/components/persona/sound";
 import "./app.css";
 import { useEffect, useState } from "react";
 import { RansomText } from "@/components/persona/ransom-text";
@@ -22,6 +23,7 @@ function readTheme() {
 
 export function App() {
   const [[section, id], setRoute] = useState(readRoute);
+  const [sound,toggleSound]=useState(false);
   const [theme, setTheme] = useState(readTheme);
   const entry = section === "components" ? catalog.find((item) => item.id === id) : undefined;
 
@@ -41,7 +43,7 @@ export function App() {
   document.documentElement.dataset.personaTheme = theme;
 
   return (
-    <>
+    <PersonaProvider sound={sound}>
       <header className="bar">
         <a href="#/" className="bar__logo">
           <RansomText seed={23}>Persona UI</RansomText>
@@ -60,6 +62,7 @@ export function App() {
             Docs
           </a>
         </nav>
+        <button className="bar-sound" type="button" aria-pressed={sound} onClick={()=>toggleSound(!sound)}>Sound {sound?"on":"off"}</button>
         <Search />
         <SegmentedControl
           aria-label="Theme"
@@ -74,6 +77,6 @@ export function App() {
       {entry ? <ComponentPage key={entry.id} entry={entry} /> : section === "components" ? <IndexPage /> : section === "docs" ? <DocsPage /> : section === "blocks" ? <BlocksPage /> : <Overview />}
       <Toaster />
       <ClickSpark />
-    </>
+    </PersonaProvider>
   );
 }

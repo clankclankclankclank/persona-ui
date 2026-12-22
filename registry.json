@@ -60,6 +60,11 @@
           "path": "registry/persona/jumble.tsx",
           "type": "registry:component",
           "target": "@components/persona/jumble.tsx"
+        },
+        {
+          "path": "registry/persona/sound.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/sound.tsx"
         }
       ]
     },
@@ -1975,6 +1980,196 @@
       ]
     },
     {
+      "name": "persona-scene-transition",
+      "type": "registry:block",
+      "title": "Scene Transition",
+      "description": "Cut between scenes through a jagged shutter.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/scene-transition.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/scene-transition.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-impact-typography",
+      "type": "registry:block",
+      "title": "Impact Typography",
+      "description": "Stagger a headline into place with a hard landing.",
+      "categories": [
+        "text effects"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/impact-typography.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/impact-typography.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-skill-tree",
+      "type": "registry:block",
+      "title": "Skill Tree",
+      "description": "Unlock branching abilities in prerequisite order.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/skill-tree.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/skill-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-radial-inventory",
+      "type": "registry:block",
+      "title": "Radial Inventory",
+      "description": "Select gear from a ring to inspect its effect.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/radial-inventory.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/radial-inventory.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-achievement-toast",
+      "type": "registry:block",
+      "title": "Achievement Toast",
+      "description": "Announce a milestone with a timed burst.",
+      "categories": [
+        "overlay"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/achievement-toast.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/achievement-toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-dialogue-engine",
+      "type": "registry:block",
+      "title": "Dialogue Engine",
+      "description": "Type out a branching conversation.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/dialogue-engine.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/dialogue-engine.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-wanted-poster",
+      "type": "registry:block",
+      "title": "Wanted Poster",
+      "description": "Unmask a suspect on a torn reward notice.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/wanted-poster.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/wanted-poster.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-audio-visualizer",
+      "type": "registry:block",
+      "title": "Audio Visualizer",
+      "description": "Render live analyser bins or a simulated beat.",
+      "categories": [
+        "data"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/audio-visualizer.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/audio-visualizer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-sticker-board",
+      "type": "registry:block",
+      "title": "Sticker Board",
+      "description": "Drag labels and tap to rotate them.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/sticker-board.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/sticker-board.tsx"
+        }
+      ]
+    },
+    {
+      "name": "persona-timeline-scrubber",
+      "type": "registry:block",
+      "title": "Timeline Scrubber",
+      "description": "Scrub through a sequence of comic panels.",
+      "categories": [
+        "navigation"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/timeline-scrubber.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/timeline-scrubber.tsx"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -2055,7 +2250,17 @@
         "https://persona-ui-six.vercel.app/r/persona-card-toss.json",
         "https://persona-ui-six.vercel.app/r/persona-blade-trail.json",
         "https://persona-ui-six.vercel.app/r/persona-lock-on.json",
-        "https://persona-ui-six.vercel.app/r/persona-flashlight.json"
+        "https://persona-ui-six.vercel.app/r/persona-flashlight.json",
+        "https://persona-ui-six.vercel.app/r/persona-scene-transition.json",
+        "https://persona-ui-six.vercel.app/r/persona-impact-typography.json",
+        "https://persona-ui-six.vercel.app/r/persona-skill-tree.json",
+        "https://persona-ui-six.vercel.app/r/persona-radial-inventory.json",
+        "https://persona-ui-six.vercel.app/r/persona-achievement-toast.json",
+        "https://persona-ui-six.vercel.app/r/persona-dialogue-engine.json",
+        "https://persona-ui-six.vercel.app/r/persona-wanted-poster.json",
+        "https://persona-ui-six.vercel.app/r/persona-audio-visualizer.json",
+        "https://persona-ui-six.vercel.app/r/persona-sticker-board.json",
+        "https://persona-ui-six.vercel.app/r/persona-timeline-scrubber.json"
       ],
       "files": []
     }

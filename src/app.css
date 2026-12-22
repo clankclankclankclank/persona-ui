@@ -237,3 +237,6 @@ code { font: 500 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; text-trans
 
 /* Chips are ink; on an ink surface they need to be a shade lighter. */
 .stage, .board, .preview { --persona-control: #333; }
+
+.bar-sound { background:var(--persona-ink); color:var(--persona-paper); border:1px solid currentColor; font:1rem var(--persona-display); text-transform:uppercase; padding:4px 9px; cursor:pointer; transform:skew(-7deg) }
+.bar-sound[aria-pressed=true] { background:var(--persona-main);color:var(--persona-on-main) }

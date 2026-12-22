@@ -1,6 +1,6 @@
 # Persona UI
 
-76 loud, angular React components in three themes. You copy the source into your project with the shadcn CLI, and it's yours to change.
+86 loud, angular React components in three themes. You copy the source into your project with the shadcn CLI, and it's yours to change.
 
 ![The Persona UI overview page in red](docs/persona-ui.jpg)
 
@@ -28,6 +28,12 @@ Files land in `components/persona`.
 
 | Name | What it does |
 | --- | --- |
+| `sticker-board` | Drag labels and tap to rotate them. |
+| `wanted-poster` | Unmask a suspect on a torn reward notice. |
+| `dialogue-engine` | Type out a branching conversation. |
+| `radial-inventory` | Select gear from a ring to inspect its effect. |
+| `skill-tree` | Unlock branching abilities in prerequisite order. |
+| `scene-transition` | Cut between scenes through a jagged shutter. |
 | `arcana-card` | Six tarot cards with foil, and a hand to fan them out in. |
 | `combo-counter` | A combo count that lands harder every hit and then drains. |
 | `command-wheel` | A battle menu that spins to face your pick. |
@@ -46,6 +52,7 @@ Files land in `components/persona`.
 
 | Name | What it does |
 | --- | --- |
+| `impact-typography` | Stagger a headline into place with a hard landing. |
 | `dot-text` | Type printed in halftone, with ink that pools under the pointer. |
 | `ransom-text` | Turns any string into cut-out letters. The same text and seed always cut the same way. |
 | `redacted` | Words under black tape. Click to tear it off. |
@@ -129,6 +136,7 @@ Files land in `components/persona`.
 
 | Name | What it does |
 | --- | --- |
+| `achievement-toast` | Announce a milestone with a timed burst. |
 | `calling-card` | A dialog thrown onto the table. |
 | `confirm` | A calling card that asks before doing something you can't undo. |
 | `cut-in` | A strip of glaring eyes that slashes across the screen. |
@@ -142,6 +150,7 @@ Files land in `components/persona`.
 
 | Name | What it does |
 | --- | --- |
+| `timeline-scrubber` | Scrub through a sequence of comic panels. |
 | `breadcrumb` | Where you are, as torn arrows. |
 | `pagination` | Page numbers with the current one bursting out. |
 | `slash-menu` | A list with a blade that cuts to the item you're on. |
@@ -151,6 +160,7 @@ Files land in `components/persona`.
 
 | Name | What it does |
 | --- | --- |
+| `audio-visualizer` | Render live analyser bins or a simulated beat. |
 | `alert-gauge` | A half-dial of spikes that fills as things get worse. |
 | `bar-chart` | Torn towers, with the winner in the spotlight. |
 | `countdown` | Time running out, one flip card per digit. |
@@ -159,6 +169,18 @@ Files land in `components/persona`.
 | `progress` | A bar with a torn edge, or a row of blades you can count. |
 | `rank` | A bond that grows one star at a time and gets stamped when it does. |
 | `stat-star` | A radar chart with teeth. It reshapes when the numbers change. |
+
+## Optional sound
+
+The base registry includes `PersonaProvider`. Sound is off by default. Enable it after a visitor opts in. A click starts the Web Audio context and subsequent hovers play short ticks. Use `data-sound="unlock"` or `data-sound="impact"` on a button for a different cue.
+
+```tsx
+import { PersonaProvider } from "@/components/persona/sound";
+
+<PersonaProvider sound={enabled} volume={0.2} tones={{ select: 440 }}>
+  <button data-sound="unlock">Unlock</button>
+</PersonaProvider>
+```
 
 ## Themes
 
