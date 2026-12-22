@@ -38,7 +38,7 @@ export function Tabs({ tabs, className, "aria-label": label }: TabsProps) {
             type="button"
             role="tab"
             id={`${id}-tab-${i}`}
-            aria-controls={`${id}-panel`}
+            aria-controls={`${id}-panel-${i}`}
             aria-selected={i === open}
             tabIndex={i === open ? 0 : -1}
             onClick={() => setOpen(i)}
@@ -47,9 +47,12 @@ export function Tabs({ tabs, className, "aria-label": label }: TabsProps) {
           </button>
         ))}
       </div>
-      <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${open}`} tabIndex={0}>
-        {tabs[open]?.content}
-      </div>
+      {/* Every panel stays mounted, so whatever is typed in one survives a visit to another. */}
+      {tabs.map((tab, i) => (
+        <div key={i} role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} tabIndex={0} hidden={i !== open}>
+          {tab.content}
+        </div>
+      ))}
     </div>
   );
 }
