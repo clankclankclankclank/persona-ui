@@ -13,13 +13,15 @@ export interface LockOnProps {
   label?: string;
   /** Space between a target and the brackets, in pixels. */
   gap?: number;
+  /** Goes round the targets by itself while nobody is pointing. Turn it off when it is only a cursor. */
+  idle?: boolean;
   className?: string;
 }
 
 const targets = "button:not(:disabled), a[href], [data-target]";
 
 /** A sight for a cursor. Near a target it lets go of the pointer, snaps round the thing, and names it. */
-export function LockOn({ children, label = "Locked", gap = 10, className }: LockOnProps) {
+export function LockOn({ children, label = "Locked", gap = 10, idle = true, className }: LockOnProps) {
   const area = useRef<HTMLDivElement>(null);
   const sight = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"idle" | "mouse" | "keys">("idle");
@@ -40,6 +42,11 @@ export function LockOn({ children, label = "Locked", gap = 10, className }: Lock
   // Until someone takes over, it goes round the targets by itself.
   useEffect(() => {
     if (mode !== "idle") return;
+    if (!idle) {
+      put(-99, -99, 46, 46);
+      setName(undefined);
+      return;
+    }
     let turn = 0;
     const next = () => {
       const all = area.current?.querySelectorAll(targets);
@@ -51,7 +58,7 @@ export function LockOn({ children, label = "Locked", gap = 10, className }: Lock
       clearTimeout(first);
       clearInterval(timer);
     };
-  }, [mode, still, label, gap]);
+  }, [mode, still, label, gap, idle]);
 
   return (
     <div
