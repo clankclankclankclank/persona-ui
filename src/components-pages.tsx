@@ -106,22 +106,23 @@ export function IndexPage() {
     <Page>
       <h1>Components</h1>
       <p className="lead">{catalog.length} components, each with a live preview, its code and a list of props.</p>
-      {GROUPS.map((group) => (
-        <section key={group}>
-          <h2>{group}</h2>
-          <ul className="index" data-wide={group === "Showpieces" || undefined}>
-            {catalog
-              .filter((entry) => entry.group === group)
-              .map((entry) => (
+      {GROUPS.map((group) => {
+        const entries = catalog.filter((entry) => entry.group === group);
+        return (
+          <section key={group}>
+            <h2>{group}</h2>
+            <ul className="index" data-wide={entries.some((entry) => entry.wide) || undefined}>
+              {entries.map((entry) => (
                 <li key={entry.id}>
                   <Preview entry={entry} />
                   <a href={`#/components/${entry.id}`}>{entry.title}</a>
                   <span>{entry.about}</span>
                 </li>
               ))}
-          </ul>
-        </section>
-      ))}
+            </ul>
+          </section>
+        );
+      })}
     </Page>
   );
 }
@@ -140,7 +141,7 @@ export function Install({ id }: { id: string }) {
 
 export function ComponentPage({ entry }: { entry: Entry }) {
   const [how, setHow] = useState("cli");
-  const flush = entry.group === "Showpieces";
+  const flush = entry.wide;
   const api = entry.files.filter((file) => file.name.endsWith(".tsx")).flatMap((file) => readApi(file.source));
   const sections = useMemo(
     () =>

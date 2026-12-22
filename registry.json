@@ -404,9 +404,7 @@
       "type": "registry:block",
       "title": "Ransom Text",
       "description": "Turns any string into cut-out letters. The same text and seed always cut the same way.",
-      "categories": [
-        "display"
-      ],
+      "categories": ["text effects"],
       "registryDependencies": [
         "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
@@ -1137,9 +1135,7 @@
       "type": "registry:block",
       "title": "Ink Field",
       "description": "Wet ink that breaks into halftone and runs from the pointer.",
-      "categories": [
-        "showpieces"
-      ],
+      "categories": ["backgrounds"],
       "registryDependencies": [
         "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],

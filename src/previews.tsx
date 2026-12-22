@@ -115,7 +115,7 @@ export function Preview({ entry }: { entry: Entry }) {
   }, []);
   const Demo = posed[entry.id] ?? entry.Demo;
   return (
-    <div ref={ref} className="preview" inert data-wide={entry.group === "Showpieces" || undefined} data-small={small.includes(entry.id) || undefined}>
+    <div ref={ref} className="preview" inert data-wide={entry.wide || undefined} data-small={small.includes(entry.id) || undefined}>
       {near && (
         <div>
           <Boundary>

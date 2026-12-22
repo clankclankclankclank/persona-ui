@@ -8,18 +8,22 @@ const exampleSources = import.meta.glob<string>("./examples/*/*.tsx", { eager: t
 const sources = import.meta.glob<string>("../registry/persona/*", { eager: true, query: "?raw", import: "default" });
 
 export const REGISTRY = `${registry.homepage}r`;
-export const GROUPS = ["Showpieces", "Inputs", "Display", "Overlay", "Navigation", "Data"];
+export const GROUPS = ["Showpieces", "Text effects", "Backgrounds", "Inputs", "Display", "Overlay", "Navigation", "Data"];
+/** Groups whose demos are whole scenes: they fill the frame instead of sitting in the middle of it. */
+const WIDE = ["Showpieces", "Backgrounds", "Images & galleries", "3D & tactile", "Cursors"];
 
 export const catalog = registry.items
   .filter((item) => "categories" in item)
   .map((item) => {
     const id = item.name.replace("persona-", "");
+    const group = GROUPS.find((name) => name.toLowerCase() === item.categories?.[0])!;
     return {
       id,
       number: "",
       title: item.title,
       about: item.description,
-      group: GROUPS.find((group) => group.toLowerCase() === item.categories?.[0])!,
+      group,
+      wide: WIDE.includes(group),
       Demo: demos[`./demos/${id}.tsx`].default,
       code: demoSources[`./demos/${id}.tsx`],
       files: item.files.map((file) => ({ name: file.path.split("/").pop()!, source: sources[`../${file.path}`] })),
