@@ -1783,6 +1783,35 @@
       ]
     },
     {
+      "name": "persona-command-palette",
+      "type": "registry:block",
+      "title": "Command Palette",
+      "description": "Type a few letters and run any command.",
+      "categories": [
+        "interface"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/command-palette.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/command-palette.tsx"
+        },
+        {
+          "path": "registry/persona/command-palette.css",
+          "type": "registry:file",
+          "target": "@components/persona/command-palette.css"
+        },
+        {
+          "path": "registry/persona/keys.ts",
+          "type": "registry:file",
+          "target": "@components/persona/keys.ts"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1855,7 +1884,8 @@
         "https://persona-ui-six.vercel.app/r/persona-blade-compare.json",
         "https://persona-ui-six.vercel.app/r/persona-reply-choices.json",
         "https://persona-ui-six.vercel.app/r/persona-hold-button.json",
-        "https://persona-ui-six.vercel.app/r/persona-objectives.json"
+        "https://persona-ui-six.vercel.app/r/persona-objectives.json",
+        "https://persona-ui-six.vercel.app/r/persona-command-palette.json"
       ],
       "files": []
     }
