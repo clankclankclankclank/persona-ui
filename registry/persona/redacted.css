@@ -1,0 +1,38 @@
+.persona-redacted { position: relative; display: inline-block; white-space: nowrap; }
+.persona-redacted__words { padding: 0 0.25em; background: linear-gradient(var(--persona-main) 0 0) 0 60% / 0 86% no-repeat; outline: none; opacity: 0; }
+.persona-redacted[data-open] .persona-redacted__words { background-size: 100% 86%; color: var(--persona-on-main); opacity: 1; }
+
+/* Two strips of tape that meet in the middle, each with its own ragged end. */
+.persona-redacted button { position: absolute; inset: -0.06em -0.12em -0.08em; padding: 0; border: 0; background: none; cursor: pointer; rotate: -0.6deg; }
+.persona-redacted i { position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.16) 34% 38%, transparent 46%), var(--persona-ink); }
+.persona-redacted i:first-child { clip-path: polygon(0 8%, 1.5% 0, 52% 3%, 49% 24%, 53% 46%, 48% 70%, 51% 100%, 1% 96%, 2.5% 70%, 0 52%, 2% 30%); transform-origin: 0 100%; }
+.persona-redacted i:last-child { clip-path: polygon(51.5% 3%, 100% 0, 98% 22%, 100% 44%, 97.5% 68%, 100% 92%, 50.5% 100%, 47.5% 70%, 52.5% 46%, 48.5% 24%); transform-origin: 100% 100%; transition: transform 0.18s var(--persona-snap); }
+
+/* A corner comes up, and there's something red under it. */
+.persona-redacted button::before { content: ""; position: absolute; inset: 8% 0 8% 48%; background: var(--persona-main); scale: 0 1; transform-origin: 100% 50%; transition: scale 0.18s var(--persona-snap); }
+.persona-redacted button:is(:hover, :focus-visible):not(:disabled)::before { scale: 1; }
+.persona-redacted button:is(:hover, :focus-visible):not(:disabled) i:last-child { transform: rotate(-9deg) translateY(-0.14em); }
+.persona-redacted button:focus-visible { outline: 3px solid var(--persona-main); outline-offset: 3px; }
+.persona-redacted button:disabled { pointer-events: none; }
+.persona-redacted button:disabled::before { display: none; }
+.persona-redacted button:disabled i { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-redacted__words { transition: background-size 0.3s 0.08s cubic-bezier(0.2, 0, 0, 1); }
+  .persona-redacted button:disabled i { visibility: visible; z-index: 2; }
+  .persona-redacted button:disabled i:first-child { animation: persona-tape-left 0.75s cubic-bezier(0.2, 0.6, 0.6, 1) forwards; }
+  .persona-redacted button:disabled i:last-child { animation: persona-tape-right 0.85s cubic-bezier(0.2, 0.6, 0.6, 1) forwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .persona-redacted i:last-child, .persona-redacted button::before { transition: none; }
+}
+
+@keyframes persona-tape-left {
+  35% { transform: translate(-0.7em, -0.9em) rotate(-24deg); opacity: 1; }
+  100% { transform: translate(-1.6em, 3.4em) rotate(-120deg); opacity: 0; }
+}
+@keyframes persona-tape-right {
+  0% { transform: rotate(-9deg) translateY(-0.14em); }
+  35% { transform: translate(0.9em, -1.4em) rotate(34deg); opacity: 1; }
+  100% { transform: translate(2em, 3em) rotate(160deg); opacity: 0; }
+}

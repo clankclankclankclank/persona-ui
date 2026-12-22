@@ -1446,6 +1446,30 @@
       ]
     },
     {
+      "name": "persona-redacted",
+      "type": "registry:block",
+      "title": "Redacted",
+      "description": "Words under black tape. Click to tear it off.",
+      "categories": [
+        "text effects"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/redacted.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/redacted.tsx"
+        },
+        {
+          "path": "registry/persona/redacted.css",
+          "type": "registry:file",
+          "target": "@components/persona/redacted.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1505,7 +1529,8 @@
         "https://persona-ui-six.vercel.app/r/persona-shop-counter.json",
         "https://persona-ui-six.vercel.app/r/persona-loader.json",
         "https://persona-ui-six.vercel.app/r/persona-slash-text.json",
-        "https://persona-ui-six.vercel.app/r/persona-dot-text.json"
+        "https://persona-ui-six.vercel.app/r/persona-dot-text.json",
+        "https://persona-ui-six.vercel.app/r/persona-redacted.json"
       ],
       "files": []
     }
