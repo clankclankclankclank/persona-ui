@@ -1,9 +1,9 @@
-.persona-bars { position: relative; display: flex; align-items: flex-end; gap: clamp(0.3rem, 2cqi, 1.1rem); height: 21rem; margin: 0 1.6rem; padding: 4.4rem 0 3.2rem; }
+.persona-bars { position: relative; display: flex; gap: clamp(0.3rem, 2cqi, 1.1rem); flex: 1 0 21rem; margin: 0 1.6rem; padding: 4.4rem 0 3.2rem; }
 
 /* The floor they stand on. */
 .persona-bars::after { content: ""; position: absolute; right: -1.6rem; bottom: 2.5rem; left: -1.6rem; height: 0.8rem; background: var(--persona-paper); clip-path: polygon(0 40%, 100% 0, 100% 62%, 0 100%); }
 
-.persona-bar { position: relative; flex: 1; min-width: 0; height: 100%; }
+.persona-bar { position: relative; flex: 1; min-width: 0; }
 .persona-bar__size { position: absolute; inset: auto 0 0; min-height: 0.5rem; }
 
 /* Each bar is two torn sheets: a dark one showing past the edge, and the one with the ink on. */
@@ -37,5 +37,5 @@
 @keyframes persona-bar-value { from { scale: 0; rotate: 30deg; } }
 
 @container (max-width: 30rem) {
-  .persona-bars { height: 16rem; margin-inline: 1rem; }
+  .persona-bars { flex-basis: 16rem; margin-inline: 1rem; }
 }

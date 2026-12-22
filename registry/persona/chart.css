@@ -1,4 +1,6 @@
 .persona-chart {
+  display: flex;
+  flex-direction: column;
   container-type: inline-size;
   position: relative;
   isolation: isolate;
