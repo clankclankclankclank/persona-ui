@@ -35,10 +35,11 @@
 @keyframes persona-saves-in { from { translate: -110% 0; } }
 
 @container (max-width: 38rem) {
-  .persona-saves label { margin-left: -0.6rem; }
-  .persona-saves label { gap: 0.7rem; margin-right: 1.4rem; padding-right: 1rem; }
+  .persona-saves label { gap: 0.4rem; margin-right: 1rem; margin-left: -0.6rem; padding-right: 0.8rem; }
+  .persona-saves__text { font-size: 1rem; }
+  .persona-saves__text strong { font-size: 1.25rem; }
   .persona-saves label:has(:checked) { translate: 0.8rem 0; }
-  .persona-saves b { font-size: 2.1rem; }
+  .persona-saves b { font-size: 1.8rem; }
   .persona-saves__facts { display: none; }
-  .persona-saves__picture { width: 4.4rem; }
+  .persona-saves__picture { width: 3.8rem; }
 }
