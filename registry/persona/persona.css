@@ -46,14 +46,17 @@
 .persona-slab {
   --fill: var(--persona-ink);
   --rim: var(--persona-paper);
+  --dot: var(--persona-deep);
   position: relative;
   isolation: isolate;
   color: var(--persona-paper);
+  /* A second sheet under the first. The filter follows the torn outline, which box-shadow can't. */
+  filter: drop-shadow(5px 6px 0 var(--persona-deep));
   font: 500 1.15rem/1.35 var(--persona-body);
 }
 
 .persona-slab[data-tone="main"] { --fill: var(--persona-main); --rim: var(--persona-paper); color: var(--persona-on-main); }
-.persona-slab[data-tone="paper"] { --fill: var(--persona-paper); --rim: var(--persona-main); color: var(--persona-ink); }
+.persona-slab[data-tone="paper"] { --fill: var(--persona-paper); --rim: var(--persona-main); --dot: rgb(0 0 0 / 0.16); color: var(--persona-ink); }
 
 .persona-slab::before,
 .persona-slab::after {
@@ -61,7 +64,8 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--fill);
+  /* Halftone that comes up out of the fill towards one corner. */
+  background: linear-gradient(118deg, var(--fill) 60%, transparent 125%), radial-gradient(circle, var(--dot) 31%, transparent 35%) 0 0 / 8px 8px, var(--fill);
   clip-path: polygon(3px 9px, 38% 2px, calc(100% - 2px) 0, calc(100% - 7px) 46%, 100% calc(100% - 6px), 58% 100%, 0 calc(100% - 3px), 6px 52%);
 }
 
