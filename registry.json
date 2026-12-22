@@ -1759,6 +1759,30 @@
       ]
     },
     {
+      "name": "persona-objectives",
+      "type": "registry:block",
+      "title": "Objectives",
+      "description": "What to do next, with what's done slashed out.",
+      "categories": [
+        "interface"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/objectives.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/objectives.tsx"
+        },
+        {
+          "path": "registry/persona/objectives.css",
+          "type": "registry:file",
+          "target": "@components/persona/objectives.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1830,7 +1854,8 @@
         "https://persona-ui-six.vercel.app/r/persona-slash-slides.json",
         "https://persona-ui-six.vercel.app/r/persona-blade-compare.json",
         "https://persona-ui-six.vercel.app/r/persona-reply-choices.json",
-        "https://persona-ui-six.vercel.app/r/persona-hold-button.json"
+        "https://persona-ui-six.vercel.app/r/persona-hold-button.json",
+        "https://persona-ui-six.vercel.app/r/persona-objectives.json"
       ],
       "files": []
     }
