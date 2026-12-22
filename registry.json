@@ -1951,6 +1951,30 @@
       ]
     },
     {
+      "name": "persona-flashlight",
+      "type": "registry:block",
+      "title": "Flashlight",
+      "description": "A beam that shows what's hidden in the dark.",
+      "categories": [
+        "cursors"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/flashlight.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/flashlight.tsx"
+        },
+        {
+          "path": "registry/persona/flashlight.css",
+          "type": "registry:file",
+          "target": "@components/persona/flashlight.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -2030,7 +2054,8 @@
         "https://persona-ui-six.vercel.app/r/persona-keypad.json",
         "https://persona-ui-six.vercel.app/r/persona-card-toss.json",
         "https://persona-ui-six.vercel.app/r/persona-blade-trail.json",
-        "https://persona-ui-six.vercel.app/r/persona-lock-on.json"
+        "https://persona-ui-six.vercel.app/r/persona-lock-on.json",
+        "https://persona-ui-six.vercel.app/r/persona-flashlight.json"
       ],
       "files": []
     }
