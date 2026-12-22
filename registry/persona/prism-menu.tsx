@@ -67,6 +67,8 @@ export function PrismMenu({ items, value, onValueChange, onSelect, className, "a
         if (event.button === 0) grip.current = { y: event.clientY, face: event.currentTarget.offsetHeight * 0.45, far: false };
       }}
       onPointerMove={(event) => {
+        // Let go somewhere outside.
+        if (event.buttons === 0) grip.current = undefined;
         if (!grip.current) return;
         const moved = grip.current.y - event.clientY;
         if (!grip.current.far && Math.abs(moved) < 6) return;
