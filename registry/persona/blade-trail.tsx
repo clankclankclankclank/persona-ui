@@ -2,19 +2,21 @@
 
 import "./persona.css";
 import "./blade-trail.css";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { cx } from "./cx";
 import { paints, sheet } from "./paint";
 import { useFrame, useStill } from "./use-frame";
 
 export interface BladeTrailProps {
-  /** The area the cursor works in. Links, buttons and fields inside keep working. Wrap a section, not a whole long page: it draws on a canvas this big. */
+  /** The area the cursor works in. Links, buttons and fields inside keep working. It draws on a canvas this big, so for a whole site use `page`. */
   children?: ReactNode;
+  /** Makes it the cursor of the whole site. Wrap your app in it once. It ignores touch, and stays above dialogs. */
+  page?: boolean;
   /** Thickness of the cut in pixels. */
   size?: number;
   /** Seconds before a cut closes. */
   linger?: number;
-  /** Practises by itself while nobody is pointing. Turn it off when it is only a cursor. */
+  /** Practises by itself while nobody is pointing. Off for a whole page. Turn it off when it is only a cursor. */
   idle?: boolean;
   className?: string;
 }
@@ -33,15 +35,55 @@ interface Shard {
 const tones = ["main", "paper", "ink"] as const;
 const star = [1, 0.36, 0.8, 0.3, 1.1, 0.4, 0.7, 0.34, 0.95, 0.3, 0.75, 0.38, 1.05, 0.32];
 
+// Text keeps the system pointer, and the other cursors in this kit bring their own. The first part matches the CSS.
+const others = 'input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select, [contenteditable], .persona-lock, .persona-torch';
+
 /** The pointer is a blade: it leaves a cut behind, throws paper when it's fast, and stabs on a click. */
-export function BladeTrail({ children, size = 26, linger = 0.26, idle = true, className }: BladeTrailProps) {
+export function BladeTrail({ children, page = false, size = 26, linger = 0.26, idle = !page, className }: BladeTrailProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const hand = useRef<{ x: number; y: number }>(undefined);
+  // Undefined while nobody is pointing, null while another cursor has the pointer.
+  const hand = useRef<{ x: number; y: number } | null>(undefined);
   const cut = useRef<{ x: number; y: number; at: number }[]>([]);
   const shards = useRef<Shard[]>([]);
   const stab = useRef({ x: 0, y: 0, age: 1 });
   const [live, setLive] = useState(false);
   const still = useStill();
+
+  useEffect(() => {
+    const blade = canvas.current;
+    if (!page || !blade) return;
+    // Dialogs and popovers open above everything before them, so the blade goes back on top after each one.
+    const raise = (event?: Event) => {
+      if (event?.target === blade) return;
+      if (blade.matches(":popover-open")) blade.hidePopover();
+      blade.showPopover();
+    };
+    raise();
+    document.addEventListener("toggle", raise, true);
+    return () => document.removeEventListener("toggle", raise, true);
+  }, [page, still]);
+
+  function sheathe(to: null | undefined) {
+    hand.current = to;
+    cut.current = [];
+    shards.current = [];
+    if (canvas.current) canvas.current.width = 0; // Wipes it. The next frame that draws sizes it again.
+  }
+
+  /** Where the pointer is on the canvas, or undefined when it isn't this blade's to follow. */
+  function reach(event: PointerEvent) {
+    if (!canvas.current || (page && event.pointerType === "touch")) return;
+    if ((event.target as Element).closest(`.persona-trail, ${others}`) !== event.currentTarget) return sheathe(null);
+    const box = canvas.current.getBoundingClientRect();
+    return { x: event.clientX - box.left, y: event.clientY - box.top };
+  }
+
+  function follow(event: PointerEvent) {
+    const spot = reach(event);
+    if (!spot) return;
+    hand.current = spot;
+    if (event.pointerType === "mouse" && !live) setLive(true);
+  }
 
   function burst(x: number, y: number, vx: number, vy: number, count: number) {
     for (let i = 0; i < count; i++)
@@ -49,15 +91,15 @@ export function BladeTrail({ children, size = 26, linger = 0.26, idle = true, cl
   }
 
   useFrame(canvas, (time, delta) => {
-    const page = sheet(canvas.current);
-    if (!page || !delta) return;
-    const { brush, width, height } = page;
+    if (hand.current === null || (!hand.current && !idle)) return;
+    const paper = sheet(canvas.current);
+    if (!paper || !delta) return;
+    const { brush, width, height } = paper;
     const paint = paints(canvas.current!);
     // Nobody's holding it: it practises on its own, one long swing after another.
     const swing = time * 1.5;
     const quick = swing + Math.sin(swing * 2) * 0.45;
-    const now = hand.current ?? (idle ? { x: width * (0.5 + Math.cos(quick) * 0.38), y: height * (0.5 + Math.sin(quick * 2) * 0.33) } : undefined);
-    if (!now) return;
+    const now = hand.current ?? { x: width * (0.5 + Math.cos(quick) * 0.38), y: height * (0.5 + Math.sin(quick * 2) * 0.33) };
     const last = cut.current.at(-1);
     cut.current.push({ ...now, at: time });
     cut.current = cut.current.filter((point) => time - point.at < linger).slice(-80);
@@ -138,25 +180,20 @@ export function BladeTrail({ children, size = 26, linger = 0.26, idle = true, cl
   return (
     <div
       className={cx("persona-trail", className)}
+      data-page={page || undefined}
       data-live={(live && !still) || undefined}
-      onPointerMove={(event) => {
-        const box = event.currentTarget.getBoundingClientRect();
-        hand.current = { x: event.clientX - box.left, y: event.clientY - box.top };
-        if (event.pointerType === "mouse" && !live) setLive(true);
-      }}
+      onPointerMove={follow}
+      onPointerOver={follow} // Scrolling puts something new under a pointer that hasn't moved.
       onPointerDown={(event) => {
-        if (still) return;
-        const box = event.currentTarget.getBoundingClientRect();
-        stab.current = { x: event.clientX - box.left, y: event.clientY - box.top, age: 0 };
-        burst(stab.current.x, stab.current.y, 0, -120, 9);
+        const spot = reach(event);
+        if (!spot) return;
+        stab.current = { ...spot, age: 0 };
+        burst(spot.x, spot.y, 0, -120, 9);
       }}
-      onPointerLeave={() => {
-        hand.current = undefined;
-        cut.current = [];
-      }}
+      onPointerLeave={() => sheathe(undefined)}
     >
       {children}
-      {!still && <canvas ref={canvas} aria-hidden="true" />}
+      {!still && <canvas ref={canvas} aria-hidden="true" popover={page ? "manual" : undefined} />}
     </div>
   );
 }
