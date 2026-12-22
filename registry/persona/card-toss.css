@@ -1,0 +1,26 @@
+.persona-toss { container-type: inline-size; display: grid; justify-items: center; gap: 1.8rem; width: 100%; }
+.persona-toss ol { position: relative; width: min(56cqi, 17rem); aspect-ratio: var(--ratio); margin: 0; padding: 0; list-style: none; perspective: 55rem; }
+.persona-toss li { position: absolute; inset: 0; margin: 0; transform-style: preserve-3d; transform: translate3d(calc(var(--depth) * 0.5rem), calc(var(--depth) * -0.55rem), calc(var(--depth) * -1.6rem)) rotate(var(--lean)); transition: transform 0.38s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.persona-toss li[data-top] { cursor: grab; touch-action: pan-y; transform: translate3d(var(--x), var(--y), calc(max(var(--way), -1 * var(--way)) * 3rem)) rotateY(calc(var(--way) * 24deg)) rotate(calc(var(--way) * 11deg)); }
+.persona-toss li[data-held] { cursor: grabbing; transition: none; }
+
+.persona-toss__card { position: absolute; inset: 0; overflow: hidden; background: var(--persona-main); color: var(--persona-on-main); box-shadow: inset 0 0 0 0.45rem var(--persona-paper), 0 0 0 2px var(--persona-ink); user-select: none; }
+.persona-toss__card > * { position: absolute; inset: 0.45rem; width: calc(100% - 0.9rem); height: calc(100% - 0.9rem); object-fit: cover; }
+/* Its thickness: a second sheet a little behind. */
+.persona-toss li::before { content: ""; position: absolute; inset: 0; background: var(--persona-deep); transform: translate3d(0.35rem, 0.45rem, -0.5rem); }
+
+.persona-toss li > b { position: absolute; top: 12%; padding: 0.02em 0.45em 0.1em; font: 400 clamp(2rem, 8cqi, 3.2rem)/1.15 var(--persona-display); text-transform: uppercase; transform: translateZ(2.4rem); pointer-events: none; clip-path: polygon(0 12%, 100% 0, 96% 90%, 3% 100%); }
+.persona-toss li > b[data-side="left"] { right: -8%; rotate: 9deg; background: var(--persona-ink); color: var(--persona-paper); opacity: calc(var(--way) * -4); }
+.persona-toss li > b[data-side="right"] { left: -8%; rotate: -9deg; background: var(--persona-paper); color: var(--persona-ink); opacity: calc(var(--way) * 4); }
+
+.persona-toss__keys { display: flex; gap: 1rem; }
+.persona-toss__keys button { min-width: 7.5rem; padding: 0.35em 1.3em 0.45em; border: 0; background: var(--persona-paper); color: var(--persona-ink); font: 400 1.45rem/1.2 var(--persona-display); cursor: pointer; clip-path: polygon(0 50%, 1.1rem 0, 100% 8%, 96% 100%, 1.1rem 92%); transition: translate 0.16s var(--persona-snap); }
+.persona-toss__keys button + button { background: var(--persona-main); color: var(--persona-on-main); clip-path: polygon(4% 8%, calc(100% - 1.1rem) 0, 100% 50%, calc(100% - 1.1rem) 92%, 0 100%); }
+.persona-toss__keys button:is(:hover, :focus-visible) { translate: -0.5rem 0; outline: none; background: var(--persona-paper); color: var(--persona-ink); text-decoration: underline; text-decoration-thickness: 3px; }
+.persona-toss__keys button + button:is(:hover, :focus-visible) { translate: 0.5rem 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-toss li[data-top]:not([data-held]) .persona-toss__card { animation: persona-toss-itch 4.2s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .persona-toss li, .persona-toss__keys button { transition: none; } }
+@keyframes persona-toss-itch { 0%, 60%, 100% { transform: none; } 70% { transform: rotateY(16deg) rotate(4deg); } 82% { transform: rotateY(-14deg) rotate(-3deg); } 92% { transform: rotateY(4deg); } }

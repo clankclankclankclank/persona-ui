@@ -1874,6 +1874,30 @@
       ]
     },
     {
+      "name": "persona-card-toss",
+      "type": "registry:block",
+      "title": "Card Toss",
+      "description": "A pile of cards to flick left or right.",
+      "categories": [
+        "3d & tactile"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/card-toss.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/card-toss.tsx"
+        },
+        {
+          "path": "registry/persona/card-toss.css",
+          "type": "registry:file",
+          "target": "@components/persona/card-toss.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1950,7 +1974,8 @@
         "https://persona-ui-six.vercel.app/r/persona-command-palette.json",
         "https://persona-ui-six.vercel.app/r/persona-safe-dial.json",
         "https://persona-ui-six.vercel.app/r/persona-prism-menu.json",
-        "https://persona-ui-six.vercel.app/r/persona-keypad.json"
+        "https://persona-ui-six.vercel.app/r/persona-keypad.json",
+        "https://persona-ui-six.vercel.app/r/persona-card-toss.json"
       ],
       "files": []
     }
