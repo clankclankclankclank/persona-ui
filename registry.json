@@ -404,7 +404,9 @@
       "type": "registry:block",
       "title": "Ransom Text",
       "description": "Turns any string into cut-out letters. The same text and seed always cut the same way.",
-      "categories": ["text effects"],
+      "categories": [
+        "text effects"
+      ],
       "registryDependencies": [
         "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
@@ -1135,7 +1137,9 @@
       "type": "registry:block",
       "title": "Ink Field",
       "description": "Wet ink that breaks into halftone and runs from the pointer.",
-      "categories": ["backgrounds"],
+      "categories": [
+        "backgrounds"
+      ],
       "registryDependencies": [
         "https://persona-ui-six.vercel.app/r/persona-base.json"
       ],
@@ -1394,6 +1398,30 @@
       ]
     },
     {
+      "name": "persona-slash-text",
+      "type": "registry:block",
+      "title": "Slash Text",
+      "description": "Words cut in half by a blade. They hold for a beat, then slide apart.",
+      "categories": [
+        "text effects"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/slash-text.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/slash-text.tsx"
+        },
+        {
+          "path": "registry/persona/slash-text.css",
+          "type": "registry:file",
+          "target": "@components/persona/slash-text.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1451,7 +1479,8 @@
         "https://persona-ui-six.vercel.app/r/persona-dossier.json",
         "https://persona-ui-six.vercel.app/r/persona-save-slots.json",
         "https://persona-ui-six.vercel.app/r/persona-shop-counter.json",
-        "https://persona-ui-six.vercel.app/r/persona-loader.json"
+        "https://persona-ui-six.vercel.app/r/persona-loader.json",
+        "https://persona-ui-six.vercel.app/r/persona-slash-text.json"
       ],
       "files": []
     }
