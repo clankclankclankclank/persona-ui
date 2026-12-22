@@ -1,0 +1,37 @@
+.persona-keypad { container-type: inline-size; width: 100%; max-width: 34rem; margin: 0 auto; }
+/* --u is one key. Everything stands on the board, --h tall. */
+.persona-keypad__board { --u: min(17cqi, 5.6rem); --h: 1.9rem; position: relative; display: grid; grid-template-columns: repeat(3, var(--u)); grid-auto-rows: calc(var(--u) * 0.82); gap: 0.7rem; width: max-content; margin: 0 auto 2.8rem; padding: 0.4rem 0 2.6rem; transform-style: preserve-3d; transform: perspective(70rem) rotateX(46deg) rotateZ(-22deg); }
+.persona-keypad__base { position: absolute; inset: -1rem -1.1rem 1.4rem; background: var(--persona-dots) 0 0 / 10px 10px, var(--persona-main); box-shadow: 0 0 0 6px var(--persona-paper), -1.4rem 1.6rem 0 6px var(--persona-deep); }
+
+.persona-keypad__key { --top: var(--persona-paper); --side: var(--persona-ink); position: relative; padding: 0; border: 0; background: none; color: var(--persona-ink); font: 400 calc(var(--u) * 0.56) / 1 var(--persona-display); transform-style: preserve-3d; rotate: var(--lean, 0deg); transition: transform 0.16s cubic-bezier(0.2, 2.2, 0.4, 1); }
+button.persona-keypad__key { cursor: pointer; }
+.persona-keypad__top { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(130deg, var(--top) 55%, transparent 160%), radial-gradient(circle, rgb(0 0 0 / 0.55) 30%, transparent 34%) 0 0 / 8px 8px, var(--top); box-shadow: inset 0 0 0 4px var(--side); transform: translateZ(var(--h)); }
+/* The two sides you can see: one hangs off the front edge, one off the left. */
+.persona-keypad__key > i { position: absolute; background: var(--side); }
+.persona-keypad__key > i:nth-of-type(1) { top: 100%; left: 0; width: 100%; height: var(--h); transform-origin: 50% 0; transform: translateZ(var(--h)) rotateX(-90deg); }
+.persona-keypad__key > i:nth-of-type(2) { top: 0; right: 100%; width: var(--h); height: 100%; background: linear-gradient(rgb(from var(--persona-paper) r g b / 0.28) 0 0), var(--side); transform-origin: 100% 50%; transform: translateZ(var(--h)) rotateY(-90deg); }
+
+.persona-keypad__key:is(:hover, :focus-visible):is(button) { --top: var(--persona-main); color: var(--persona-on-main); transform: translateZ(0.5rem); outline: none; }
+.persona-keypad__key:focus-visible .persona-keypad__top { box-shadow: inset 0 0 0 4px var(--side), inset 0 0 0 8px var(--persona-paper); }
+.persona-keypad__key:is(:active, [data-down]):is(button) { --top: var(--persona-main); color: var(--persona-on-main); transform: translateZ(-1.35rem); transition-duration: 0.05s; }
+.persona-keypad__key[data-key="Delete"] { --top: var(--persona-ink); --side: var(--persona-deep); color: var(--persona-paper); font-size: calc(var(--u) * 0.32); }
+.persona-keypad__key[data-key="0"] { grid-column: span 2; }
+
+.persona-keypad__screen { --top: var(--persona-ink); --h: 2.6rem; --side: var(--persona-deep); grid-column: 1 / -1; color: var(--persona-paper); }
+.persona-keypad__screen .persona-keypad__top { grid-auto-flow: column; grid-auto-columns: 1fr; padding: 0 0.7rem; background: linear-gradient(130deg, var(--persona-ink) 45%, transparent 150%), radial-gradient(circle, var(--persona-main) 32%, transparent 36%) 0 0 / 9px 9px, var(--persona-ink); box-shadow: inset 0 0 0 5px var(--persona-paper); }
+.persona-keypad__screen b { display: grid; place-items: center; width: 78%; height: 72%; border-bottom: 5px solid var(--persona-main); font-weight: 400; }
+.persona-keypad__screen b[data-on] { background: var(--persona-main); color: var(--persona-on-main); clip-path: polygon(8% 0, 100% 6%, 92% 100%, 0 94%); }
+
+.persona-keypad[data-verdict="right"] .persona-keypad__screen b { border-color: transparent; background: var(--persona-paper); color: var(--persona-ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-keypad__screen b[data-on] { animation: persona-keypad-in 0.22s var(--persona-snap); }
+  .persona-keypad__board { animation: persona-keypad-float 6s ease-in-out infinite alternate; }
+  .persona-keypad[data-verdict="wrong"] .persona-keypad__board { animation: persona-keypad-no 0.4s linear; }
+  .persona-keypad[data-verdict="right"] .persona-keypad__key { animation: persona-keypad-wave 0.6s cubic-bezier(0.3, 0, 0.3, 1) calc(var(--i, 0) * 45ms); }
+}
+@media (prefers-reduced-motion: reduce) { .persona-keypad__key { transition: none; } }
+@keyframes persona-keypad-in { from { scale: 2; } }
+@keyframes persona-keypad-float { to { transform: perspective(70rem) rotateX(41deg) rotateZ(-15deg); } }
+@keyframes persona-keypad-no { 20%, 60% { translate: -0.8rem 0; } 40%, 80% { translate: 0.8rem 0; } }
+@keyframes persona-keypad-wave { 45% { transform: translateZ(2.4rem); } }

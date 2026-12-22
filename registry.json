@@ -1850,6 +1850,30 @@
       ]
     },
     {
+      "name": "persona-keypad",
+      "type": "registry:block",
+      "title": "Keypad",
+      "description": "Deep keys on a tilted board that sink when you hit them.",
+      "categories": [
+        "3d & tactile"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/keypad.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/keypad.tsx"
+        },
+        {
+          "path": "registry/persona/keypad.css",
+          "type": "registry:file",
+          "target": "@components/persona/keypad.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1925,7 +1949,8 @@
         "https://persona-ui-six.vercel.app/r/persona-objectives.json",
         "https://persona-ui-six.vercel.app/r/persona-command-palette.json",
         "https://persona-ui-six.vercel.app/r/persona-safe-dial.json",
-        "https://persona-ui-six.vercel.app/r/persona-prism-menu.json"
+        "https://persona-ui-six.vercel.app/r/persona-prism-menu.json",
+        "https://persona-ui-six.vercel.app/r/persona-keypad.json"
       ],
       "files": []
     }
