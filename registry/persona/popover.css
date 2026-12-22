@@ -7,7 +7,20 @@
   background: none;
 }
 
-.persona-popover__body > div { --rim: var(--persona-ink); padding: 0.9rem 1.3rem 1rem; rotate: -1.5deg; }
+.persona-popover__body > div { --rim: var(--persona-ink); padding: 1.2rem 1.5rem 1.2rem; rotate: -1.5deg; }
+
+/* A star torn out of the button's corner, holding the panel up. */
+.persona-popover__body::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -0.7rem;
+  left: -0.5rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  background: radial-gradient(circle, var(--persona-paper) 0.42rem, transparent 0.46rem), var(--persona-main);
+  clip-path: polygon(50% 0, 60% 22%, 84% 8%, 78% 33%, 100% 42%, 80% 58%, 94% 82%, 68% 78%, 58% 100%, 42% 80%, 18% 94%, 24% 68%, 0 58%, 21% 42%, 8% 16%, 34% 24%);
+}
 
 /* The button is the implicit anchor. Older browsers centre it instead. */
 @supports (position-area: bottom) {
@@ -20,7 +33,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .persona-popover__body:popover-open { animation: persona-pop 0.18s var(--persona-snap); }
+  .persona-popover__body:popover-open { transform-origin: 0 0; animation: persona-pop 0.3s cubic-bezier(0.2, 1.5, 0.4, 1); }
+  .persona-popover__body:popover-open::before { animation: persona-pop-star 0.5s cubic-bezier(0.2, 1.5, 0.4, 1); }
 }
 
-@keyframes persona-pop { from { transform: scale(0.6) rotate(-8deg); } }
+@keyframes persona-pop { from { transform: rotate(-70deg) scale(0.4); } }
+@keyframes persona-pop-star { from { rotate: -200deg; scale: 2.4; } }
