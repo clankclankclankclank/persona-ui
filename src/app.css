@@ -211,6 +211,7 @@ code { font: 500 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; overflow-w
 @media (max-width: 62rem) {
   .bar { position: relative; flex-wrap: wrap; padding: 0.8rem 1.2rem 1.5rem; }
   .bar nav { order: 1; width: 100%; margin-left: -0.6rem; }
+  .bar nav a { padding-inline: 0.6em; font-size: min(1.2rem, 4.7vw); }
   .bar__logo { margin-right: auto; }
   .search-open kbd { display: none; }
   .bar .persona-segments { order: 2; }
