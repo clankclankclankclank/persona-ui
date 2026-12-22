@@ -1658,6 +1658,30 @@
       ]
     },
     {
+      "name": "persona-slash-slides",
+      "type": "registry:block",
+      "title": "Slash Slides",
+      "description": "A slideshow that changes in slanted strips.",
+      "categories": [
+        "images & galleries"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/slash-slides.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/slash-slides.tsx"
+        },
+        {
+          "path": "registry/persona/slash-slides.css",
+          "type": "registry:file",
+          "target": "@components/persona/slash-slides.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1725,7 +1749,8 @@
         "https://persona-ui-six.vercel.app/r/persona-night-city.json",
         "https://persona-ui-six.vercel.app/r/persona-broken-glass.json",
         "https://persona-ui-six.vercel.app/r/persona-halftone-photo.json",
-        "https://persona-ui-six.vercel.app/r/persona-evidence-board.json"
+        "https://persona-ui-six.vercel.app/r/persona-evidence-board.json",
+        "https://persona-ui-six.vercel.app/r/persona-slash-slides.json"
       ],
       "files": []
     }
