@@ -5,7 +5,7 @@ import { Countdown } from "@/components/persona/countdown";
 import { CutIn } from "@/components/persona/cut-in";
 import { Finisher } from "@/components/persona/finisher";
 import { InkField } from "@/components/persona/ink-field";
-import { Mask } from "@/components/persona/masks";
+import { Mask, maskNames } from "@/components/persona/masks";
 import { Progress } from "@/components/persona/progress";
 import { Rank } from "@/components/persona/rank";
 import { RansomText } from "@/components/persona/ransom-text";
@@ -98,10 +98,16 @@ export function Overview() {
 
       <div className="tape">
         <ScrollVelocity className="tape__strip">
-          {catalog.length} components <b>✦</b> three themes <b>✦</b> copy, paste, make it yours <b>✦</b> keyboard and screen reader ready <b>✦</b>{" "}
+          {[...maskNames, ...maskNames].map((name, i) => (
+            <i key={i} className="tape__eyes">
+              <Mask name={name} />
+            </i>
+          ))}
         </ScrollVelocity>
         <ScrollVelocity className="tape__strip tape__strip--back" velocity={-45}>
-          React 19 <b>✦</b> no other libraries <b>✦</b> reduced motion respected <b>✦</b> original art <b>✦</b>{" "}
+          {Array.from({ length: 24 }, (_, i) => (
+            <i key={i} className="tape__star" />
+          ))}
         </ScrollVelocity>
       </div>
 
