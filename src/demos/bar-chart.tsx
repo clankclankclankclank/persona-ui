@@ -3,7 +3,7 @@ import { BarChart } from "@/components/persona/bar-chart";
 export default function BarChartDemo() {
   return (
     <BarChart
-      title="Haul by night, in thousands"
+      title="Haul by night"
       highlight="Fri"
       format={(value) => `$${value}k`}
       data={[

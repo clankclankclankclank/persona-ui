@@ -788,7 +788,7 @@
       "name": "persona-bar-chart",
       "type": "registry:block",
       "title": "Bar Chart",
-      "description": "Torn bars, with one picked out.",
+      "description": "Torn towers, with the winner in the spotlight.",
       "categories": [
         "data"
       ],
@@ -802,6 +802,11 @@
           "target": "@components/persona/bar-chart.tsx"
         },
         {
+          "path": "registry/persona/bar-chart.css",
+          "type": "registry:file",
+          "target": "@components/persona/bar-chart.css"
+        },
+        {
           "path": "registry/persona/chart-frame.tsx",
           "type": "registry:component",
           "target": "@components/persona/chart-frame.tsx"
@@ -810,11 +815,6 @@
           "path": "registry/persona/chart.css",
           "type": "registry:file",
           "target": "@components/persona/chart.css"
-        },
-        {
-          "path": "registry/persona/chart.ts",
-          "type": "registry:file",
-          "target": "@components/persona/chart.ts"
         }
       ]
     },
@@ -846,7 +846,7 @@
       "name": "persona-line-chart",
       "type": "registry:block",
       "title": "Line Chart",
-      "description": "One sharp line over time.",
+      "description": "A line cut out of halftone, with a blade you drag to read any point.",
       "categories": [
         "data"
       ],
@@ -858,6 +858,11 @@
           "path": "registry/persona/line-chart.tsx",
           "type": "registry:component",
           "target": "@components/persona/line-chart.tsx"
+        },
+        {
+          "path": "registry/persona/line-chart.css",
+          "type": "registry:file",
+          "target": "@components/persona/line-chart.css"
         },
         {
           "path": "registry/persona/chart-frame.tsx",

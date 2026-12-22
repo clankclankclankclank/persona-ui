@@ -1,0 +1,52 @@
+.persona-line { position: relative; height: 18rem; margin: 6.6rem 2.4rem 3.4rem 3.6rem; }
+.persona-line > * { position: absolute; }
+.persona-line__ink { inset: 0; }
+.persona-line__ink > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.persona-line__tick { right: calc(100% + 0.8rem); translate: 0 50%; font: 400 1.05rem/1 var(--persona-display); font-variant-numeric: tabular-nums; opacity: 0.75; }
+
+/* Torn sheets under the line: a dark one behind, the halftone one in front. */
+.persona-line__torn { background: var(--persona-deep); }
+.persona-line__area { background: linear-gradient(transparent 20%, var(--persona-ink) 104%), var(--persona-dots) 0 0 / 11px 11px, var(--persona-main); }
+
+.persona-line svg { overflow: visible; }
+.persona-line polyline { fill: none; stroke: var(--persona-paper); stroke-width: 6; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+.persona-line polyline:first-child { stroke: var(--persona-ink); stroke-width: 15; }
+.persona-line polyline[data-before] { stroke: var(--persona-paper); stroke-width: 2.5; stroke-dasharray: 3 7; opacity: 0.8; }
+
+/* The line that must not be crossed. */
+.persona-line__limit { right: -2.4rem; left: 0; height: 0.5rem; translate: 0 50%; background: repeating-linear-gradient(115deg, var(--persona-paper) 0 0.7rem, transparent 0.7rem 1.4rem); }
+.persona-line__limit span { position: absolute; right: 2.4rem; bottom: 100%; padding: 0.1em 0.8em 0.16em 0.6em; background: var(--persona-ink); color: var(--persona-paper); font: 400 0.95rem/1.3 var(--persona-display); box-shadow: inset 0 0 0 2px var(--persona-paper); white-space: nowrap; rotate: -2deg; }
+
+.persona-line__point { width: 0.95rem; height: 0.95rem; translate: -50% 50%; background: var(--persona-paper); box-shadow: 0 0 0 4px var(--persona-ink); rotate: 45deg; }
+.persona-line__label { top: calc(100% + 1.1rem); translate: -50% 0; font: 400 1rem/1.2 var(--persona-display); white-space: nowrap; opacity: 0.7; }
+.persona-line__label[data-on] { padding: 0.1em 0.6em 0.16em; background: var(--persona-main); color: var(--persona-on-main); opacity: 1; rotate: -5deg; scale: 1.15; }
+
+/* The blade follows the pointer, with the number riding on it. */
+.persona-line__blade { top: -2.6rem; bottom: -0.9rem; width: 1.5rem; translate: -50% 0; background: var(--persona-paper); clip-path: polygon(62% 0, 100% 0, 44% 100%, 34% 100%); }
+.persona-line__star { width: 3.6rem; height: 3.6rem; translate: -50% 50%; background: var(--persona-paper); clip-path: polygon(50% 0, 59% 27%, 82% 10%, 74% 37%, 100% 42%, 78% 56%, 96% 80%, 67% 74%, 60% 100%, 47% 77%, 24% 95%, 28% 68%, 0 66%, 22% 50%, 4% 24%, 34% 30%); }
+.persona-line__star::after { content: ""; position: absolute; inset: 1rem; background: var(--persona-main); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+
+.persona-line__readout { z-index: 2; bottom: calc(100% - 0.9rem); display: grid; min-width: 6rem; padding: 0.35rem 1.3rem 0.45rem 1rem; background: var(--persona-main); color: var(--persona-on-main); box-shadow: inset 0 0 0 4px var(--persona-paper); translate: calc(var(--x) * -1%) 0; rotate: -4deg; white-space: nowrap; }
+.persona-line__readout strong { font: 400 clamp(2.4rem, 9cqi, 3.6rem)/1 var(--persona-display); font-style: italic; }
+.persona-line__readout span { font-size: 0.95rem; }
+
+/* The real control: a range input over the plot, so dragging, touch and arrow keys all work. */
+.persona-line input { z-index: 3; inset: -2.6rem -1rem -2.6rem; width: calc(100% + 2rem); height: calc(100% + 5.2rem); margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.persona-line:has(:focus-visible) { outline: 3px solid var(--persona-paper); outline-offset: 2.2rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-line__ink { animation: persona-line-draw 0.9s cubic-bezier(0.6, 0, 0.2, 1); }
+  .persona-line__blade { transition: left 0.16s var(--persona-snap); }
+  .persona-line__star { transition: left 0.16s var(--persona-snap), bottom 0.16s var(--persona-snap); animation: persona-line-star 0.6s steps(1) infinite; }
+  .persona-line__readout strong { display: inline-block; animation: persona-line-land 0.24s var(--persona-snap); }
+}
+
+@keyframes persona-line-draw { from { clip-path: polygon(-5% -20%, 0 -20%, -20% 120%, -20% 120%); } to { clip-path: polygon(-5% -20%, 130% -20%, 110% 120%, -20% 120%); } }
+@keyframes persona-line-star { 50% { rotate: 14deg; } }
+@keyframes persona-line-land { from { scale: 1.35; rotate: 6deg; } }
+
+@container (max-width: 30rem) {
+  .persona-line { height: 13rem; margin-inline: 2.9rem 1.4rem; }
+  .persona-line__label:not([data-on]):nth-of-type(even) { visibility: hidden; }
+}

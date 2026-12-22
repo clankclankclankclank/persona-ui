@@ -1,0 +1,41 @@
+.persona-bars { position: relative; display: flex; align-items: flex-end; gap: clamp(0.3rem, 2cqi, 1.1rem); height: 21rem; margin: 0 1.6rem; padding: 4.4rem 0 3.2rem; }
+
+/* The floor they stand on. */
+.persona-bars::after { content: ""; position: absolute; right: -1.6rem; bottom: 2.5rem; left: -1.6rem; height: 0.8rem; background: var(--persona-paper); clip-path: polygon(0 40%, 100% 0, 100% 62%, 0 100%); }
+
+.persona-bar { position: relative; flex: 1; min-width: 0; height: 100%; }
+.persona-bar__size { position: absolute; inset: auto 0 0; min-height: 0.5rem; }
+
+/* Each bar is two torn sheets: a dark one showing past the edge, and the one with the ink on. */
+.persona-bar__size::before,
+.persona-bar__size::after { content: ""; position: absolute; inset: 0; transform-origin: 50% 100%; }
+.persona-bar__size::before { inset: -0.7rem -0.45rem 0 0.35rem; background: var(--persona-main); clip-path: polygon(0 1.1rem, 34% 0.2rem, 52% 0.8rem, 100% 0, 92% 44%, 100% 100%, 4% 100%); }
+.persona-bar__size::after { background: linear-gradient(transparent 30%, rgb(0 0 0 / 0.22)), radial-gradient(circle, rgb(0 0 0 / 0.2) 30%, transparent 34%) 0 0 / 8px 8px, var(--persona-paper); clip-path: polygon(0 0.9rem, 46% 0.35rem, 58% 0.75rem, 100% 0, 95% 50%, 100% 100%, 0 100%, 6% 48%); }
+
+.persona-bar__value { position: absolute; z-index: 1; bottom: calc(100% + 0.55rem); left: 50%; font: 400 clamp(1rem, 3.6cqi, 1.35rem)/1 var(--persona-display); white-space: nowrap; translate: -50% 0; rotate: -4deg; }
+.persona-bar__label { position: absolute; z-index: 1; top: calc(100% + 0.85rem); left: 50%; font: 400 clamp(1rem, 3.4cqi, 1.2rem)/1.2 var(--persona-display); translate: -50% 0; white-space: nowrap; }
+
+.persona-bar[data-highlight] { z-index: 1; flex: 1.45; }
+.persona-bar[data-highlight] .persona-bar__size::before { background: var(--persona-paper); }
+.persona-bar[data-highlight] .persona-bar__size::after { background: linear-gradient(118deg, var(--persona-main) 30%, transparent 160%), var(--persona-dots) 0 0 / 10px 10px, var(--persona-main); }
+.persona-bar[data-highlight] .persona-bar__label { padding: 0.08em 0.7em 0.14em; background: var(--persona-main); color: var(--persona-on-main); rotate: -5deg; }
+
+.persona-bar[data-highlight] .persona-bar__value { bottom: calc(100% - 1.1rem); padding: 0.5em 0.75em 0.55em; color: var(--persona-ink); font-size: clamp(1.4rem, 6cqi, 2.3rem); font-style: italic; }
+.persona-bar__value::before { content: none; }
+.persona-bar[data-highlight] .persona-bar__value::before { content: ""; position: absolute; z-index: -1; inset: -0.35em -0.5em; background: var(--persona-paper); clip-path: polygon(50% 0, 57% 17%, 74% 4%, 73% 22%, 94% 20%, 83% 38%, 100% 50%, 84% 61%, 95% 82%, 74% 78%, 70% 98%, 56% 82%, 42% 100%, 37% 80%, 15% 92%, 21% 70%, 0 66%, 15% 49%, 2% 28%, 24% 29%, 22% 7%, 40% 19%); }
+
+.persona-bar:hover:not([data-highlight]) .persona-bar__size::after { background-color: var(--persona-main); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-bar__size::before,
+  .persona-bar__size::after { animation: persona-bar-rise 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) calc(var(--i) * 60ms) backwards; }
+  .persona-bar__value { animation: persona-bar-value 0.25s var(--persona-snap) calc(var(--i) * 60ms + 0.3s) backwards; }
+  .persona-bar__size { transition: height 0.4s var(--persona-snap); }
+}
+
+@keyframes persona-bar-rise { from { transform: scaleY(0) skewX(-14deg); } }
+@keyframes persona-bar-value { from { scale: 0; rotate: 30deg; } }
+
+@container (max-width: 30rem) {
+  .persona-bars { height: 16rem; margin-inline: 1rem; }
+}

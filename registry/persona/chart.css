@@ -1,66 +1,37 @@
-.persona-chart { position: relative; width: 100%; margin: 0; font: 500 1rem/1.2 var(--persona-body); }
-.persona-chart figcaption { margin-bottom: 1.9rem; }
-.persona-chart__plot { position: relative; height: 13rem; margin: 0 1.4rem 2rem 3.2rem; }
-
-.persona-chart__tick { position: absolute; right: 100%; padding-right: 0.7rem; translate: 0 50%; font-variant-numeric: tabular-nums; }
-
-/* Gridlines at the top, middle and zero. */
-.persona-chart__plot::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-bottom: 1px solid;
-  background: linear-gradient(currentColor 1px, transparent 0) 0 0 / 100% 50%;
-  opacity: 0.25;
+.persona-chart {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--persona-ink);
+  color: var(--persona-paper);
+  font: 800 1rem/1.2 var(--persona-body);
 }
 
-.persona-chart__label { position: absolute; top: calc(100% + 0.5rem); left: 50%; translate: -50% 0; white-space: nowrap; }
-
-.persona-chart__value {
+/* One slash of colour behind everything, so the field is never empty. */
+.persona-chart::before {
+  content: "";
   position: absolute;
-  z-index: 1;
-  bottom: calc(100% + 0.35rem);
-  left: 50%;
-  padding: 0.05em 0.5em 0.1em;
+  z-index: -2;
+  inset: 0;
+  background: radial-gradient(circle, var(--persona-main) 22%, transparent 26%) 0 0 / 10px 10px, var(--persona-deep);
+  clip-path: polygon(58% 0, 100% 0, 100% 46%, 34% 100%, 12% 100%);
+  opacity: 0.55;
+}
+
+.persona-chart figcaption {
+  position: relative;
+  z-index: 3;
+  width: fit-content;
+  max-width: 82%;
+  margin: 1.1rem 0 0 -0.4rem;
+  padding: 0.16em 1.3em 0.24em 1.2em;
   background: var(--persona-paper);
   color: var(--persona-ink);
-  font: 400 1.05rem/1.3 var(--persona-display);
-  box-shadow: 0 0 0 2px var(--persona-ink);
-  visibility: hidden;
-  translate: -50% 0;
-  rotate: -4deg;
+  font: 400 clamp(1.25rem, 4.6cqi, 1.9rem)/1.15 var(--persona-display);
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 9%, 95% 100%, 0 90%);
+  rotate: -2.5deg;
 }
-
-:is(.persona-bar, .persona-point):hover .persona-chart__value,
-:is(.persona-bar, .persona-point)[data-highlight] .persona-chart__value { visibility: visible; }
-:is(.persona-bar, .persona-point):hover { z-index: 2; }
-
-.persona-chart__bars { position: absolute; inset: 0; display: flex; gap: 4%; }
-.persona-bar { position: relative; flex: 1; }
-.persona-bar__size { position: absolute; inset: auto 0 0; }
-
-.persona-bar__fill {
-  display: block;
-  height: 100%;
-  background: var(--persona-paper);
-  clip-path: polygon(0 min(6px, 40%), 46% 2px, 100% 0, 94% 50%, 100% 100%, 0 100%, 7% 48%);
-}
-
-.persona-bar[data-highlight] .persona-bar__fill { background: var(--persona-dots) 0 0 / 9px 9px, var(--persona-main); }
-
-.persona-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.persona-line polyline { fill: none; stroke: var(--persona-main); stroke-width: 6; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
-.persona-line polyline:first-child { stroke: var(--persona-paper); stroke-width: 12; }
-
-.persona-point { position: absolute; width: 2.4rem; height: 2.4rem; translate: -50% 50%; }
-
-.persona-point::before {
-  content: "";
-  position: absolute;
-  inset: 0.6rem;
-  background: var(--persona-paper);
-  box-shadow: inset 0 0 0 3px var(--persona-ink);
-  rotate: 45deg;
-}
-
-.persona-point .persona-chart__value { bottom: 100%; }

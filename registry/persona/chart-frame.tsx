@@ -6,23 +6,16 @@ import { cx } from "./cx";
 export interface ChartPoint {
   /** Shown under the bar or point, and read out with its value. */
   label: string;
-  /** Any number. The axis grows to fit the biggest one. */
+  /** Any number. The scale grows to fit the biggest one. */
   value: number;
 }
 
-/** Axis, gridlines and a data table for screen readers. Shared by the charts. */
-export function ChartFrame({ title, data, max, format, className, children }: { title: string; data: ChartPoint[]; max: number; format: (value: number) => string; className?: string; children: ReactNode }) {
+/** Title slab and a data table for screen readers. Shared by the charts. */
+export function ChartFrame({ title, data, format, className, children }: { title: string; data: ChartPoint[]; format: (value: number) => string; className?: string; children: ReactNode }) {
   return (
     <figure className={cx("persona-chart", className)}>
-      <figcaption className="persona-label">{title}</figcaption>
-      <div className="persona-chart__plot" aria-hidden="true">
-        {[1, 0.5, 0].map((part) => (
-          <span key={part} className="persona-chart__tick" style={{ bottom: `${part * 100}%` }}>
-            {format(max * part)}
-          </span>
-        ))}
-        {children}
-      </div>
+      <figcaption>{title}</figcaption>
+      {children}
       <table className="persona-sr">
         <caption>{title}</caption>
         <tbody>
