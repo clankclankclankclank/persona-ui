@@ -15,7 +15,7 @@
 .persona-line polyline[data-before] { stroke: var(--persona-paper); stroke-width: 2.5; stroke-dasharray: 3 7; opacity: 0.8; }
 
 /* The line that must not be crossed. */
-.persona-line__limit { right: -2.4rem; left: 0; height: 0.5rem; translate: 0 50%; background: repeating-linear-gradient(115deg, var(--persona-paper) 0 0.7rem, transparent 0.7rem 1.4rem); }
+.persona-line__limit { z-index: 1; right: -2.4rem; left: 0; height: 0.5rem; translate: 0 50%; background: repeating-linear-gradient(115deg, var(--persona-paper) 0 0.7rem, transparent 0.7rem 1.4rem); }
 .persona-line__limit span { position: absolute; right: 2.4rem; bottom: 100%; padding: 0.1em 0.8em 0.16em 0.6em; background: var(--persona-ink); color: var(--persona-paper); font: 400 0.95rem/1.3 var(--persona-display); box-shadow: inset 0 0 0 2px var(--persona-paper); white-space: nowrap; rotate: -2deg; }
 
 .persona-line__point { width: 0.95rem; height: 0.95rem; translate: -50% 50%; background: var(--persona-paper); box-shadow: 0 0 0 4px var(--persona-ink); rotate: 45deg; }
@@ -48,5 +48,7 @@
 
 @container (max-width: 30rem) {
   .persona-line { flex-basis: 13rem; margin-inline: 2.9rem 1.4rem; }
-  .persona-line__label:not([data-on]):nth-of-type(even) { visibility: hidden; }
+  .persona-line__label:not([data-on]):nth-of-type(even),
+  .persona-line__label[data-on] + .persona-line__label,
+  .persona-line__label:has(+ [data-on]) { visibility: hidden; }
 }
