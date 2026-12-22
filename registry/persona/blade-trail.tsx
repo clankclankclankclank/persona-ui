@@ -8,12 +8,14 @@ import { paints, sheet } from "./paint";
 import { useFrame, useStill } from "./use-frame";
 
 export interface BladeTrailProps {
-  /** The area the cursor works in. Links, buttons and fields inside keep working. */
+  /** The area the cursor works in. Links, buttons and fields inside keep working. Wrap a section, not a whole long page: it draws on a canvas this big. */
   children?: ReactNode;
   /** Thickness of the cut in pixels. */
   size?: number;
   /** Seconds before a cut closes. */
   linger?: number;
+  /** Practises by itself while nobody is pointing. Turn it off when it is only a cursor. */
+  idle?: boolean;
   className?: string;
 }
 
@@ -32,7 +34,7 @@ const tones = ["main", "paper", "ink"] as const;
 const star = [1, 0.36, 0.8, 0.3, 1.1, 0.4, 0.7, 0.34, 0.95, 0.3, 0.75, 0.38, 1.05, 0.32];
 
 /** The pointer is a blade: it leaves a cut behind, throws paper when it's fast, and stabs on a click. */
-export function BladeTrail({ children, size = 26, linger = 0.26, className }: BladeTrailProps) {
+export function BladeTrail({ children, size = 26, linger = 0.26, idle = true, className }: BladeTrailProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const hand = useRef<{ x: number; y: number }>(undefined);
   const cut = useRef<{ x: number; y: number; at: number }[]>([]);
@@ -54,7 +56,8 @@ export function BladeTrail({ children, size = 26, linger = 0.26, className }: Bl
     // Nobody's holding it: it practises on its own, one long swing after another.
     const swing = time * 1.5;
     const quick = swing + Math.sin(swing * 2) * 0.45;
-    const now = hand.current ?? { x: width * (0.5 + Math.cos(quick) * 0.38), y: height * (0.5 + Math.sin(quick * 2) * 0.33) };
+    const now = hand.current ?? (idle ? { x: width * (0.5 + Math.cos(quick) * 0.38), y: height * (0.5 + Math.sin(quick * 2) * 0.33) } : undefined);
+    if (!now) return;
     const last = cut.current.at(-1);
     cut.current.push({ ...now, at: time });
     cut.current = cut.current.filter((point) => time - point.at < linger).slice(-80);
