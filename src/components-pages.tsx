@@ -6,6 +6,7 @@ import { Table } from "@/components/persona/table";
 import { catalog, GROUPS, REGISTRY, type Entry } from "./catalog";
 import { Boundary } from "./boundary";
 import { CopyBlock } from "./copy-block";
+import { Preview } from "./previews";
 import { readApi } from "./props";
 
 export function Sidebar({ current }: { current?: string }) {
@@ -108,16 +109,14 @@ export function IndexPage() {
       {GROUPS.map((group) => (
         <section key={group}>
           <h2>{group}</h2>
-          <ul className="index">
+          <ul className="index" data-wide={group === "Showpieces" || undefined}>
             {catalog
               .filter((entry) => entry.group === group)
               .map((entry) => (
                 <li key={entry.id}>
-                  <a href={`#/components/${entry.id}`}>
-                    <small>{entry.number}</small>
-                    <strong>{entry.title}</strong>
-                    <span>{entry.about}</span>
-                  </a>
+                  <Preview entry={entry} />
+                  <a href={`#/components/${entry.id}`}>{entry.title}</a>
+                  <span>{entry.about}</span>
                 </li>
               ))}
           </ul>
