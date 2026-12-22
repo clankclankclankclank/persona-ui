@@ -1,14 +1,20 @@
 .persona-badge {
+  --fill: var(--persona-main);
+  --rim: var(--persona-paper);
+  position: relative;
+  isolation: isolate;
   display: inline-block;
-  padding: 0.12em 0.85em 0.18em 0.7em;
-  background: var(--persona-main);
+  padding: 0.16em 0.95em 0.22em 0.8em;
   color: var(--persona-on-main);
   font: 400 1rem/1.3 var(--persona-display);
   letter-spacing: 0.02em;
   white-space: nowrap;
-  clip-path: polygon(0 12%, 96% 0, 100% 80%, 5% 100%);
-  rotate: -2deg;
+  rotate: -3deg;
 }
 
-.persona-badge[data-tone="paper"] { background: var(--persona-paper); color: var(--persona-ink); }
-.persona-badge[data-tone="ink"] { background: var(--persona-ink); color: var(--persona-paper); }
+.persona-badge::before,
+.persona-badge::after { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--fill); clip-path: polygon(0 12%, 96% 0, 100% 80%, 5% 100%); }
+.persona-badge::before { z-index: -2; inset: -3px -5px -5px -3px; background: var(--rim); clip-path: polygon(0 6%, 98% 0, 100% 88%, 3% 100%); }
+
+.persona-badge[data-tone="paper"] { --fill: var(--persona-paper); --rim: var(--persona-main); color: var(--persona-ink); }
+.persona-badge[data-tone="ink"] { --fill: var(--persona-ink); --rim: var(--persona-paper); color: var(--persona-paper); }

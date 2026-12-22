@@ -1,29 +1,48 @@
-.persona-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem; font: 400 1.35rem/1 var(--persona-display); }
+.persona-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font: 400 1.35rem/1 var(--persona-display); }
 
 .persona-pages button {
+  position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
-  min-width: 2.7rem;
-  height: 2.7rem;
+  min-width: 2.9rem;
+  height: 2.9rem;
   padding: 0 0.5rem;
   border: 0;
   background: none;
-  color: inherit;
+  color: var(--persona-paper);
   font: inherit;
   cursor: pointer;
-  clip-path: polygon(12% 4%, 100% 0, 90% 94%, 0 100%);
+  transition: translate 0.14s var(--persona-snap), rotate 0.14s var(--persona-snap);
 }
 
-.persona-pages button:hover:not(:disabled) { background: var(--persona-ink); color: var(--persona-paper); }
-.persona-pages button:focus-visible { outline: none; text-decoration: underline 3px; text-underline-offset: 0.2em; background: var(--persona-ink); color: var(--persona-paper); }
+.persona-pages button::before,
+.persona-pages button::after { content: ""; position: absolute; z-index: -2; inset: 0; background: var(--persona-paper); clip-path: polygon(10% 4%, 100% 0, 91% 95%, 0 100%); }
+.persona-pages button::after { z-index: -1; inset: 3px 4px; background: var(--persona-ink); }
+.persona-pages button:nth-child(odd)::before,
+.persona-pages button:nth-child(odd)::after { clip-path: polygon(0 0, 94% 6%, 100% 100%, 8% 94%); }
 
-.persona-pages button[aria-current] {
-  background: var(--persona-paper);
-  color: var(--persona-ink);
-  scale: 1.2;
-  rotate: -5deg;
-}
+.persona-pages button:is(:hover, :focus-visible):not(:disabled) { outline: none; translate: 0 -0.25rem; rotate: -5deg; }
+.persona-pages button:is(:hover, :focus-visible):not(:disabled, [aria-current])::after { background: var(--persona-main); }
+.persona-pages button:focus-visible { text-decoration: underline 3px; text-underline-offset: 0.2em; }
+
+/* The page you're on bursts out of the row. */
+.persona-pages button[aria-current] { z-index: 1; margin: 0 0.5rem; color: var(--persona-on-main); font-size: 1.7rem; rotate: -6deg; }
+.persona-pages button[aria-current]::before,
+.persona-pages button[aria-current]::after { inset: -0.85rem -0.75rem; clip-path: polygon(50% 0, 60% 17%, 80% 5%, 77% 26%, 100% 27%, 84% 47%, 98% 66%, 76% 68%, 78% 92%, 58% 80%, 47% 100%, 38% 81%, 16% 93%, 22% 69%, 0 65%, 16% 47%, 3% 26%, 25% 27%, 22% 6%, 40% 17%); }
+.persona-pages button[aria-current]::after { inset: -0.5rem -0.42rem; background: var(--persona-dots) 0 0 / 7px 7px, var(--persona-main); }
 
 .persona-pages button:disabled { opacity: 0.35; cursor: not-allowed; }
 .persona-pages i { width: 1.1rem; height: 1.3rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%, 30% 50%); }
 .persona-pages button:first-child i { rotate: 180deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-pages button[aria-current]::before,
+  .persona-pages button[aria-current]::after { animation: persona-page-pop 0.3s var(--persona-snap); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-pages button { transition: none; }
+}
+
+@keyframes persona-page-pop { from { scale: 0.4; rotate: -40deg; } }
