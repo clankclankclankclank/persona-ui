@@ -1,5 +1,5 @@
 // shortcut: regex tokens, not a parser; good enough for short TSX snippets, swap for Shiki if code pages grow.
-const TOKENS = /(\/\/.*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(<\/?[A-Za-z][\w.]*)|\b(import|from|export|default|function|return|const|let|if|else|new|type|interface|extends)\b/g;
+const TOKENS = /((?<!:)\/\/.*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(<\/?[A-Za-z][\w.]*)|\b(import|from|export|default|function|return|const|let|if|else|new|type|interface|extends)\b/g;
 const KINDS = ["comment", "string", "tag", "keyword"] as const;
 
 /** Splits code into plain text and coloured pieces. Joined back, the pieces are the input. */
