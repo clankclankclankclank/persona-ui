@@ -1,0 +1,42 @@
+.persona-safe { container-type: inline-size; width: 100%; max-width: 30rem; margin: 0 auto; perspective: 62rem; }
+.persona-safe__box { position: relative; aspect-ratio: 1.08; transform-style: preserve-3d; transform: rotateX(9deg) rotateY(-30deg); transition: transform 1s cubic-bezier(0.5, 0, 0.2, 1) 0.35s; }
+/* Steps aside, so the door has room to swing. */
+.persona-safe[data-open] .persona-safe__box { transform: translateX(25cqi) scale(0.74) rotateX(5deg) rotateY(-12deg); }
+/* The frame round the hole, and the dark inside it. */
+.persona-safe__box::before { content: ""; position: absolute; inset: -4.5cqi; background: var(--persona-paper); clip-path: polygon(1% 0, 100% 1.4%, 98.8% 100%, 0 98.6%); transform: translateZ(-0.4rem); }
+.persona-safe__inside { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 60%, transparent 10%, var(--persona-ink) 72%), radial-gradient(circle, var(--persona-main) 36%, transparent 40%) 0 0 / 11px 11px, var(--persona-ink); color: var(--persona-paper); }
+
+.persona-safe__door { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 0 50%; transition: transform 1.1s cubic-bezier(0.6, 0, 0.2, 1.15) 0.35s; }
+.persona-safe__door > * { position: absolute; }
+.persona-safe__plate { inset: 0; background: linear-gradient(120deg, var(--persona-main) 48%, transparent 130%), var(--persona-dots) 0 0 / 11px 11px, var(--persona-main); transform: translateZ(2.2rem); }
+.persona-safe__plate::before { content: ""; position: absolute; inset: 4.5cqi; background: linear-gradient(var(--persona-ink) 0 0) 0 0 / 100% 1cqi, linear-gradient(var(--persona-ink) 0 0) 0 100% / 100% 1cqi, linear-gradient(var(--persona-ink) 0 0) 0 0 / 1cqi 100%, linear-gradient(var(--persona-ink) 0 0) 100% 0 / 1cqi 100%; background-repeat: no-repeat; clip-path: polygon(0 1%, 100% 0, 99% 100%, 1% 99%); }
+/* The thick side of the door, seen once it swings. */
+.persona-safe__edge { top: 0; bottom: 0; left: 100%; width: 2.2rem; background: repeating-linear-gradient(var(--persona-ink) 0 1.6rem, var(--persona-deep) 1.6rem 2rem); transform-origin: 0 50%; transform: translateZ(2.2rem) rotateY(90deg); }
+.persona-safe__edge + .persona-safe__edge { inset: 100% 0 auto; width: auto; height: 2.2rem; background: var(--persona-deep); transform-origin: 50% 0; transform: translateZ(2.2rem) rotateX(-90deg); }
+.persona-safe[data-open] .persona-safe__door { transform: rotateY(-126deg); }
+
+.persona-safe__dial { inset: 13.5cqi 20cqi auto; aspect-ratio: 1; border-radius: 50%; outline: none; cursor: grab; touch-action: none; transform-style: preserve-3d; transform: translateZ(2.3rem); }
+.persona-safe__dial:active { cursor: grabbing; }
+.persona-safe__rim { position: absolute; inset: -1.6cqi; border-radius: 50%; background: var(--persona-ink); transform: translateZ(calc(var(--z) * 0.6rem)); }
+.persona-safe__rim:nth-child(4) { background: var(--persona-paper); inset: -0.6cqi; }
+.persona-safe__dial svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(1.9rem); fill: var(--persona-ink); }
+.persona-safe__dial text { font: 400 15px var(--persona-display); }
+.persona-safe__knob { fill: var(--persona-main); }
+.persona-safe__dial:focus-visible .persona-safe__rim:nth-child(4) { inset: -2.6cqi; }
+
+.persona-safe__needle { z-index: 2; top: 5.6cqi; left: 50%; width: 7cqi; height: 9cqi; background: var(--persona-paper); clip-path: polygon(0 0, 100% 8%, 52% 100%); transform: translateX(-50%) translateZ(4.6rem); }
+
+.persona-safe__bolts { bottom: 6.6cqi; left: 50%; display: flex; gap: 2.4cqi; margin: 0; padding: 0; list-style: none; transform: translateX(-50%) translateZ(2.4rem); }
+.persona-safe__bolts li { width: 6.4cqi; aspect-ratio: 1; margin: 0; background: var(--persona-ink); clip-path: polygon(50% 0, 63% 32%, 100% 36%, 72% 60%, 82% 100%, 50% 77%, 18% 100%, 28% 60%, 0 36%, 37% 32%); }
+.persona-safe__bolts li[data-in] { background: var(--persona-paper); scale: 1.3; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-safe:not([data-open]) .persona-safe__box { animation: persona-safe-sway 7s ease-in-out infinite alternate; }
+  .persona-safe__dial[data-idle] svg { animation: persona-safe-idle 5s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+  .persona-safe[data-near] .persona-safe__needle { animation: persona-safe-tremble 0.08s steps(2) infinite; }
+  .persona-safe__bolts li { transition: scale 0.3s var(--persona-snap), background 0.1s; }
+}
+@media (prefers-reduced-motion: reduce) { .persona-safe__door, .persona-safe__box { transition: none; } }
+@keyframes persona-safe-sway { to { transform: rotateX(5deg) rotateY(-14deg); } }
+@keyframes persona-safe-idle { 0%, 12% { transform: translateZ(1.9rem); } 34%, 46% { transform: translateZ(1.9rem) rotate(63deg); } 62%, 72% { transform: translateZ(1.9rem) rotate(-36deg); } 90%, 100% { transform: translateZ(1.9rem); } }
+@keyframes persona-safe-tremble { from { margin-left: -0.35rem; } to { margin-left: 0.35rem; } }

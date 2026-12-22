@@ -1802,6 +1802,30 @@
       ]
     },
     {
+      "name": "persona-safe-dial",
+      "type": "registry:block",
+      "title": "Safe Dial",
+      "description": "A safe with a dial you can crack, and a door that swings open.",
+      "categories": [
+        "3d & tactile"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/safe-dial.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/safe-dial.tsx"
+        },
+        {
+          "path": "registry/persona/safe-dial.css",
+          "type": "registry:file",
+          "target": "@components/persona/safe-dial.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1875,7 +1899,8 @@
         "https://persona-ui-six.vercel.app/r/persona-reply-choices.json",
         "https://persona-ui-six.vercel.app/r/persona-hold-button.json",
         "https://persona-ui-six.vercel.app/r/persona-objectives.json",
-        "https://persona-ui-six.vercel.app/r/persona-command-palette.json"
+        "https://persona-ui-six.vercel.app/r/persona-command-palette.json",
+        "https://persona-ui-six.vercel.app/r/persona-safe-dial.json"
       ],
       "files": []
     }
