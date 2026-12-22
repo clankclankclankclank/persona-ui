@@ -7,7 +7,7 @@
       "name": "persona-base",
       "type": "registry:block",
       "title": "Base",
-      "description": "Themes, fonts, the magpie and the helpers every component shares.",
+      "description": "Themes, fonts, icons, masks and the helpers every component shares.",
       "dependencies": [
         "@fontsource/abril-fatface",
         "@fontsource/alfa-slab-one",
@@ -50,6 +50,11 @@
           "path": "registry/persona/glyphs.tsx",
           "type": "registry:component",
           "target": "@components/persona/glyphs.tsx"
+        },
+        {
+          "path": "registry/persona/masks.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/masks.tsx"
         }
       ]
     },
@@ -81,7 +86,7 @@
       "name": "persona-checkbox",
       "type": "registry:block",
       "title": "Checkbox",
-      "description": "A box that gets ticked with a slash.",
+      "description": "A box that gets ticked with a slash and a stripe of ink.",
       "categories": [
         "inputs"
       ],
@@ -129,7 +134,7 @@
       "name": "persona-radio-group",
       "type": "registry:block",
       "title": "Radio Group",
-      "description": "Pick one. The star marks your choice.",
+      "description": "Pick one. Your choice steps forward on its own slab.",
       "categories": [
         "inputs"
       ],
@@ -201,7 +206,7 @@
       "name": "persona-slider",
       "type": "registry:block",
       "title": "Slider",
-      "description": "A wedge that gets louder to the right.",
+      "description": "A row of blades that gets louder to the right.",
       "categories": [
         "inputs"
       ],
@@ -369,7 +374,7 @@
       "name": "persona-chat-log",
       "type": "registry:block",
       "title": "Chat Log",
-      "description": "A group chat strung together with a crooked line.",
+      "description": "A group chat strung together by a black ribbon, with faces and a typing bubble.",
       "categories": [
         "display"
       ],
@@ -471,7 +476,7 @@
       "name": "persona-table",
       "type": "registry:block",
       "title": "Table",
-      "description": "Rows cut from paper strips.",
+      "description": "Rows cut from paper strips. A slash runs across the one you are on.",
       "categories": [
         "display"
       ],
@@ -663,7 +668,7 @@
       "name": "persona-breadcrumb",
       "type": "registry:block",
       "title": "Breadcrumb",
-      "description": "Where you are, split by slashes.",
+      "description": "Where you are, as torn arrows.",
       "categories": [
         "navigation"
       ],
@@ -687,7 +692,7 @@
       "name": "persona-pagination",
       "type": "registry:block",
       "title": "Pagination",
-      "description": "Page numbers with the current one torn out.",
+      "description": "Page numbers with the current one bursting out.",
       "categories": [
         "navigation"
       ],
@@ -822,7 +827,7 @@
       "name": "persona-countdown",
       "type": "registry:block",
       "title": "Countdown",
-      "description": "Time running out, one tile per digit.",
+      "description": "Time running out, one flip card per digit.",
       "categories": [
         "data"
       ],
@@ -882,34 +887,10 @@
       ]
     },
     {
-      "name": "persona-meter",
-      "type": "registry:block",
-      "title": "Meter",
-      "description": "A count shown in slanted notches.",
-      "categories": [
-        "data"
-      ],
-      "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
-      ],
-      "files": [
-        {
-          "path": "registry/persona/meter.tsx",
-          "type": "registry:component",
-          "target": "@components/persona/meter.tsx"
-        },
-        {
-          "path": "registry/persona/meter.css",
-          "type": "registry:file",
-          "target": "@components/persona/meter.css"
-        }
-      ]
-    },
-    {
       "name": "persona-party-bar",
       "type": "registry:block",
       "title": "Party Bar",
-      "description": "One party member: face, health and spirit.",
+      "description": "One party member: mask, health and spirit, with a hit you can see.",
       "categories": [
         "data"
       ],
@@ -933,7 +914,7 @@
       "name": "persona-progress",
       "type": "registry:block",
       "title": "Progress",
-      "description": "How far along something is, or just that it's moving.",
+      "description": "A bar with a torn edge, or a row of blades you can count.",
       "categories": [
         "data"
       ],
@@ -957,7 +938,7 @@
       "name": "persona-rank",
       "type": "registry:block",
       "title": "Rank",
-      "description": "A bond that grows one star at a time.",
+      "description": "A bond that grows one star at a time and gets stamped when it does.",
       "categories": [
         "data"
       ],
@@ -1123,35 +1104,6 @@
       ]
     },
     {
-      "name": "persona-date-card",
-      "type": "registry:block",
-      "title": "Date Card",
-      "description": "Today's date, the weather and the part of the day.",
-      "categories": [
-        "display"
-      ],
-      "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
-      ],
-      "files": [
-        {
-          "path": "registry/persona/date-card.tsx",
-          "type": "registry:component",
-          "target": "@components/persona/date-card.tsx"
-        },
-        {
-          "path": "registry/persona/date-card.css",
-          "type": "registry:file",
-          "target": "@components/persona/date-card.css"
-        },
-        {
-          "path": "registry/persona/weather.ts",
-          "type": "registry:file",
-          "target": "@components/persona/weather.ts"
-        }
-      ]
-    },
-    {
       "name": "persona-roster",
       "type": "registry:block",
       "title": "Roster",
@@ -1172,11 +1124,6 @@
           "path": "registry/persona/roster.css",
           "type": "registry:file",
           "target": "@components/persona/roster.css"
-        },
-        {
-          "path": "registry/persona/masks.tsx",
-          "type": "registry:component",
-          "target": "@components/persona/masks.tsx"
         }
       ]
     },
@@ -1226,11 +1173,6 @@
           "path": "registry/persona/finisher.css",
           "type": "registry:file",
           "target": "@components/persona/finisher.css"
-        },
-        {
-          "path": "registry/persona/masks.tsx",
-          "type": "registry:component",
-          "target": "@components/persona/masks.tsx"
         }
       ]
     },
@@ -1310,7 +1252,7 @@
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
-      "description": "All 40 components.",
+      "description": "Every component.",
       "registryDependencies": [
         "https://persona-ui-six.vercel.app/r/persona-button.json",
         "https://persona-ui-six.vercel.app/r/persona-checkbox.json",
@@ -1326,7 +1268,6 @@
         "https://persona-ui-six.vercel.app/r/persona-badge.json",
         "https://persona-ui-six.vercel.app/r/persona-card.json",
         "https://persona-ui-six.vercel.app/r/persona-chat-log.json",
-        "https://persona-ui-six.vercel.app/r/persona-date-card.json",
         "https://persona-ui-six.vercel.app/r/persona-ransom-text.json",
         "https://persona-ui-six.vercel.app/r/persona-speech-box.json",
         "https://persona-ui-six.vercel.app/r/persona-stat-tile.json",
@@ -1347,7 +1288,6 @@
         "https://persona-ui-six.vercel.app/r/persona-bar-chart.json",
         "https://persona-ui-six.vercel.app/r/persona-countdown.json",
         "https://persona-ui-six.vercel.app/r/persona-line-chart.json",
-        "https://persona-ui-six.vercel.app/r/persona-meter.json",
         "https://persona-ui-six.vercel.app/r/persona-party-bar.json",
         "https://persona-ui-six.vercel.app/r/persona-progress.json",
         "https://persona-ui-six.vercel.app/r/persona-rank.json",

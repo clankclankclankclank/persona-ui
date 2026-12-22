@@ -7,7 +7,6 @@ import { CutIn } from "@/components/persona/cut-in";
 import { Finisher } from "@/components/persona/finisher";
 import { InkField } from "@/components/persona/ink-field";
 import { LineChart } from "@/components/persona/line-chart";
-import { Meter } from "@/components/persona/meter";
 import { Progress } from "@/components/persona/progress";
 import { RansomText } from "@/components/persona/ransom-text";
 import { SegmentedControl } from "@/components/persona/segmented-control";
@@ -118,7 +117,7 @@ export function Overview() {
           <div className="stack">
             <Countdown seconds={754} label="Until the vault opens" />
             <Progress label="Drilling" value={63} />
-            <Meter label="Smoke bombs" value={7} />
+            <Progress label="Smoke bombs" steps value={7} max={10} />
             <SegmentedControl
               aria-label="Tonight's plan"
               value={plan}
