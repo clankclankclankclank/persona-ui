@@ -2,22 +2,22 @@
 
 86 loud, angular React components in three themes. You copy the source into your project with the shadcn CLI, and it's yours to change.
 
-![The Persona UI overview page in red](docs/persona-ui.jpg)
+![The Persona UI overview page in red](public/preview.jpg)
 
-**[Try them live](https://persona-ui-six.vercel.app/)**
+**[Try them live](https://persona-components.pages.dev/)**
 
 ## Install
 
 You need React 19 and a project set up with `npx shadcn@latest init`. Then add everything:
 
 ```sh
-npx shadcn@latest add https://persona-ui-six.vercel.app/r/persona-all.json
+npx shadcn@latest add https://persona-components.pages.dev/r/persona-all.json
 ```
 
 Or add one component, using a name from the table:
 
 ```sh
-npx shadcn@latest add https://persona-ui-six.vercel.app/r/persona-slash-menu.json
+npx shadcn@latest add https://persona-components.pages.dev/r/persona-slash-menu.json
 ```
 
 Files land in `components/persona`.

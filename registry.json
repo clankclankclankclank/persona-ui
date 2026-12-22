@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "persona-ui",
-  "homepage": "https://persona-ui-six.vercel.app/",
+  "homepage": "https://persona-components.pages.dev/",
   "items": [
     {
       "name": "persona-base",
@@ -77,7 +77,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -101,7 +101,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -125,7 +125,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -149,7 +149,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -173,7 +173,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -197,7 +197,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -221,7 +221,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -245,7 +245,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -269,7 +269,7 @@
         "inputs"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -293,7 +293,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -317,7 +317,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -341,7 +341,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -365,7 +365,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -389,7 +389,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -413,7 +413,7 @@
         "text effects"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -442,8 +442,8 @@
         "display"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json",
-        "https://persona-ui-six.vercel.app/r/persona-button.json"
+        "https://persona-components.pages.dev/r/persona-base.json",
+        "https://persona-components.pages.dev/r/persona-button.json"
       ],
       "files": [
         {
@@ -467,7 +467,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -491,7 +491,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -515,9 +515,9 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json",
-        "https://persona-ui-six.vercel.app/r/persona-button.json",
-        "https://persona-ui-six.vercel.app/r/persona-ransom-text.json"
+        "https://persona-components.pages.dev/r/persona-base.json",
+        "https://persona-components.pages.dev/r/persona-button.json",
+        "https://persona-components.pages.dev/r/persona-ransom-text.json"
       ],
       "files": [
         {
@@ -541,9 +541,9 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json",
-        "https://persona-ui-six.vercel.app/r/persona-button.json",
-        "https://persona-ui-six.vercel.app/r/persona-calling-card.json"
+        "https://persona-components.pages.dev/r/persona-base.json",
+        "https://persona-components.pages.dev/r/persona-button.json",
+        "https://persona-components.pages.dev/r/persona-calling-card.json"
       ],
       "files": [
         {
@@ -562,7 +562,7 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -586,8 +586,8 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json",
-        "https://persona-ui-six.vercel.app/r/persona-button.json"
+        "https://persona-components.pages.dev/r/persona-base.json",
+        "https://persona-components.pages.dev/r/persona-button.json"
       ],
       "files": [
         {
@@ -611,7 +611,7 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -635,7 +635,7 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -659,7 +659,7 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -683,7 +683,7 @@
         "navigation"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -707,7 +707,7 @@
         "navigation"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -736,7 +736,7 @@
         "navigation"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -760,7 +760,7 @@
         "navigation"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -784,7 +784,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -808,7 +808,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -842,7 +842,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -866,7 +866,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -905,7 +905,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -929,7 +929,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -953,7 +953,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -977,7 +977,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1006,7 +1006,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1030,7 +1030,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1059,7 +1059,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1093,7 +1093,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1122,7 +1122,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1146,7 +1146,7 @@
         "backgrounds"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1170,8 +1170,8 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json",
-        "https://persona-ui-six.vercel.app/r/persona-ransom-text.json"
+        "https://persona-components.pages.dev/r/persona-base.json",
+        "https://persona-components.pages.dev/r/persona-ransom-text.json"
       ],
       "files": [
         {
@@ -1195,7 +1195,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1219,7 +1219,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1243,7 +1243,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1267,7 +1267,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1291,7 +1291,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1315,7 +1315,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1339,7 +1339,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1363,7 +1363,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1387,7 +1387,7 @@
         "display"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1411,7 +1411,7 @@
         "text effects"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1435,7 +1435,7 @@
         "text effects"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1459,7 +1459,7 @@
         "text effects"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1483,7 +1483,7 @@
         "text effects"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1507,7 +1507,7 @@
         "backgrounds"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1536,7 +1536,7 @@
         "backgrounds"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1565,7 +1565,7 @@
         "backgrounds"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1594,7 +1594,7 @@
         "backgrounds"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1623,7 +1623,7 @@
         "images & galleries"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1647,7 +1647,7 @@
         "images & galleries"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1671,7 +1671,7 @@
         "images & galleries"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1695,7 +1695,7 @@
         "images & galleries"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1719,7 +1719,7 @@
         "interface"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1743,7 +1743,7 @@
         "interface"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1767,7 +1767,7 @@
         "interface"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1791,7 +1791,7 @@
         "interface"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1815,7 +1815,7 @@
         "3d & tactile"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1839,7 +1839,7 @@
         "3d & tactile"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1863,7 +1863,7 @@
         "3d & tactile"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1887,7 +1887,7 @@
         "3d & tactile"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1911,7 +1911,7 @@
         "cursors"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1940,7 +1940,7 @@
         "cursors"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1964,7 +1964,7 @@
         "cursors"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -1988,7 +1988,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -2007,7 +2007,7 @@
         "text effects"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -2026,7 +2026,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -2045,7 +2045,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -2064,7 +2064,7 @@
         "overlay"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -2083,7 +2083,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -2102,7 +2102,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -2121,7 +2121,7 @@
         "data"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -2140,7 +2140,7 @@
         "showpieces"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -2159,7 +2159,7 @@
         "navigation"
       ],
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-base.json"
+        "https://persona-components.pages.dev/r/persona-base.json"
       ],
       "files": [
         {
@@ -2175,92 +2175,92 @@
       "title": "Everything",
       "description": "Every component.",
       "registryDependencies": [
-        "https://persona-ui-six.vercel.app/r/persona-button.json",
-        "https://persona-ui-six.vercel.app/r/persona-checkbox.json",
-        "https://persona-ui-six.vercel.app/r/persona-input.json",
-        "https://persona-ui-six.vercel.app/r/persona-radio-group.json",
-        "https://persona-ui-six.vercel.app/r/persona-segmented-control.json",
-        "https://persona-ui-six.vercel.app/r/persona-select.json",
-        "https://persona-ui-six.vercel.app/r/persona-slider.json",
-        "https://persona-ui-six.vercel.app/r/persona-switch.json",
-        "https://persona-ui-six.vercel.app/r/persona-toggle-group.json",
-        "https://persona-ui-six.vercel.app/r/persona-accordion.json",
-        "https://persona-ui-six.vercel.app/r/persona-alert.json",
-        "https://persona-ui-six.vercel.app/r/persona-badge.json",
-        "https://persona-ui-six.vercel.app/r/persona-card.json",
-        "https://persona-ui-six.vercel.app/r/persona-chat-log.json",
-        "https://persona-ui-six.vercel.app/r/persona-ransom-text.json",
-        "https://persona-ui-six.vercel.app/r/persona-speech-box.json",
-        "https://persona-ui-six.vercel.app/r/persona-stat-tile.json",
-        "https://persona-ui-six.vercel.app/r/persona-table.json",
-        "https://persona-ui-six.vercel.app/r/persona-calling-card.json",
-        "https://persona-ui-six.vercel.app/r/persona-confirm.json",
-        "https://persona-ui-six.vercel.app/r/persona-cut-in.json",
-        "https://persona-ui-six.vercel.app/r/persona-finisher.json",
-        "https://persona-ui-six.vercel.app/r/persona-popover.json",
-        "https://persona-ui-six.vercel.app/r/persona-toast.json",
-        "https://persona-ui-six.vercel.app/r/persona-tooltip.json",
-        "https://persona-ui-six.vercel.app/r/persona-wipe.json",
-        "https://persona-ui-six.vercel.app/r/persona-breadcrumb.json",
-        "https://persona-ui-six.vercel.app/r/persona-pagination.json",
-        "https://persona-ui-six.vercel.app/r/persona-slash-menu.json",
-        "https://persona-ui-six.vercel.app/r/persona-tabs.json",
-        "https://persona-ui-six.vercel.app/r/persona-alert-gauge.json",
-        "https://persona-ui-six.vercel.app/r/persona-bar-chart.json",
-        "https://persona-ui-six.vercel.app/r/persona-countdown.json",
-        "https://persona-ui-six.vercel.app/r/persona-line-chart.json",
-        "https://persona-ui-six.vercel.app/r/persona-party-bar.json",
-        "https://persona-ui-six.vercel.app/r/persona-progress.json",
-        "https://persona-ui-six.vercel.app/r/persona-rank.json",
-        "https://persona-ui-six.vercel.app/r/persona-stat-star.json",
-        "https://persona-ui-six.vercel.app/r/persona-command-wheel.json",
-        "https://persona-ui-six.vercel.app/r/persona-route-map.json",
-        "https://persona-ui-six.vercel.app/r/persona-day-roll.json",
-        "https://persona-ui-six.vercel.app/r/persona-arcana-card.json",
-        "https://persona-ui-six.vercel.app/r/persona-roster.json",
-        "https://persona-ui-six.vercel.app/r/persona-ink-field.json",
-        "https://persona-ui-six.vercel.app/r/persona-turntable.json",
-        "https://persona-ui-six.vercel.app/r/persona-verdict.json",
-        "https://persona-ui-six.vercel.app/r/persona-combo-counter.json",
-        "https://persona-ui-six.vercel.app/r/persona-pause-menu.json",
-        "https://persona-ui-six.vercel.app/r/persona-results.json",
-        "https://persona-ui-six.vercel.app/r/persona-dossier.json",
-        "https://persona-ui-six.vercel.app/r/persona-save-slots.json",
-        "https://persona-ui-six.vercel.app/r/persona-shop-counter.json",
-        "https://persona-ui-six.vercel.app/r/persona-loader.json",
-        "https://persona-ui-six.vercel.app/r/persona-slash-text.json",
-        "https://persona-ui-six.vercel.app/r/persona-dot-text.json",
-        "https://persona-ui-six.vercel.app/r/persona-redacted.json",
-        "https://persona-ui-six.vercel.app/r/persona-shout.json",
-        "https://persona-ui-six.vercel.app/r/persona-speed-lines.json",
-        "https://persona-ui-six.vercel.app/r/persona-star-tunnel.json",
-        "https://persona-ui-six.vercel.app/r/persona-night-city.json",
-        "https://persona-ui-six.vercel.app/r/persona-broken-glass.json",
-        "https://persona-ui-six.vercel.app/r/persona-halftone-photo.json",
-        "https://persona-ui-six.vercel.app/r/persona-evidence-board.json",
-        "https://persona-ui-six.vercel.app/r/persona-slash-slides.json",
-        "https://persona-ui-six.vercel.app/r/persona-blade-compare.json",
-        "https://persona-ui-six.vercel.app/r/persona-reply-choices.json",
-        "https://persona-ui-six.vercel.app/r/persona-hold-button.json",
-        "https://persona-ui-six.vercel.app/r/persona-objectives.json",
-        "https://persona-ui-six.vercel.app/r/persona-command-palette.json",
-        "https://persona-ui-six.vercel.app/r/persona-safe-dial.json",
-        "https://persona-ui-six.vercel.app/r/persona-prism-menu.json",
-        "https://persona-ui-six.vercel.app/r/persona-keypad.json",
-        "https://persona-ui-six.vercel.app/r/persona-card-toss.json",
-        "https://persona-ui-six.vercel.app/r/persona-blade-trail.json",
-        "https://persona-ui-six.vercel.app/r/persona-lock-on.json",
-        "https://persona-ui-six.vercel.app/r/persona-flashlight.json",
-        "https://persona-ui-six.vercel.app/r/persona-scene-transition.json",
-        "https://persona-ui-six.vercel.app/r/persona-impact-typography.json",
-        "https://persona-ui-six.vercel.app/r/persona-skill-tree.json",
-        "https://persona-ui-six.vercel.app/r/persona-radial-inventory.json",
-        "https://persona-ui-six.vercel.app/r/persona-achievement-toast.json",
-        "https://persona-ui-six.vercel.app/r/persona-dialogue-engine.json",
-        "https://persona-ui-six.vercel.app/r/persona-wanted-poster.json",
-        "https://persona-ui-six.vercel.app/r/persona-audio-visualizer.json",
-        "https://persona-ui-six.vercel.app/r/persona-sticker-board.json",
-        "https://persona-ui-six.vercel.app/r/persona-timeline-scrubber.json"
+        "https://persona-components.pages.dev/r/persona-button.json",
+        "https://persona-components.pages.dev/r/persona-checkbox.json",
+        "https://persona-components.pages.dev/r/persona-input.json",
+        "https://persona-components.pages.dev/r/persona-radio-group.json",
+        "https://persona-components.pages.dev/r/persona-segmented-control.json",
+        "https://persona-components.pages.dev/r/persona-select.json",
+        "https://persona-components.pages.dev/r/persona-slider.json",
+        "https://persona-components.pages.dev/r/persona-switch.json",
+        "https://persona-components.pages.dev/r/persona-toggle-group.json",
+        "https://persona-components.pages.dev/r/persona-accordion.json",
+        "https://persona-components.pages.dev/r/persona-alert.json",
+        "https://persona-components.pages.dev/r/persona-badge.json",
+        "https://persona-components.pages.dev/r/persona-card.json",
+        "https://persona-components.pages.dev/r/persona-chat-log.json",
+        "https://persona-components.pages.dev/r/persona-ransom-text.json",
+        "https://persona-components.pages.dev/r/persona-speech-box.json",
+        "https://persona-components.pages.dev/r/persona-stat-tile.json",
+        "https://persona-components.pages.dev/r/persona-table.json",
+        "https://persona-components.pages.dev/r/persona-calling-card.json",
+        "https://persona-components.pages.dev/r/persona-confirm.json",
+        "https://persona-components.pages.dev/r/persona-cut-in.json",
+        "https://persona-components.pages.dev/r/persona-finisher.json",
+        "https://persona-components.pages.dev/r/persona-popover.json",
+        "https://persona-components.pages.dev/r/persona-toast.json",
+        "https://persona-components.pages.dev/r/persona-tooltip.json",
+        "https://persona-components.pages.dev/r/persona-wipe.json",
+        "https://persona-components.pages.dev/r/persona-breadcrumb.json",
+        "https://persona-components.pages.dev/r/persona-pagination.json",
+        "https://persona-components.pages.dev/r/persona-slash-menu.json",
+        "https://persona-components.pages.dev/r/persona-tabs.json",
+        "https://persona-components.pages.dev/r/persona-alert-gauge.json",
+        "https://persona-components.pages.dev/r/persona-bar-chart.json",
+        "https://persona-components.pages.dev/r/persona-countdown.json",
+        "https://persona-components.pages.dev/r/persona-line-chart.json",
+        "https://persona-components.pages.dev/r/persona-party-bar.json",
+        "https://persona-components.pages.dev/r/persona-progress.json",
+        "https://persona-components.pages.dev/r/persona-rank.json",
+        "https://persona-components.pages.dev/r/persona-stat-star.json",
+        "https://persona-components.pages.dev/r/persona-command-wheel.json",
+        "https://persona-components.pages.dev/r/persona-route-map.json",
+        "https://persona-components.pages.dev/r/persona-day-roll.json",
+        "https://persona-components.pages.dev/r/persona-arcana-card.json",
+        "https://persona-components.pages.dev/r/persona-roster.json",
+        "https://persona-components.pages.dev/r/persona-ink-field.json",
+        "https://persona-components.pages.dev/r/persona-turntable.json",
+        "https://persona-components.pages.dev/r/persona-verdict.json",
+        "https://persona-components.pages.dev/r/persona-combo-counter.json",
+        "https://persona-components.pages.dev/r/persona-pause-menu.json",
+        "https://persona-components.pages.dev/r/persona-results.json",
+        "https://persona-components.pages.dev/r/persona-dossier.json",
+        "https://persona-components.pages.dev/r/persona-save-slots.json",
+        "https://persona-components.pages.dev/r/persona-shop-counter.json",
+        "https://persona-components.pages.dev/r/persona-loader.json",
+        "https://persona-components.pages.dev/r/persona-slash-text.json",
+        "https://persona-components.pages.dev/r/persona-dot-text.json",
+        "https://persona-components.pages.dev/r/persona-redacted.json",
+        "https://persona-components.pages.dev/r/persona-shout.json",
+        "https://persona-components.pages.dev/r/persona-speed-lines.json",
+        "https://persona-components.pages.dev/r/persona-star-tunnel.json",
+        "https://persona-components.pages.dev/r/persona-night-city.json",
+        "https://persona-components.pages.dev/r/persona-broken-glass.json",
+        "https://persona-components.pages.dev/r/persona-halftone-photo.json",
+        "https://persona-components.pages.dev/r/persona-evidence-board.json",
+        "https://persona-components.pages.dev/r/persona-slash-slides.json",
+        "https://persona-components.pages.dev/r/persona-blade-compare.json",
+        "https://persona-components.pages.dev/r/persona-reply-choices.json",
+        "https://persona-components.pages.dev/r/persona-hold-button.json",
+        "https://persona-components.pages.dev/r/persona-objectives.json",
+        "https://persona-components.pages.dev/r/persona-command-palette.json",
+        "https://persona-components.pages.dev/r/persona-safe-dial.json",
+        "https://persona-components.pages.dev/r/persona-prism-menu.json",
+        "https://persona-components.pages.dev/r/persona-keypad.json",
+        "https://persona-components.pages.dev/r/persona-card-toss.json",
+        "https://persona-components.pages.dev/r/persona-blade-trail.json",
+        "https://persona-components.pages.dev/r/persona-lock-on.json",
+        "https://persona-components.pages.dev/r/persona-flashlight.json",
+        "https://persona-components.pages.dev/r/persona-scene-transition.json",
+        "https://persona-components.pages.dev/r/persona-impact-typography.json",
+        "https://persona-components.pages.dev/r/persona-skill-tree.json",
+        "https://persona-components.pages.dev/r/persona-radial-inventory.json",
+        "https://persona-components.pages.dev/r/persona-achievement-toast.json",
+        "https://persona-components.pages.dev/r/persona-dialogue-engine.json",
+        "https://persona-components.pages.dev/r/persona-wanted-poster.json",
+        "https://persona-components.pages.dev/r/persona-audio-visualizer.json",
+        "https://persona-components.pages.dev/r/persona-sticker-board.json",
+        "https://persona-components.pages.dev/r/persona-timeline-scrubber.json"
       ],
       "files": []
     }

@@ -38,7 +38,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.title = entry ? `${entry.title} · Persona UI` : "Persona UI";
+    document.title = entry ? `${entry.title} · Persona UI` : "Persona UI: loud React components for shadcn";
   }, [entry]);
 
   document.documentElement.dataset.personaTheme = theme;
