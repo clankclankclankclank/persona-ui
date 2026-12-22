@@ -12,7 +12,7 @@
   list-style: none;
 }
 
-.persona-toaster li { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem 0.9rem 1.4rem; font: 400 1.3rem/1.25 var(--persona-display); rotate: -1.5deg; }
+.persona-toaster li { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1rem 1.1rem 3.6rem; font: 400 1.3rem/1.25 var(--persona-display); rotate: -1.5deg; }
 .persona-toaster li:nth-child(even) { rotate: 1deg; }
 
 .persona-toaster button {
@@ -30,8 +30,15 @@
 
 .persona-toaster button:is(:hover, :focus-visible) { scale: 0.85; }
 
+.persona-toaster__star { position: absolute; top: 50%; left: -1.4rem; display: grid; place-items: center; width: 4.6rem; height: 4.6rem; background: var(--persona-main); color: var(--persona-paper); font-size: 1.8rem; translate: 0 -50%; rotate: -8deg; clip-path: polygon(50% 0, 60% 22%, 84% 8%, 78% 33%, 100% 42%, 80% 58%, 94% 82%, 68% 78%, 58% 100%, 42% 80%, 18% 94%, 24% 68%, 0 58%, 21% 42%, 8% 16%, 34% 24%); }
+.persona-slab[data-tone="main"] .persona-toaster__star { background: var(--persona-ink); }
+.persona-toaster__star > * { width: 2.8rem; height: 2.8rem; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .persona-toaster li { animation: persona-toast 0.26s var(--persona-snap); }
+  .persona-toaster li { animation: persona-toast 0.34s cubic-bezier(0.2, 1.4, 0.4, 1), persona-toast-out 0.2s ease-in calc(var(--life, 9999s) - 0.2s) forwards; }
+  .persona-toaster__star { animation: persona-toast-star 0.5s cubic-bezier(0.2, 1.5, 0.4, 1); }
 }
 
 @keyframes persona-toast { from { transform: translateX(110%) rotate(14deg); } }
+@keyframes persona-toast-out { to { transform: translateX(120%) rotate(-8deg); } }
+@keyframes persona-toast-star { from { rotate: -260deg; scale: 2; } }
