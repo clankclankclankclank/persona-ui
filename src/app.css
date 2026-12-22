@@ -154,6 +154,7 @@ code { font: 500 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; text-trans
 .steps { padding-left: 1.6rem; }
 .steps li { margin-bottom: 1.2rem; padding-left: 0.4rem; }
 .steps .persona-accordion { margin-top: 0.8rem; }
+.persona-accordion summary code { font-size: 1.1rem; }
 .tok-comment { color: #666; font-style: italic; }
 .tok-string { color: var(--persona-main-text); }
 .tok-tag { color: var(--persona-main-text); font-weight: 700; }
@@ -212,13 +213,16 @@ code { font: 500 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; text-trans
   .grid > * { grid-column: 1 / -1 !important; }
 }
 
-@media (max-width: 62rem) {
+@media (max-width: 73rem) {
   .bar { position: relative; flex-wrap: wrap; padding: 0.8rem 1.2rem 1.5rem; }
   .bar nav { order: 1; width: 100%; margin-left: -0.6rem; }
   .bar nav a { padding-inline: 0.6em; font-size: min(1.2rem, 4.7vw); }
   .bar__logo { margin-right: auto; }
   .search-open kbd { display: none; }
   .bar .persona-segments { order: 2; }
+}
+
+@media (max-width: 62rem) {
   .page, .page[data-aside] { grid-template-columns: minmax(0, 1fr); }
   .side { display: none; }
   .page > main { padding: 1.8rem 1.4rem 4rem; }

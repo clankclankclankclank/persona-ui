@@ -209,7 +209,7 @@ export function ComponentPage({ entry }: { entry: Entry }) {
           )}
           <li>
             Copy these files into <code>components/persona</code>, along with the shared files from the <a href="#/docs">docs</a>.
-            <Accordion items={entry.files.map((file) => ({ title: file.name, content: <CopyBlock label={file.name} text={file.source} code={!file.name.endsWith(".css")} /> }))} />
+            <Accordion items={entry.files.map((file) => ({ title: <code>{file.name}</code>, content: <CopyBlock label={file.name} text={file.source} code={!file.name.endsWith(".css")} /> }))} />
           </li>
         </ol>
       )}

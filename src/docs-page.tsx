@@ -21,7 +21,7 @@ export function DocsPage() {
       <h2>Install by hand</h2>
       <p>Skip the CLI if you'd rather. Install the fonts, then copy these shared files into <code>components/persona</code>. Each component's page lists its own files under Manual.</p>
       {basePackages.length > 0 && <CopyBlock label="Install packages" text={`npm install ${basePackages.join(" ")}`} />}
-      <Accordion items={baseFiles.map((file) => ({ title: file.name, content: <CopyBlock label={file.name} text={file.source} code={!file.name.endsWith(".css")} /> }))} />
+      <Accordion items={baseFiles.map((file) => ({ title: <code>{file.name}</code>, content: <CopyBlock label={file.name} text={file.source} code={!file.name.endsWith(".css")} /> }))} />
 
       <h2>Use one</h2>
       <CopyBlock
