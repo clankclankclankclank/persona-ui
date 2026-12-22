@@ -89,3 +89,6 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.persona-jumble { display: inline-flex; align-items: baseline; white-space: pre; }
+.persona-jumble > span { display: inline-block; font-size: calc(1em * var(--size)); line-height: inherit; rotate: var(--lean); }

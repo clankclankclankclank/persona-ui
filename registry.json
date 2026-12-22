@@ -55,6 +55,11 @@
           "path": "registry/persona/masks.tsx",
           "type": "registry:component",
           "target": "@components/persona/masks.tsx"
+        },
+        {
+          "path": "registry/persona/jumble.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/jumble.tsx"
         }
       ]
     },
@@ -1249,6 +1254,150 @@
       ]
     },
     {
+      "name": "persona-pause-menu",
+      "type": "registry:block",
+      "title": "Pause Menu",
+      "description": "The whole-screen menu: words thrown at the wall, and a blade that cuts to the one you are on.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/pause-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/pause-menu.tsx"
+        },
+        {
+          "path": "registry/persona/pause-menu.css",
+          "type": "registry:file",
+          "target": "@components/persona/pause-menu.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-results",
+      "type": "registry:block",
+      "title": "Results",
+      "description": "The screen after the fight: what you took, who grew and what is in the bag.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/results.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/results.tsx"
+        },
+        {
+          "path": "registry/persona/results.css",
+          "type": "registry:file",
+          "target": "@components/persona/results.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-dossier",
+      "type": "registry:block",
+      "title": "Dossier",
+      "description": "One character on one sheet: level, weaknesses, stats and skills.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/dossier.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/dossier.tsx"
+        },
+        {
+          "path": "registry/persona/dossier.css",
+          "type": "registry:file",
+          "target": "@components/persona/dossier.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-save-slots",
+      "type": "registry:block",
+      "title": "Save Slots",
+      "description": "Pick a file to load. The one you are on slides out of the stack.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/save-slots.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/save-slots.tsx"
+        },
+        {
+          "path": "registry/persona/save-slots.css",
+          "type": "registry:file",
+          "target": "@components/persona/save-slots.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-shop-counter",
+      "type": "registry:block",
+      "title": "Shop Counter",
+      "description": "A list to buy from, with quantities, a budget and a pushy display.",
+      "categories": [
+        "showpieces"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/shop-counter.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/shop-counter.tsx"
+        },
+        {
+          "path": "registry/persona/shop-counter.css",
+          "type": "registry:file",
+          "target": "@components/persona/shop-counter.css"
+        }
+      ]
+    },
+    {
+      "name": "persona-loader",
+      "type": "registry:block",
+      "title": "Loader",
+      "description": "A spinning star with a face in it, for when things take a while.",
+      "categories": [
+        "display"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/loader.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/loader.tsx"
+        },
+        {
+          "path": "registry/persona/loader.css",
+          "type": "registry:file",
+          "target": "@components/persona/loader.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1300,7 +1449,13 @@
         "https://persona-ui-six.vercel.app/r/persona-ink-field.json",
         "https://persona-ui-six.vercel.app/r/persona-turntable.json",
         "https://persona-ui-six.vercel.app/r/persona-verdict.json",
-        "https://persona-ui-six.vercel.app/r/persona-combo-counter.json"
+        "https://persona-ui-six.vercel.app/r/persona-combo-counter.json",
+        "https://persona-ui-six.vercel.app/r/persona-pause-menu.json",
+        "https://persona-ui-six.vercel.app/r/persona-results.json",
+        "https://persona-ui-six.vercel.app/r/persona-dossier.json",
+        "https://persona-ui-six.vercel.app/r/persona-save-slots.json",
+        "https://persona-ui-six.vercel.app/r/persona-shop-counter.json",
+        "https://persona-ui-six.vercel.app/r/persona-loader.json"
       ],
       "files": []
     }

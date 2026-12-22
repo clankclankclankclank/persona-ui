@@ -1,0 +1,96 @@
+.persona-pause {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+  background: var(--persona-main);
+  color: var(--persona-paper);
+  font-family: var(--persona-display);
+}
+
+/* The wall: halftone, two black slashes and the lit word again, far too big. */
+.persona-pause__back { position: absolute; z-index: -1; inset: 0; background: linear-gradient(105deg, var(--persona-main) 30%, transparent 90%), var(--persona-dots) 0 0 / 1.1cqi 1.1cqi; }
+.persona-pause__back i { position: absolute; inset: 0; background: var(--persona-ink); clip-path: polygon(62% 0, 100% 0, 100% 100%, 88% 100%, 71% 61%, 79% 56%); }
+.persona-pause__back i + i { background: var(--persona-paper); clip-path: polygon(61% 0, 62.4% 0, 79.7% 56.4%, 71.8% 61.4%, 88.6% 100%, 87% 100%, 70% 60.6%, 78% 55.6%); }
+.persona-pause__back b { position: absolute; right: -3cqi; bottom: -7cqi; color: transparent; font-size: 31cqi; font-weight: 400; line-height: 1; text-transform: uppercase; white-space: nowrap; -webkit-text-stroke: 0.25cqi rgb(from var(--persona-paper) r g b / 0.28); rotate: -8deg; }
+
+.persona-pause__picture { position: absolute; z-index: 0; top: 50%; right: 3.5cqi; width: 35cqi; aspect-ratio: 3 / 4; translate: 0 -50%; rotate: 7deg; }
+.persona-pause__picture::before { content: ""; position: absolute; z-index: -1; inset: -2% -14%; background: var(--persona-main); clip-path: polygon(50% 0, 57% 24%, 78% 6%, 73% 30%, 100% 24%, 80% 44%, 98% 62%, 74% 62%, 82% 92%, 58% 73%, 46% 100%, 40% 73%, 15% 88%, 25% 62%, 0 64%, 20% 45%, 2% 20%, 28% 29%, 24% 4%, 43% 25%); }
+.persona-pause__picture > * { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(1cqi 0.8cqi 0 var(--persona-ink)); }
+
+.persona-pause [role="menu"] { --word: min(8.8cqi, calc(39cqi / var(--count))); position: absolute; top: 50%; left: 5cqi; display: grid; justify-items: start; font-size: var(--word); translate: 0 -50%; }
+
+.persona-pause button {
+  position: relative;
+  isolation: isolate;
+  padding: 0 0.35em;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: 400 1em/1.08 var(--persona-display);
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: translateX(var(--shift)) rotate(var(--turn)) skewX(-8deg);
+  transform-origin: 0 50%;
+  transition: transform 0.18s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+/* Thrown at the wall by hand. */
+.persona-pause button:nth-child(6n + 1) { --turn: -7deg; --shift: 0.4em; }
+.persona-pause button:nth-child(6n + 2) { --turn: -2deg; --shift: 1.25em; }
+.persona-pause button:nth-child(6n + 3) { --turn: -5.5deg; --shift: 0.15em; }
+.persona-pause button:nth-child(6n + 4) { --turn: 2deg; --shift: 1.6em; }
+.persona-pause button:nth-child(6n + 5) { --turn: -3.5deg; --shift: 0.75em; }
+.persona-pause button:nth-child(6n + 6) { --turn: 3deg; --shift: 1.9em; }
+
+.persona-pause button .persona-jumble { -webkit-text-stroke: 0.15em var(--persona-ink); paint-order: stroke fill; }
+
+.persona-pause button::before,
+.persona-pause button::after { content: ""; position: absolute; z-index: -1; scale: 0 1; transform-origin: 0 50%; transition: scale 0.1s ease-in; }
+.persona-pause button::before { z-index: -2; inset: -0.14em -1.7em -0.18em -0.7em; background: var(--persona-ink); clip-path: polygon(0 22%, 34% 10%, 100% 0, 88% 42%, 97% 100%, 40% 90%, 4% 96%, 9% 58%); }
+.persona-pause button::after { inset: -0.02em -1.15em -0.05em -0.35em; background: linear-gradient(100deg, var(--persona-paper) 62%, transparent 135%), radial-gradient(circle, rgb(0 0 0 / 0.35) 30%, transparent 34%) 0 0 / 0.11em 0.11em, var(--persona-paper); clip-path: polygon(0 30%, 10% 6%, 100% 0, 87% 46%, 96% 92%, 5% 100%, 10% 62%); }
+
+.persona-pause button[data-lit] { z-index: 1; color: var(--persona-ink); transform: translateX(calc(var(--shift) + 0.45em)) rotate(calc(var(--turn) * 0.6)) skewX(-8deg) scale(1.22); }
+.persona-pause button[data-lit] .persona-jumble { -webkit-text-stroke-width: 0; }
+.persona-pause button[data-lit]::before,
+.persona-pause button[data-lit]::after { scale: 1 1; transition: scale 0.2s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.persona-pause button:focus-visible::before { background: var(--persona-ink); inset: -0.24em -2em -0.28em -0.9em; }
+.persona-pause button:focus-visible .persona-jumble { text-decoration: underline 0.07em; text-underline-offset: 0.08em; }
+
+.persona-pause__corner { position: absolute; top: 2.6cqi; right: 2.6cqi; }
+.persona-pause__hint { position: absolute; right: 0; bottom: 3cqi; margin: 0; color: var(--persona-ink); font: 800 max(0.95rem, 1.75cqi)/1.3 var(--persona-body); }
+.persona-pause__hint span { display: block; padding: 0.35em 1.8em 0.45em 1.6em; background: var(--persona-paper); clip-path: polygon(1em 0, 100% 0, 100% 100%, 0 100%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-pause button[data-lit]::after { animation: persona-pause-jitter 0.5s steps(1) infinite; }
+  .persona-pause button[data-lit] .persona-jumble > span { animation: persona-pause-letter 0.24s cubic-bezier(0.2, 1.6, 0.4, 1) calc(var(--i) * 18ms) backwards; }
+  .persona-pause__picture { animation: persona-pause-slam 0.36s cubic-bezier(0.15, 1.25, 0.4, 1); }
+  .persona-pause__picture::before { animation: persona-pause-star 0.8s steps(1) infinite; }
+  .persona-pause__back b { animation: persona-pause-word 0.4s cubic-bezier(0.1, 0.9, 0.2, 1); }
+  .persona-pause__hint span { animation: persona-pause-hint 0.26s cubic-bezier(0.1, 0.9, 0.2, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-pause button, .persona-pause button::before, .persona-pause button::after { transition: none; }
+}
+
+@keyframes persona-pause-jitter {
+  33% { clip-path: polygon(1% 24%, 8% 0, 98% 5%, 90% 40%, 100% 96%, 3% 95%, 8% 68%); }
+  66% { clip-path: polygon(0 36%, 12% 4%, 97% 0, 85% 52%, 94% 86%, 7% 100%, 12% 56%); }
+}
+@keyframes persona-pause-letter { from { translate: -0.3em 0.2em; scale: 1.7; } }
+@keyframes persona-pause-slam { from { translate: 60% -50%; rotate: 32deg; scale: 1.5; } }
+@keyframes persona-pause-star { 50% { rotate: 9deg; scale: 0.95; } }
+@keyframes persona-pause-word { from { translate: 22% 0; } }
+@keyframes persona-pause-hint { from { translate: 100% 0; } }
+
+@container (max-width: 36rem) {
+  .persona-pause [role="menu"] { --word: min(13.5cqi, calc(64cqi / var(--count))); left: 3cqi; }
+  .persona-pause__picture { right: -8cqi; width: 46cqi; opacity: 0.95; }
+}
+@media (max-width: 36rem) {
+  .persona-pause { aspect-ratio: 1; }
+}
