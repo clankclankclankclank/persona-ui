@@ -1610,6 +1610,30 @@
       ]
     },
     {
+      "name": "persona-halftone-photo",
+      "type": "registry:block",
+      "title": "Halftone Photo",
+      "description": "A photo in ink dots on coloured paper, with a star that shows the original.",
+      "categories": [
+        "images & galleries"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/halftone-photo.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/halftone-photo.tsx"
+        },
+        {
+          "path": "registry/persona/halftone-photo.css",
+          "type": "registry:file",
+          "target": "@components/persona/halftone-photo.css"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1675,7 +1699,8 @@
         "https://persona-ui-six.vercel.app/r/persona-speed-lines.json",
         "https://persona-ui-six.vercel.app/r/persona-star-tunnel.json",
         "https://persona-ui-six.vercel.app/r/persona-night-city.json",
-        "https://persona-ui-six.vercel.app/r/persona-broken-glass.json"
+        "https://persona-ui-six.vercel.app/r/persona-broken-glass.json",
+        "https://persona-ui-six.vercel.app/r/persona-halftone-photo.json"
       ],
       "files": []
     }
