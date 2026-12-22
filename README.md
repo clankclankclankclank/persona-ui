@@ -1,6 +1,6 @@
 # Persona UI
 
-49 loud, angular React components in three themes. You copy the source into your project with the shadcn CLI, and it's yours to change.
+53 loud, angular React components in three themes. You copy the source into your project with the shadcn CLI, and it's yours to change.
 
 ![The Persona UI overview page in red](docs/persona-ui.jpg)
 
@@ -32,9 +32,14 @@ Files land in `components/persona`.
 | `combo-counter` | A combo count that lands harder every hit and then drains. |
 | `command-wheel` | A battle menu that spins to face your pick. |
 | `day-roll` | A calendar that slashes to the next day, weather and all. |
+| `dossier` | One character on one sheet: level, weaknesses, stats and skills. |
 | `ink-field` | Wet ink that breaks into halftone and runs from the pointer. |
+| `pause-menu` | The whole-screen menu: words thrown at the wall, and a blade that cuts to the one you are on. |
+| `results` | The screen after the fight: what you took, who grew and what is in the bag. |
 | `roster` | The whole party in slices, with five animal masks to put on them. |
 | `route-map` | A transit map with running trains and a marker that takes the shortest way. |
+| `save-slots` | Pick a file to load. The one you are on slides out of the stack. |
+| `shop-counter` | A list to buy from, with quantities, a budget and a pushy display. |
 | `turntable` | Now playing: a spinning record and the music as spikes. |
 | `verdict` | A public poll where the split swings to the result. |
 
@@ -43,12 +48,12 @@ Files land in `components/persona`.
 | Name | What it does |
 | --- | --- |
 | `button` | A torn slab that bares its spikes on hover and focus. |
-| `checkbox` | A box that gets ticked with a slash. |
+| `checkbox` | A box that gets ticked with a slash and a stripe of ink. |
 | `input` | Text field and text area, with a hint or an error underneath. |
-| `radio-group` | Pick one. The star marks your choice. |
+| `radio-group` | Pick one. Your choice steps forward on its own slab. |
 | `segmented-control` | Pick one of a few, side by side. |
 | `select` | The browser's own dropdown in a torn frame. |
-| `slider` | A wedge that gets louder to the right. |
+| `slider` | A row of blades that gets louder to the right. |
 | `switch` | On or off, thrown like a breaker. |
 | `toggle-group` | Pick any number of a few. |
 
@@ -60,12 +65,12 @@ Files land in `components/persona`.
 | `alert` | A message that matters, in two volumes. |
 | `badge` | A small crooked label. |
 | `card` | A torn panel with a title strip. Three tones. |
-| `chat-log` | A group chat strung together with a crooked line. |
-| `date-card` | Today's date, the weather and the part of the day. |
+| `chat-log` | A group chat strung together by a black ribbon, with faces and a typing bubble. |
+| `loader` | A spinning star with a face in it, for when things take a while. |
 | `ransom-text` | Turns any string into cut-out letters. The same text and seed always cut the same way. |
 | `speech-box` | Typed dialogue, one line at a time. |
 | `stat-tile` | One number, said loudly. |
-| `table` | Rows cut from paper strips. |
+| `table` | Rows cut from paper strips. A slash runs across the one you are on. |
 
 ### Overlay
 
@@ -84,8 +89,8 @@ Files land in `components/persona`.
 
 | Name | What it does |
 | --- | --- |
-| `breadcrumb` | Where you are, split by slashes. |
-| `pagination` | Page numbers with the current one torn out. |
+| `breadcrumb` | Where you are, as torn arrows. |
+| `pagination` | Page numbers with the current one bursting out. |
 | `slash-menu` | A list with a blade that cuts to the item you're on. |
 | `tabs` | Slanted tabs over a paper panel. |
 
@@ -94,13 +99,12 @@ Files land in `components/persona`.
 | Name | What it does |
 | --- | --- |
 | `alert-gauge` | A half-dial of spikes that fills as things get worse. |
-| `bar-chart` | Torn bars, with one picked out. |
-| `countdown` | Time running out, one tile per digit. |
-| `line-chart` | One sharp line over time. |
-| `meter` | A count shown in slanted notches. |
-| `party-bar` | One party member: face, health and spirit. |
-| `progress` | How far along something is, or just that it's moving. |
-| `rank` | A bond that grows one star at a time. |
+| `bar-chart` | Torn towers, with the winner in the spotlight. |
+| `countdown` | Time running out, one flip card per digit. |
+| `line-chart` | A line cut out of halftone, with a blade you drag to read any point. |
+| `party-bar` | One party member: mask, health and spirit, with a hit you can see. |
+| `progress` | A bar with a torn edge, or a row of blades you can count. |
+| `rank` | A bond that grows one star at a time and gets stamped when it does. |
 | `stat-star` | A radar chart with teeth. It reshapes when the numbers change. |
 
 ## Themes
