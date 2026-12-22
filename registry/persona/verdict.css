@@ -21,7 +21,7 @@
 
 .persona-verdict__yes::after { content: ""; position: absolute; inset: 0; background: var(--persona-paper); clip-path: polygon(calc(var(--yes) * 1% + 6.2cqi) 0, calc(var(--yes) * 1% + 7.4cqi) 0, calc(var(--yes) * 1% - 6.2cqi) 100%, calc(var(--yes) * 1% - 7.4cqi) 100%); }
 
-.persona-verdict__question { position: absolute; top: 4cqi; left: 50%; max-width: 70cqi; margin: 0; padding: 0.3em 1.2em 0.4em; background: var(--persona-paper); color: var(--persona-ink); font: 400 3.4cqi/1.15 var(--persona-display); text-align: center; text-transform: uppercase; clip-path: polygon(2% 0, 100% 8%, 98% 100%, 0 92%); translate: -50% 0; rotate: -2deg; }
+.persona-verdict__question { position: absolute; top: 4cqi; left: 50%; width: max-content; max-width: 70cqi; margin: 0; padding: 0.3em 1.2em 0.4em; background: var(--persona-paper); color: var(--persona-ink); font: 400 3.4cqi/1.15 var(--persona-display); text-align: center; text-transform: uppercase; clip-path: polygon(2% 0, 100% 8%, 98% 100%, 0 92%); translate: -50% 0; rotate: -2deg; }
 
 .persona-verdict__numbers { position: absolute; inset: 0; }
 .persona-verdict__numbers > span { position: absolute; bottom: 9cqi; display: grid; gap: 0.5cqi; font-family: var(--persona-display); line-height: 0.9; }

@@ -16,8 +16,8 @@
 .persona-rank__stars { display: flex; flex-wrap: wrap; gap: 0.12rem; margin-top: 0.15rem; }
 
 .persona-rank i {
-  width: 1.55rem;
-  height: 1.55rem;
+  width: 1.4rem;
+  height: 1.4rem;
   background: rgb(128 128 128 / 0.6);
   clip-path: polygon(50% 0, 62% 35%, 100% 36%, 70% 59%, 82% 97%, 50% 75%, 18% 97%, 30% 59%, 0 36%, 38% 35%);
 }
