@@ -1,28 +1,60 @@
-.persona-input { width: min(100%, 24rem); }
-.persona-input > label { display: block; margin-bottom: 0.55rem; }
-.persona-input > .persona-slab { --rim: var(--persona-ink); }
-.persona-input > .persona-slab:focus-within { --rim: var(--persona-main); outline: 3px solid currentColor; outline-offset: 7px; outline-color: var(--persona-paper); }
+.persona-input { position: relative; width: min(100%, 24rem); }
+
+/* The label is a tab that overlaps the paper. */
+.persona-input > label {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: fit-content;
+  margin: 0 0 -0.3rem 0.5rem;
+  padding: 0.1em 0.9em 0.2em 0.7em;
+  background: var(--persona-main);
+  color: var(--persona-on-main);
+  font: 400 1.05rem/1.35 var(--persona-display);
+  box-shadow: inset 0 0 0 2px var(--persona-ink);
+  clip-path: polygon(0 10%, 98% 0, 100% 88%, 3% 100%);
+  rotate: -3deg;
+  transition: rotate 0.16s var(--persona-snap), translate 0.16s var(--persona-snap);
+}
+
+.persona-input > .persona-slab { --rim: var(--persona-ink); transition: rotate 0.16s var(--persona-snap); }
+.persona-input > .persona-slab:focus-within { --rim: var(--persona-main); rotate: -1deg; outline: 3px solid var(--persona-paper); outline-offset: 9px; }
+.persona-input:focus-within > label { rotate: -6deg; translate: -0.4rem -0.3rem; }
 
 .persona-input :is(input, textarea) {
   display: block;
   width: 100%;
-  padding: 0.6rem 1rem;
+  padding: 0.85rem 1.1rem 0.7rem;
   border: 0;
   outline: 0;
   background: none;
   color: inherit;
-  font: 500 1.3rem/1.35 var(--persona-body);
+  font: 800 1.35rem/1.35 var(--persona-body);
+  caret-color: var(--persona-main);
   resize: vertical;
 }
 
-.persona-input ::placeholder { color: inherit; opacity: 0.62; }
-.persona-input p { margin: 0.65rem 0 0; font: 500 1.05rem/1.3 var(--persona-body); }
+.persona-input ::placeholder { color: inherit; font-weight: 500; opacity: 0.62; }
+.persona-input p { margin: 0.95rem 0 0; font: 500 1.05rem/1.3 var(--persona-body); }
 
+.persona-input[data-invalid] > .persona-slab { --rim: var(--persona-main); }
 .persona-input[data-invalid] p {
   width: fit-content;
-  padding: 0.1em 0.7em 0.15em 0.5em;
+  padding: 0.2em 0.9em 0.25em 0.7em;
   background: var(--persona-main);
   color: var(--persona-on-main);
   font-weight: 800;
   clip-path: polygon(0 6%, 100% 0, 98% 100%, 1% 92%);
+  rotate: -1.5deg;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-input[data-invalid] p { animation: persona-input-no 0.3s steps(4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-input > label,
+  .persona-input > .persona-slab { transition: none; }
+}
+
+@keyframes persona-input-no { 25% { translate: -0.5rem 0; } 50% { translate: 0.4rem 0; } 75% { translate: -0.2rem 0; } }
