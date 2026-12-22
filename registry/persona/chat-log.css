@@ -15,7 +15,7 @@
 .persona-chat::before { background: linear-gradient(200deg, var(--persona-main) 35%, transparent), var(--persona-dots) 0 0 / 11px 11px; }
 .persona-chat::after { background: var(--persona-deep); clip-path: polygon(64% 0, 100% 0, 100% 30%, 30% 100%, 6% 100%); opacity: 0.55; }
 
-.persona-chat ol { display: grid; gap: 1.15rem; margin: 0; padding: 0; list-style: none; }
+.persona-chat ol { display: grid; align-content: space-evenly; min-height: 100%; gap: 1.15rem; margin: 0; padding: 0; list-style: none; }
 .persona-chat li { position: relative; display: flex; align-items: center; gap: 0.7rem; }
 
 /* The black ribbon that strings the faces together, down to the last message from someone else. */

@@ -7,14 +7,16 @@ const script = [
   { from: "Lamp", text: "Is it a big dog?" },
   { from: "Me", text: "Do NOT pet the dog.", mine: true },
   { from: "Clock", text: "His name is Biscuit." },
+  { from: "Rust", text: "There is a dog in my van." },
+  { from: "Me", text: "We're keeping him.", mine: true },
 ];
 
-const pictures = { Clock: <Mask name="owl" />, Lamp: <Mask name="moth" /> };
+const pictures = { Clock: <Mask name="owl" />, Lamp: <Mask name="moth" />, Rust: <Mask name="fox" /> };
 
 export default function ChatLogDemo() {
-  const [sent, setSent] = useState(2);
+  const [sent, setSent] = useState(4);
   useEffect(() => {
-    const timer = setTimeout(() => setSent(sent < script.length ? sent + 1 : 2), sent < script.length ? 1800 : 6000);
+    const timer = setTimeout(() => setSent(sent < script.length ? sent + 1 : 3), sent < script.length ? 1800 : 6000);
     return () => clearTimeout(timer);
   }, [sent]);
   const next = script[sent];

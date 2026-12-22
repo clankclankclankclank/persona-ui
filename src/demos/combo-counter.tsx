@@ -1,24 +1,32 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/persona/button";
 import { ComboCounter } from "@/components/persona/combo-counter";
 import { Mask } from "@/components/persona/masks";
 
 export default function ComboCounterDemo() {
-  const [hits, setHits] = useState(0);
-  const [damage, setDamage] = useState(0);
-  const hit = () => {
-    setHits(hits + 1);
-    setDamage(damage + 80 + ((hits * 37) % 60));
-  };
+  const [hits, setHits] = useState(7);
+  const [auto, setAuto] = useState(true);
+  const hit = () => setHits((now) => (now >= 34 ? 1 : now + 1));
+  // Swings by itself until you take over.
+  useEffect(() => {
+    if (!auto) return;
+    const timer = setInterval(hit, 850);
+    return () => clearInterval(timer);
+  }, [auto]);
   return (
-    <div className="row" style={{ alignItems: "center", justifyContent: "center", gap: "2rem" }}>
-      <button type="button" aria-label="Hit the guard" onClick={hit} style={{ width: "7rem", padding: 0, border: 0, background: "none", cursor: "pointer" }}>
-        <Mask name="hound" style={{ width: "100%" }} />
-      </button>
-      <div style={{ display: "grid", justifyItems: "end", gap: "1.5rem", minWidth: "12rem", minHeight: "16rem" }}>
-        <ComboCounter hits={hits} damage={damage} onDrop={() => (setHits(0), setDamage(0))} />
-        <Button onClick={hit}>Hit the guard</Button>
-      </div>
+    <div style={{ position: "relative", isolation: "isolate", display: "grid", alignContent: "space-between", justifyItems: "end", gap: "1rem", width: "100%", minHeight: "24rem", padding: "1.6rem 2rem", overflow: "hidden", background: "var(--persona-dots) 0 0 / 11px 11px, var(--persona-main)" }}>
+      <div style={{ position: "absolute", zIndex: -1, inset: 0, background: "#000", clipPath: "polygon(0 0, 46% 0, 78% 100%, 0 100%)" }} />
+      <Mask key={hits} name="hound" style={{ position: "absolute", zIndex: -1, bottom: "-4%", left: "2%", height: "88%", rotate: `${(hits % 3) * 5 - 9}deg` }} />
+      <ComboCounter hits={hits} damage={hits * 137} onDrop={() => setHits(0)} />
+      <Button
+        tone="paper"
+        onClick={() => {
+          setAuto(false);
+          hit();
+        }}
+      >
+        Hit the guard
+      </Button>
     </div>
   );
 }
