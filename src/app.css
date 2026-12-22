@@ -54,6 +54,11 @@ code { font: 500 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; text-trans
 .search-open:focus-visible { outline-color: var(--persona-paper); }
 .search-open kbd { padding: 0 0.4rem; background: var(--persona-ink); color: var(--persona-paper); font: inherit; font-size: 0.95rem; }
 
+.bar__star { display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.8rem 0.4rem; background: var(--persona-paper); color: var(--persona-ink); font: 400 1.1rem/1.3 var(--persona-display); text-transform: uppercase; text-decoration: none; }
+.bar__star:focus-visible { outline-color: var(--persona-paper); }
+.bar__star svg:last-child { color: var(--persona-main); transition: rotate 0.2s var(--persona-snap), scale 0.2s var(--persona-snap); }
+.bar__star:hover svg:last-child { rotate: 72deg; scale: 1.35; }
+
 .search { width: min(34rem, calc(100vw - 2rem)); margin-top: 12vh; padding: 1rem; border: 6px solid var(--persona-ink); outline: 5px solid var(--persona-paper); background: var(--persona-main); color: var(--persona-on-main); }
 .search::backdrop { background: rgb(0 0 0 / 0.75); }
 .search input { width: 100%; padding: 0.6rem 1rem; border: 0; border-radius: 0; background: var(--persona-paper); color: var(--persona-ink); font: 500 1.4rem/1.3 var(--persona-body); }
@@ -213,13 +218,18 @@ code { font: 500 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; text-trans
   .grid > * { grid-column: 1 / -1 !important; }
 }
 
-@media (max-width: 73rem) {
+@media (max-width: 87rem) {
   .bar { position: relative; flex-wrap: wrap; padding: 0.8rem 1.2rem 1.5rem; }
   .bar nav { order: 1; width: 100%; margin-left: -0.6rem; }
   .bar nav a { padding-inline: 0.6em; font-size: min(1.2rem, 4.7vw); }
   .bar__logo { margin-right: auto; }
   .search-open kbd { display: none; }
   .bar .persona-segments { order: 2; }
+}
+
+@media (max-width: 40rem) {
+  .bar { column-gap: 1rem; }
+  .bar__star { order: 2; }
 }
 
 @media (max-width: 62rem) {
@@ -230,7 +240,7 @@ code { font: 500 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace; text-trans
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cta, .index > li { transition: none; }
+  .cta, .index > li, .bar__star svg { transition: none; }
 }
 
 .broken { margin: 0; padding: 1rem 1.4rem; background: var(--persona-paper); color: var(--persona-ink); }
