@@ -9,7 +9,7 @@ export default function FlashlightDemo() {
   return (
     <Flashlight
       hidden={
-        <div style={{ position: "absolute", inset: "-2rem", display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "0.4rem", background: "var(--persona-dots) 0 0 / 11px 11px, var(--persona-main)", color: "var(--persona-ink)" }}>
+        <div style={{ position: "absolute", inset: "-2rem", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(8rem, 1fr))", gap: "0.4rem", background: "var(--persona-dots) 0 0 / 11px 11px, var(--persona-main)", color: "var(--persona-ink)" }}>
           {crowd.map((name, i) => (
             <Mask key={i} name={name} style={{ width: "100%", height: "auto", rotate: `${((i * 7) % 5) * 6 - 12}deg` }} />
           ))}

@@ -1,15 +1,15 @@
 @property --open { syntax: "<number>"; inherits: true; initial-value: 1; }
 
-.persona-torch { --r: calc(var(--beam) * var(--open) * 50cqi); --x: 30%; --y: 50%; container-type: inline-size; position: relative; isolation: isolate; width: 100%; overflow: hidden; background: var(--persona-ink); color: var(--persona-paper); touch-action: pan-y; transition: --open 0.28s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.persona-torch { --r: calc(max(var(--beam) * 50cqi, 5.5rem) * var(--open)); --x: 30%; --y: 50%; container-type: inline-size; position: relative; isolation: isolate; width: 100%; overflow: hidden; background: var(--persona-ink); color: var(--persona-paper); touch-action: pan-y; transition: --open 0.28s cubic-bezier(0.2, 1.6, 0.4, 1); }
 .persona-torch[data-wide] { --open: 1.7; }
 .persona-torch[data-live], .persona-torch[data-live] :not(a, button, input, textarea, select) { cursor: none; }
 
 /* The beam: solid in the middle, then breaking up into dots. The dots are the pattern where it meets a wider circle. */
-.persona-torch__hidden { --r: calc(var(--beam) * var(--open) * 50cqi); position: absolute; z-index: 1; inset: 0; overflow: hidden; background: var(--persona-main); color: var(--persona-on-main);
+.persona-torch__hidden { --r: calc(max(var(--beam) * 50cqi, 5.5rem) * var(--open)); position: absolute; z-index: 1; inset: 0; overflow: hidden; background: var(--persona-main); color: var(--persona-on-main);
   mask-image: radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) * 0.8), transparent calc(var(--r) * 0.81)), radial-gradient(circle, #000 34%, transparent 38%), radial-gradient(circle at var(--x) var(--y), #000 calc(var(--r) * 1.12), transparent calc(var(--r) * 1.13));
   mask-size: 100% 100%, 9px 9px, 100% 100%; mask-composite: add, intersect; }
 
-.persona-torch__ring { --r: calc(var(--beam) * var(--open) * 50cqi); position: absolute; z-index: 2; top: var(--y); left: var(--x); width: calc(var(--r) * 1.62); height: calc(var(--r) * 1.62); box-sizing: border-box; border: 0.35rem solid var(--persona-paper); border-radius: 50%; translate: -50% -50%; pointer-events: none; }
+.persona-torch__ring { --r: calc(max(var(--beam) * 50cqi, 5.5rem) * var(--open)); position: absolute; z-index: 2; top: var(--y); left: var(--x); width: calc(var(--r) * 1.62); height: calc(var(--r) * 1.62); box-sizing: border-box; border: 0.35rem solid var(--persona-paper); border-radius: 50%; translate: -50% -50%; pointer-events: none; }
 .persona-torch__ring::after { content: ""; position: absolute; top: 9%; left: 9%; width: 24%; height: 12%; background: var(--persona-paper); rotate: -42deg; clip-path: polygon(0 60%, 30% 10%, 100% 0, 96% 40%, 34% 52%, 8% 100%); }
 
 @media (prefers-reduced-motion: no-preference) {

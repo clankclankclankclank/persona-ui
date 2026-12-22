@@ -2,7 +2,7 @@
 .persona-city__sky { position: absolute; z-index: -1; inset: 0; background: linear-gradient(var(--persona-deep), transparent 75%), var(--persona-dots) 0 0 / 11px 11px, var(--persona-main); }
 .persona-city__sky > * { position: absolute; }
 
-.persona-city__moon { top: 9%; right: 13%; width: 13rem; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(120deg, var(--persona-paper) 45%, transparent 120%), radial-gradient(circle, rgb(0 0 0 / 0.5) 30%, transparent 34%) 0 0 / 9px 9px, var(--persona-paper); box-shadow: 0 0 0 0.9rem rgb(from var(--persona-paper) r g b / 0.18), 0 0 0 2.4rem rgb(from var(--persona-paper) r g b / 0.09); translate: calc(var(--x, 0) * -0.4rem) calc(var(--y, 0) * -0.3rem); transition: translate 0.4s ease-out; }
+.persona-city__moon { top: 9%; right: 13%; width: min(13rem, 36cqi); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(120deg, var(--persona-paper) 45%, transparent 120%), radial-gradient(circle, rgb(0 0 0 / 0.5) 30%, transparent 34%) 0 0 / 9px 9px, var(--persona-paper); box-shadow: 0 0 0 0.9rem rgb(from var(--persona-paper) r g b / 0.18), 0 0 0 2.4rem rgb(from var(--persona-paper) r g b / 0.09); translate: calc(var(--x, 0) * -0.4rem) calc(var(--y, 0) * -0.3rem); transition: translate 0.4s ease-out; }
 
 .persona-city__beam { bottom: 8%; left: 22%; width: 17rem; height: 150%; background: linear-gradient(transparent 10%, rgb(from var(--persona-paper) r g b / 0.32)); clip-path: polygon(0 0, 100% 0, 53% 100%, 47% 100%); transform-origin: 50% 100%; rotate: -16deg; }
 .persona-city__beam + .persona-city__beam { left: 56%; width: 12rem; rotate: 21deg; }
