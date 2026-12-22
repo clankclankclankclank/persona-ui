@@ -8,6 +8,7 @@ import { Boundary } from "./boundary";
 import { CopyBlock } from "./copy-block";
 import { Preview } from "./previews";
 import { readApi } from "./props";
+import { go } from "./route";
 
 export function Sidebar({ current }: { current?: string }) {
   const active = useRef<HTMLAnchorElement>(null);
@@ -19,7 +20,7 @@ export function Sidebar({ current }: { current?: string }) {
       <ul>
         {catalog.map((entry) => (
           <li key={entry.id}>
-            <a href={`#/components/${entry.id}`} ref={entry.id === current ? active : undefined} aria-current={entry.id === current ? "page" : undefined}>
+            <a href={`/components/${entry.id}`} ref={entry.id === current ? active : undefined} aria-current={entry.id === current ? "page" : undefined}>
               <small>{entry.number}</small> {entry.title}
             </a>
           </li>
@@ -57,7 +58,7 @@ function OnThisPage({ sections }: { sections: [id: string, title: string][] }) {
       <ul>
         {sections.map(([id, title]) => (
           <li key={id}>
-            <a href={`#${location.hash.slice(1).split("#")[0]}`} aria-current={id === here || undefined} onClick={(event) => (event.preventDefault(), document.getElementById(id)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }))}>
+            <a href={`#${id}`} aria-current={id === here || undefined} onClick={(event) => (event.preventDefault(), document.getElementById(id)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }))}>
               {title}
             </a>
           </li>
@@ -115,7 +116,7 @@ export function IndexPage() {
               {entries.map((entry) => (
                 <li key={entry.id}>
                   <Preview entry={entry} />
-                  <a href={`#/components/${entry.id}`}>{entry.title}</a>
+                  <a href={`/components/${entry.id}`}>{entry.title}</a>
                   <span>{entry.about}</span>
                 </li>
               ))}
@@ -168,7 +169,7 @@ export function ComponentPage({ entry }: { entry: Entry }) {
           page={Number(entry.number)}
           count={catalog.length}
           onPageChange={(page) => {
-            location.hash = `/components/${catalog[page - 1].id}`;
+            go(`/components/${catalog[page - 1].id}`);
           }}
         />
       </div>
@@ -201,14 +202,14 @@ export function ComponentPage({ entry }: { entry: Entry }) {
               {pages.map((page, i) => (
                 <span key={page.id}>
                   {i > 0 && ", "}
-                  <a href={`#/components/${page.id}`}>{page.title}</a>
+                  <a href={`/components/${page.id}`}>{page.title}</a>
                 </span>
               ))}
               .
             </li>
           )}
           <li>
-            Copy these files into <code>components/persona</code>, along with the shared files from the <a href="#/docs">docs</a>.
+            Copy these files into <code>components/persona</code>, along with the shared files from the <a href="/docs">docs</a>.
             <Accordion items={entry.files.map((file) => ({ title: <code>{file.name}</code>, content: <CopyBlock label={file.name} text={file.source} code={!file.name.endsWith(".css")} /> }))} />
           </li>
         </ol>

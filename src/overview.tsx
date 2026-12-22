@@ -37,6 +37,7 @@ import TurntableDemo from "./demos/turntable";
 import VerdictDemo from "./demos/verdict";
 import { Boundary } from "./boundary";
 import { catalog } from "./catalog";
+import { go } from "./route";
 
 const plans = [
   { value: "low", label: "Lie low" },
@@ -52,7 +53,7 @@ function Cell({ id, span, children }: { id: string; span: number; children: Reac
   return (
     <figure className="cell" style={{ gridColumn: `span ${span}` }}>
       <figcaption>
-        <a href={`#/components/${id}`}>{entry.title}</a>
+        <a href={`/components/${id}`}>{entry.title}</a>
       </figcaption>
       <div className="cell__body">
         <Boundary>{children}</Boundary>
@@ -80,10 +81,10 @@ export function Overview() {
           announcements. Copy them in and make them yours.
         </p>
         <div className="row">
-          <a className="cta" href="#/components">
+          <a className="cta" href="/components">
             Browse components
           </a>
-          <a className="cta cta--paper" href="#/docs">
+          <a className="cta cta--paper" href="/docs">
             Install
           </a>
           <button
@@ -209,7 +210,7 @@ export function Overview() {
       </div>
 
       <div className="outro">
-        <Button onClick={() => (location.hash = "/components")}>
+        <Button onClick={() => go("/components")}>
           See all {catalog.length}
         </Button>
       </div>

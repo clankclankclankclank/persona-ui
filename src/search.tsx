@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { catalog } from "./catalog";
+import { go } from "./route";
 
 export function Search() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -17,8 +18,8 @@ export function Search() {
     return () => removeEventListener("keydown", onKey);
   }, []);
 
-  function go(id: string) {
-    location.hash = `/components/${id}`;
+  function open(id: string) {
+    go(`/components/${id}`);
     dialog.current?.close();
   }
 
@@ -39,7 +40,7 @@ export function Search() {
         <form
           onSubmit={(event) => {
             event.preventDefault();
-            if (hits[0]) go(hits[0].id);
+            if (hits[0]) open(hits[0].id);
           }}
         >
           <input type="search" aria-label="Search components" placeholder="Search components" value={query} onChange={(event) => setQuery(event.target.value)} />
@@ -47,7 +48,7 @@ export function Search() {
         <ul>
           {hits.map((entry) => (
             <li key={entry.id}>
-              <button type="button" onClick={() => go(entry.id)}>
+              <button type="button" onClick={() => open(entry.id)}>
                 {entry.title} <small>{entry.group}</small>
               </button>
             </li>

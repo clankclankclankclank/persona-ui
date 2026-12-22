@@ -27,7 +27,7 @@ export function BlocksPage() {
             {block.uses.map((entry, i) => (
               <span key={entry.id}>
                 {i > 0 && (i === block.uses.length - 1 ? " and " : ", ")}
-                <a href={`#/components/${entry.id}`}>{entry.title}</a>
+                <a href={`/components/${entry.id}`}>{entry.title}</a>
               </span>
             ))}
             .

@@ -1,6 +1,6 @@
 import {PersonaProvider} from "@/components/persona/sound";
 import "./app.css";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Glyph } from "@/components/persona/glyphs";
 import { RansomText } from "@/components/persona/ransom-text";
 import { SegmentedControl } from "@/components/persona/segmented-control";
@@ -12,54 +12,62 @@ import { catalog } from "./catalog";
 import { ComponentPage, IndexPage } from "./components-pages";
 import { DocsPage } from "./docs-page";
 import { Overview } from "./overview";
+import { followLinks, pages } from "./route";
 import { Search } from "./search";
 
 const themes = ["red", "blue", "yellow"];
-const readRoute = () => location.hash.replace(/^#\/?/, "").split("/");
 
 function readTheme() {
+  if (import.meta.env.SSR) return "red";
   const saved = localStorage.getItem("persona-theme") ?? "";
   return themes.includes(saved) ? saved : "red";
 }
 
-export function App() {
-  const [[section, id], setRoute] = useState(readRoute);
+export function App({ path: start }: { path: string }) {
+  const [path, setPath] = useState(start);
+  const [, section, id] = path.split("/");
   const [sound,toggleSound]=useState(false);
   const [theme, setTheme] = useState(readTheme);
   const entry = section === "components" ? catalog.find((item) => item.id === id) : undefined;
 
   useEffect(() => {
-    const onHash = () => {
-      setRoute(readRoute());
-      scrollTo(0, 0);
+    const onMove = () => {
+      setPath(location.pathname);
+      if (!location.hash) scrollTo(0, 0);
     };
-    addEventListener("hashchange", onHash);
-    return () => removeEventListener("hashchange", onHash);
+    addEventListener("popstate", onMove);
+    document.addEventListener("click", followLinks);
+    return () => {
+      removeEventListener("popstate", onMove);
+      document.removeEventListener("click", followLinks);
+    };
   }, []);
 
   useEffect(() => {
-    document.title = entry ? `${entry.title} · Persona UI` : "Persona UI: loud React components for shadcn";
-  }, [entry]);
+    document.title = (pages.find((page) => page.path === path.replace(/(.)\/$/, "$1")) ?? pages[0]).title;
+  }, [path]);
 
-  document.documentElement.dataset.personaTheme = theme;
+  useLayoutEffect(() => {
+    document.documentElement.dataset.personaTheme = theme;
+  }, [theme]);
 
   return (
     <PersonaProvider sound={sound}>
       <header className="bar">
-        <a href="#/" className="bar__logo">
+        <a href="/" className="bar__logo">
           <RansomText seed={23}>Persona UI</RansomText>
         </a>
         <nav aria-label="Site">
-          <a href="#/" aria-current={!section ? "page" : undefined}>
+          <a href="/" aria-current={!section ? "page" : undefined}>
             Overview
           </a>
-          <a href="#/components" aria-current={section === "components" ? "page" : undefined}>
+          <a href="/components" aria-current={section === "components" ? "page" : undefined}>
             Components
           </a>
-          <a href="#/blocks" aria-current={section === "blocks" ? "page" : undefined}>
+          <a href="/blocks" aria-current={section === "blocks" ? "page" : undefined}>
             Blocks
           </a>
-          <a href="#/docs" aria-current={section === "docs" ? "page" : undefined}>
+          <a href="/docs" aria-current={section === "docs" ? "page" : undefined}>
             Docs
           </a>
         </nav>
