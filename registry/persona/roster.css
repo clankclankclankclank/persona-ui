@@ -93,9 +93,13 @@
 .persona-roster > button:last-child .persona-roster__info { right: 6cqi; }
 .persona-roster__bar span { overflow: hidden; }
 
+/* The lean cuts the bottom corner off a narrow slice, so numbers wait until it's picked. */
+.persona-roster > button:not([aria-selected="true"]) .persona-roster__bar { grid-template-columns: 2cqi 1fr; }
+.persona-roster > button:not([aria-selected="true"]) .persona-roster__bar span { display: none; }
+.persona-roster > button:not([aria-selected="true"], :last-child) .persona-roster__info { padding-right: 4.6cqi; }
+
 @container (max-width: 40rem) {
   .persona-roster > button:not([aria-selected="true"]) .persona-roster__bar { grid-template-columns: 2.6cqi 1fr; }
-  .persona-roster > button:not([aria-selected="true"]) .persona-roster__bar span { display: none; }
   [aria-selected="true"] .persona-roster__name em { display: none; }
   [aria-selected="true"] .persona-roster__info { padding-right: 4cqi; }
 }
