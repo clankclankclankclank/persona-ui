@@ -1,4 +1,4 @@
-.persona-alert { display: flex; align-items: center; gap: 1.1rem; width: 100%; padding: 0.9rem 1.4rem 1rem 0.8rem; }
+.persona-alert { display: flex; align-items: center; gap: 1.1rem; width: 100%; padding: 0.9rem 1.4rem 1rem 1rem; }
 .persona-alert[data-tone="paper"] { --rim: var(--persona-ink); }
 .persona-alert strong { display: block; font: 400 1.4rem/1.2 var(--persona-display); }
 
@@ -6,10 +6,23 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 4rem;
-  height: 4rem;
-  background: var(--persona-ink);
-  color: var(--persona-paper);
-  font: 400 1.9rem/1 var(--persona-display);
+  width: 5rem;
+  height: 5rem;
+  margin: -1.3rem 0 -1.3rem -1.7rem;
+  background: var(--persona-main);
+  color: var(--persona-on-main);
+  font: 400 2.5rem/1 var(--persona-display);
   clip-path: polygon(50% 0, 60% 22%, 84% 8%, 78% 33%, 100% 42%, 80% 58%, 94% 82%, 68% 78%, 58% 100%, 42% 80%, 18% 94%, 24% 68%, 0 58%, 21% 42%, 8% 16%, 34% 24%);
 }
+
+/* Hazard stripes run in from the right when it's serious. */
+.persona-alert[data-tone="main"] .persona-alert__mark { background: var(--persona-paper); color: var(--persona-main-text); }
+.persona-alert[data-tone="main"] { padding-right: 3.6rem; }
+.persona-alert[data-tone="main"]::after { background: linear-gradient(112deg, var(--fill) calc(100% - 4.6rem), transparent calc(100% - 4.5rem)), repeating-linear-gradient(112deg, var(--persona-ink) 0 0.7rem, var(--fill) 0.7rem 1.4rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-alert { animation: persona-alert-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1); }
+  .persona-alert[data-tone="main"] .persona-alert__mark { animation: persona-alert-shake 0.7s steps(1) infinite; }
+}
+@keyframes persona-alert-in { from { transform: translateX(-2rem) rotate(-3deg) scale(0.94); } }
+@keyframes persona-alert-shake { 33% { rotate: 14deg; scale: 1.1; } 66% { rotate: -9deg; } }
