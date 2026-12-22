@@ -28,7 +28,7 @@ export function ToggleGroup({ options, value, onValueChange, className, "aria-la
             aria-pressed={on}
             onClick={() => onValueChange(on ? value.filter((v) => v !== option.value) : [...value, option.value])}
           >
-            {option.label}
+            <span>{option.label}</span>
           </button>
         );
       })}

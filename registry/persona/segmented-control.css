@@ -1,43 +1,75 @@
 .persona-segments,
 .persona-toggles {
+  --chip: var(--persona-control, var(--persona-ink));
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.35rem 0;
+  gap: 0.5rem 0;
   font: 400 1.05rem/1.2 var(--persona-display);
 }
 
-.persona-segments label { position: relative; cursor: pointer; }
-
-.persona-segments span,
+.persona-segments label,
 .persona-toggles button {
-  display: block;
+  position: relative;
+  isolation: isolate;
   margin-inline: -0.2rem;
-  padding: 0.5em 1.3em 0.55em;
+  padding: 0;
   border: 0;
-  background: var(--persona-ink);
+  background: none;
   color: var(--persona-paper);
   font: inherit;
-  letter-spacing: 0.02em;
   cursor: pointer;
+}
+
+.persona-segments span,
+.persona-toggles span {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.5em 1.3em 0.55em;
+  background: var(--chip);
+  letter-spacing: 0.02em;
   clip-path: polygon(0.7em 0, 100% 0, calc(100% - 0.7em) 100%, 0 100%);
-  transition: transform 0.14s var(--persona-snap);
+  transition: transform 0.16s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+/* The coloured sheet that slaps down behind a pick. */
+.persona-segments label::before,
+.persona-toggles button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.3em -0.5em -0.45em -0.35em;
+  background: var(--persona-main);
+  clip-path: polygon(0.5em 22%, 100% 0, calc(100% - 0.4em) 88%, 0 100%);
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale 0.16s var(--persona-snap);
 }
 
 .persona-segments label:hover span,
-.persona-toggles button:hover { transform: translateY(-2px); }
+.persona-toggles button:hover span { transform: translateY(-3px) rotate(-1.5deg); }
 
+.persona-segments label:has(:checked),
+.persona-toggles button[aria-pressed="true"] { z-index: 1; color: var(--persona-ink); }
+.persona-segments label:has(:checked)::before,
+.persona-toggles button[aria-pressed="true"]::before { scale: 1; }
 .persona-segments input:checked + span,
-.persona-toggles button[aria-pressed="true"] {
-  background: var(--persona-paper);
-  color: var(--persona-ink);
+.persona-toggles button[aria-pressed="true"] span {
+  background: linear-gradient(105deg, var(--persona-paper) 45%, transparent 135%), radial-gradient(circle, rgb(0 0 0 / 0.35) 30%, transparent 34%) 0 0 / 6px 6px, var(--persona-paper);
   transform: rotate(-3deg) scale(1.1);
 }
 
+/* Toggles carry a mark, so "any of these" never looks like "one of these". */
+.persona-toggles span::before { content: ""; width: 0.75em; height: 0.75em; background: currentColor; opacity: 0.45; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); transition: rotate 0.24s cubic-bezier(0.2, 1.6, 0.4, 1), scale 0.24s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.persona-toggles button[aria-pressed="true"] span::before { background: var(--persona-main-text); opacity: 1; clip-path: polygon(50% 0, 62% 35%, 100% 37%, 70% 59%, 81% 96%, 50% 74%, 19% 96%, 30% 59%, 0 37%, 38% 35%); rotate: 360deg; scale: 1.45; }
+
 .persona-segments label:has(:focus-visible),
-.persona-toggles button:focus-visible { text-decoration: underline 3px; text-underline-offset: 0.25em; }
-.persona-segments label:has(:focus-visible) { outline: 3px solid var(--persona-paper); outline-offset: 4px; }
+.persona-toggles button:focus-visible { outline: 3px solid var(--persona-paper); outline-offset: 5px; text-decoration: underline 3px; text-underline-offset: 0.25em; }
 
 @media (prefers-reduced-motion: reduce) {
   .persona-segments span,
-  .persona-toggles button { transition: none; }
+  .persona-toggles span,
+  .persona-segments label::before,
+  .persona-toggles button::before,
+  .persona-toggles span::before { transition: none; }
 }
