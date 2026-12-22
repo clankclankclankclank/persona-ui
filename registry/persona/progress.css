@@ -1,6 +1,6 @@
 .persona-progress { --edge: calc(var(--at) * 100%); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.1rem 1rem; width: 100%; }
-.persona-progress > .persona-label { font: 400 1.25rem/1.3 var(--persona-display); }
-.persona-progress strong { font: italic 400 2.5rem/0.95 var(--persona-display); rotate: -4deg; }
+.persona-progress > .persona-label { font: 400 1.25rem/1.3 var(--persona-display); text-transform: uppercase; }
+.persona-progress strong { font: italic 400 2.5rem/0.95 var(--persona-display); text-transform: uppercase; rotate: -4deg; }
 .persona-progress strong small { font-size: 0.55em; }
 
 .persona-progress > div { position: relative; grid-column: 1 / -1; height: 2.1rem; }

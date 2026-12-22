@@ -1,4 +1,4 @@
-.persona-radio .persona-label { font: 400 1.25rem/1.3 var(--persona-display); }
+.persona-radio .persona-label { font: 400 1.25rem/1.3 var(--persona-display); text-transform: uppercase; }
 
 .persona-radio label {
   position: relative;
@@ -9,6 +9,7 @@
   width: fit-content;
   padding: 0.32rem 1.5rem 0.38rem 0.5rem;
   font: 400 1.35rem/1.3 var(--persona-display);
+  text-transform: uppercase;
   cursor: pointer;
   transition: translate 0.16s var(--persona-snap);
 }

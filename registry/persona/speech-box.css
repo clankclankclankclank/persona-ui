@@ -5,6 +5,7 @@
   padding: 2.4rem 2.6rem 2.6rem;
   color: var(--persona-paper);
   font: 500 1.4rem/1.35 var(--persona-body);
+  text-transform: none;
 }
 
 .persona-speech::before,
@@ -32,6 +33,7 @@
   background: var(--persona-main);
   color: var(--persona-on-main);
   font: 400 1.5rem/1.25 var(--persona-display);
+  text-transform: uppercase;
   clip-path: polygon(0 10%, 97% 0, 100% 78%, 3% 100%);
   transform: rotate(-5deg);
 }

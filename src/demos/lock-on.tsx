@@ -19,7 +19,7 @@ export default function LockOnDemo() {
           </button>
         ))}
       </div>
-      <p role="status" style={{ position: "absolute", bottom: "1rem", left: "1.4rem", margin: 0, padding: "0.1em 1em 0.2em 0.6em", background: "var(--persona-ink)", color: "var(--persona-paper)", font: "400 1.5rem var(--persona-display)", rotate: "-2deg" }}>
+      <p role="status" style={{ position: "absolute", bottom: "1rem", left: "1.4rem", margin: 0, padding: "0.1em 1em 0.2em 0.6em", background: "var(--persona-ink)", color: "var(--persona-paper)", font: "400 1.5rem var(--persona-display)", textTransform: "uppercase", rotate: "-2deg" }}>
         {picked ? `${picked} it is` : "Who goes first?"}
       </p>
     </LockOn>

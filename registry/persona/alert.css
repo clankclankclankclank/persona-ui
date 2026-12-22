@@ -1,6 +1,6 @@
 .persona-alert { display: flex; align-items: center; gap: 1.1rem; width: 100%; padding: 0.9rem 1.4rem 1rem 1rem; }
 .persona-alert[data-tone="paper"] { --rim: var(--persona-ink); }
-.persona-alert strong { display: block; font: 400 1.4rem/1.2 var(--persona-display); }
+.persona-alert strong { display: block; font: 400 1.4rem/1.2 var(--persona-display); text-transform: uppercase; }
 
 .persona-alert__mark {
   display: grid;
@@ -12,6 +12,7 @@
   background: var(--persona-main);
   color: var(--persona-on-main);
   font: 400 2.5rem/1 var(--persona-display);
+  text-transform: uppercase;
   clip-path: polygon(50% 0, 60% 22%, 84% 8%, 78% 33%, 100% 42%, 80% 58%, 94% 82%, 68% 78%, 58% 100%, 42% 80%, 18% 94%, 24% 68%, 0 58%, 21% 42%, 8% 16%, 34% 24%);
 }
 

@@ -10,7 +10,7 @@ export default function SafeDialDemo() {
   return (
     <div style={{ display: "grid", gap: "2.4rem", padding: "3.2rem 2.4rem 1.8rem" }}>
       <SafeDial key={round} aria-label="Safe dial" code={code}>
-        <div style={{ display: "grid", justifyItems: "center", gap: "1rem", font: "400 1.7rem var(--persona-display)" }}>
+        <div style={{ display: "grid", justifyItems: "center", gap: "1rem", font: "400 1.7rem var(--persona-display)", textTransform: "uppercase" }}>
           <Glyph name="coin" style={{ width: "5.5rem", height: "5.5rem" }} />
           Nine thousand, in coins
           <Button onClick={() => setRound(round + 1)}>Lock it again</Button>

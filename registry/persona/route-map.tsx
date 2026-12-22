@@ -211,8 +211,8 @@ export function RouteMap({ stations, lines, value, onValueChange, pace = 380, cl
   );
 }
 
-/** Anton is narrow except for M and W. Close enough to size a label without measuring it. */
-const labelWidth = (text: string) => 26 + [...text].reduce((sum, letter) => sum + (/[mw]/i.test(letter) ? 13.5 : /[il' .-]/.test(letter) ? 5 : 9.2), 0);
+/** Anton capitals are all about as wide, except M and W. Close enough to size a label without measuring it. */
+const labelWidth = (text: string) => 26 + [...text].reduce((sum, letter) => sum + (/[mw]/i.test(letter) ? 14.4 : /[i' .1]/i.test(letter) ? 5.2 : 9.7), 0);
 
 /** Filler blocks behind the map. Sine-hashed so every render builds the same city. */
 const city = (() => {

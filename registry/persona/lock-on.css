@@ -15,7 +15,7 @@
 
 .persona-lock__dot { position: absolute; top: 50%; left: 50%; width: 0.95rem; height: 0.95rem; background: var(--persona-main); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); translate: -50% -50%; }
 .persona-lock[data-locked] .persona-lock__dot { opacity: 0; }
-.persona-lock__tag { position: absolute; bottom: calc(100% - 0.5rem); left: 1.2rem; padding: 0.1em 0.9em 0.2em 0.6em; background: var(--persona-main); color: var(--persona-on-main); font: 400 1.25rem/1.25 var(--persona-display); white-space: nowrap; clip-path: polygon(0 12%, 100% 0, 94% 100%, 3% 92%); rotate: -4deg; }
+.persona-lock__tag { position: absolute; bottom: calc(100% - 0.5rem); left: 1.2rem; padding: 0.1em 0.9em 0.2em 0.6em; background: var(--persona-main); color: var(--persona-on-main); font: 400 1.25rem/1.25 var(--persona-display); text-transform: uppercase; white-space: nowrap; clip-path: polygon(0 12%, 100% 0, 94% 100%, 3% 92%); rotate: -4deg; }
 
 @media (prefers-reduced-motion: no-preference) {
   .persona-lock__tag { animation: persona-lock-tag 0.2s cubic-bezier(0.2, 1.5, 0.4, 1) 0.1s backwards; }

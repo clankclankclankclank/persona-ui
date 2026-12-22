@@ -24,7 +24,7 @@
 .persona-verdict__question { position: absolute; top: 4cqi; left: 50%; width: max-content; max-width: 70cqi; margin: 0; padding: 0.3em 1.2em 0.4em; background: var(--persona-paper); color: var(--persona-ink); font: 400 3.4cqi/1.15 var(--persona-display); text-align: center; text-transform: uppercase; clip-path: polygon(2% 0, 100% 8%, 98% 100%, 0 92%); translate: -50% 0; rotate: -2deg; }
 
 .persona-verdict__numbers { position: absolute; inset: 0; }
-.persona-verdict__numbers > span { position: absolute; bottom: 9cqi; display: grid; gap: 0.5cqi; font-family: var(--persona-display); line-height: 0.9; }
+.persona-verdict__numbers > span { position: absolute; bottom: 9cqi; display: grid; gap: 0.5cqi; font-family: var(--persona-display); text-transform: uppercase; line-height: 0.9; }
 .persona-verdict__numbers [data-side="yes"] { left: 4cqi; justify-items: start; color: var(--persona-on-main); }
 .persona-verdict__numbers [data-side="no"] { right: 4cqi; justify-items: end; }
 .persona-verdict__numbers b { padding: 0.1em 0.6em 0.15em; background: var(--persona-ink); color: var(--persona-paper); font-size: 2.6cqi; font-weight: 400; text-transform: uppercase; }
@@ -32,7 +32,7 @@
 .persona-verdict__numbers strong { display: flex; align-items: flex-start; font-size: 16cqi; font-weight: 400; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; transform: skewX(-8deg); }
 .persona-verdict__numbers small { margin: 1cqi 0 0 0.6cqi; font-size: 0.4em; }
 
-.persona-verdict__votes { position: absolute; top: 12.5cqi; left: 50%; padding: 0.15em 0.8em 0.2em; background: var(--persona-ink); font: 700 max(0.85rem, 1.8cqi)/1.2 var(--persona-body); translate: -50% 0; }
+.persona-verdict__votes { position: absolute; top: 12.5cqi; left: 50%; padding: 0.15em 0.8em 0.2em; background: var(--persona-ink); font: 700 max(0.85rem, 1.8cqi)/1.2 var(--persona-body); text-transform: none; translate: -50% 0; }
 
 /* A news ticker along the bottom: the list is drawn twice so the loop has no seam. */
 .persona-verdict__crowd {
@@ -48,7 +48,7 @@
   list-style: none;
 }
 
-.persona-verdict__crowd li { flex: none; padding: 0.35em 0.9em 0.45em; background: var(--persona-paper); color: var(--persona-ink); font: 700 max(0.8rem, 1.7cqi)/1.2 var(--persona-body); white-space: nowrap; clip-path: polygon(0 0, 100% 6%, 98% 100%, 2% 94%); }
+.persona-verdict__crowd li { flex: none; padding: 0.35em 0.9em 0.45em; background: var(--persona-paper); color: var(--persona-ink); font: 700 max(0.8rem, 1.7cqi)/1.2 var(--persona-body); text-transform: none; white-space: nowrap; clip-path: polygon(0 0, 100% 6%, 98% 100%, 2% 94%); }
 .persona-verdict__crowd li:nth-child(even) { background: var(--persona-ink); color: var(--persona-paper); box-shadow: inset 0 0 0 0.2cqi var(--persona-paper); }
 
 @media (prefers-reduced-motion: no-preference) {

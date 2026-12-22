@@ -7,6 +7,7 @@
   background: var(--persona-main);
   color: var(--persona-paper);
   font: 700 1.2rem/1.3 var(--persona-body);
+  text-transform: none;
 }
 
 /* Halftone rising from the bottom, and one dark slash across it. */
@@ -44,6 +45,7 @@
   overflow: hidden;
   background: linear-gradient(var(--persona-ink), var(--persona-ink)) center / calc(100% - 11px) calc(100% - 11px) no-repeat, var(--persona-paper);
   font: 400 2.3rem/1 var(--persona-display);
+  text-transform: uppercase;
   clip-path: polygon(6% 10%, 100% 0, 92% 92%, 0 100%);
   rotate: -5deg;
 }

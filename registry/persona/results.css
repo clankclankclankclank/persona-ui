@@ -11,6 +11,7 @@
   background: var(--persona-ink);
   color: var(--persona-paper);
   font-family: var(--persona-display);
+  text-transform: uppercase;
 }
 
 /* A star that doesn't fit the screen, torn off by a white slash. */
@@ -28,7 +29,7 @@
 .persona-results dl > div::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(100deg, var(--persona-paper) 55%, transparent 130%), radial-gradient(circle, rgb(0 0 0 / 0.3) 30%, transparent 34%) 0 0 / 8px 8px, var(--persona-paper); clip-path: polygon(0 6%, 100% 0, calc(100% - 1.1rem) 52%, calc(100% - 0.3rem) 100%, 0 94%); }
 .persona-results dl > div::before { z-index: -2; inset: 0.35rem -0.6rem -0.5rem 0; background: var(--persona-ink); }
 .persona-results dt { font-size: clamp(1.1rem, 2.6cqi, 1.7rem); line-height: 1.2; }
-.persona-results dd { margin: 0; font: italic 400 clamp(2.1rem, 6.6cqi, 4.4rem)/1 var(--persona-display); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.persona-results dd { margin: 0; font: italic 400 clamp(2.1rem, 6.6cqi, 4.4rem)/1 var(--persona-display); text-transform: uppercase; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 
 .persona-results__crew { display: grid; align-content: center; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
 .persona-results__crew li { position: relative; isolation: isolate; display: grid; grid-template: auto auto / 4.6rem 1fr auto; align-items: center; gap: 0 0.7rem; padding: 0.3rem 1.4rem 0.45rem 0.4rem; }

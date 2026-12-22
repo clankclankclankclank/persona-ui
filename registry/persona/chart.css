@@ -10,6 +10,7 @@
   background: var(--persona-ink);
   color: var(--persona-paper);
   font: 700 1rem/1.2 var(--persona-body);
+  text-transform: none;
 }
 
 /* One slash of colour behind everything, so the field is never empty. */

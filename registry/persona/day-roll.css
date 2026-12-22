@@ -50,6 +50,7 @@
   background: none;
   color: var(--persona-paper);
   font-family: var(--persona-display);
+  text-transform: uppercase;
   line-height: 1;
   cursor: pointer;
   transform: translate(-50%, -50%) rotate(-7deg) translateX(var(--step)) rotate(3deg);
@@ -92,13 +93,13 @@
 .persona-days__slash { position: absolute; z-index: 3; top: 50%; left: 50%; width: 130cqi; height: 1.6cqi; background: var(--persona-paper); clip-path: polygon(0 50%, 60% 0, 100% 50%, 60% 100%); transform: translate(-50%, -50%) rotate(-7deg) scaleX(0); pointer-events: none; }
 
 .persona-days__phase { position: absolute; z-index: 3; right: 0; bottom: 4cqi; display: grid; justify-items: end; margin: 0; }
-.persona-days__phase b { padding: 0.1em 1.2em 0.16em 0.9em; background: var(--persona-paper); color: var(--persona-ink); font: 400 3.6cqi/1.25 var(--persona-display); clip-path: polygon(4% 0, 100% 0, 100% 100%, 0 100%); }
-.persona-days__phase span { padding: 0.25em 1.9em 0.3em 1.2em; background: var(--persona-ink); font: 500 max(0.9rem, 1.9cqi)/1.25 var(--persona-body); clip-path: polygon(0 0, 100% 0, 100% 100%, 3% 100%); }
+.persona-days__phase b { padding: 0.1em 1.2em 0.16em 0.9em; background: var(--persona-paper); color: var(--persona-ink); font: 400 3.6cqi/1.25 var(--persona-display); text-transform: uppercase; clip-path: polygon(4% 0, 100% 0, 100% 100%, 0 100%); }
+.persona-days__phase span { padding: 0.25em 1.9em 0.3em 1.2em; background: var(--persona-ink); font: 500 max(0.9rem, 1.9cqi)/1.25 var(--persona-body); text-transform: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 3% 100%); }
 
 .persona-days__left { position: absolute; z-index: 3; bottom: 2.6cqi; left: 3cqi; display: flex; align-items: center; gap: 1.4cqi; margin: 0; rotate: -4deg; }
-.persona-days__left strong { min-width: 1.35em; padding: 0.02em 0.2em 0.08em; background: var(--persona-paper); color: var(--persona-main-text); font: 400 10cqi/1 var(--persona-display); text-align: center; clip-path: polygon(0 6%, 96% 0, 100% 94%, 5% 100%); }
-.persona-days__left span { font: 700 max(0.85rem, 1.7cqi)/1.2 var(--persona-body); }
-.persona-days__left b { display: block; font: 400 3.4cqi/1.15 var(--persona-display); }
+.persona-days__left strong { min-width: 1.35em; padding: 0.02em 0.2em 0.08em; background: var(--persona-paper); color: var(--persona-main-text); font: 400 10cqi/1 var(--persona-display); text-transform: uppercase; text-align: center; clip-path: polygon(0 6%, 96% 0, 100% 94%, 5% 100%); }
+.persona-days__left span { font: 700 max(0.85rem, 1.7cqi)/1.2 var(--persona-body); text-transform: none; }
+.persona-days__left b { display: block; font: 400 3.4cqi/1.15 var(--persona-display); text-transform: uppercase; }
 
 @media (prefers-reduced-motion: no-preference) {
   .persona-days__slash { animation: persona-days-slash 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }

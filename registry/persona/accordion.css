@@ -9,6 +9,7 @@
   padding: 0.5rem 2.4rem 0.6rem 0.5rem;
   color: var(--persona-paper);
   font: 400 1.4rem/1.25 var(--persona-display);
+  text-transform: uppercase;
   list-style: none;
   cursor: pointer;
   transition: translate 0.18s cubic-bezier(0.2, 1.5, 0.4, 1), rotate 0.18s cubic-bezier(0.2, 1.5, 0.4, 1);
@@ -55,6 +56,7 @@
   background: linear-gradient(118deg, var(--persona-paper) 62%, transparent 130%), radial-gradient(circle, rgb(0 0 0 / 0.3) 30%, transparent 34%) 0 0 / 8px 8px, var(--persona-paper);
   color: var(--persona-ink);
   font: 500 1.15rem/1.4 var(--persona-body);
+  text-transform: none;
   clip-path: polygon(0 0, 100% 0, calc(100% - 9px) calc(100% - 7px), 46% calc(100% - 2px), 7px 100%);
 }
 

@@ -1,6 +1,6 @@
 .persona-countdown { width: fit-content; max-width: 100%; font-size: 1rem; }
-.persona-countdown > .persona-label { font: 400 1.25em/1.3 var(--persona-display); }
-.persona-countdown > div { display: flex; align-items: center; margin-top: 0.35rem; font: 400 5.8em/1 var(--persona-display); font-variant-numeric: tabular-nums; filter: drop-shadow(0.06em 0.07em 0 var(--persona-deep)); }
+.persona-countdown > .persona-label { font: 400 1.25em/1.3 var(--persona-display); text-transform: uppercase; }
+.persona-countdown > div { display: flex; align-items: center; margin-top: 0.35rem; font: 400 5.8em/1 var(--persona-display); text-transform: uppercase; font-variant-numeric: tabular-nums; filter: drop-shadow(0.06em 0.07em 0 var(--persona-deep)); }
 
 .persona-countdown > div > span {
   position: relative;

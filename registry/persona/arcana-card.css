@@ -41,12 +41,13 @@
   padding: 0.24em 0.7em 0.32em 0.5em;
   background: var(--persona-paper);
   font: 400 10cqi/1 var(--persona-display);
+  text-transform: uppercase;
   clip-path: polygon(0 0, 100% 0, 84% 100%, 0 90%);
 }
 
 .persona-arcana__name { position: absolute; right: 0; bottom: 11.5cqi; left: 0; display: grid; justify-items: start; gap: 0.6cqi; padding: 0 5cqi; }
 .persona-arcana__name strong { margin-left: -5cqi; padding: 0.1em 0.8em 0.16em 5cqi; background: var(--persona-main); color: var(--persona-on-main); font: 400 13.5cqi/1.1 var(--persona-display); text-transform: uppercase; white-space: nowrap; clip-path: polygon(0 8%, 100% 0, 94% 100%, 0 92%); rotate: -3deg; }
-.persona-arcana__name span { font: 700 7cqi/1.15 var(--persona-body); }
+.persona-arcana__name span { font: 700 7cqi/1.15 var(--persona-body); text-transform: none; }
 
 .persona-arcana__rank { position: absolute; bottom: 4.5cqi; left: 5cqi; display: flex; gap: 0.6cqi; }
 .persona-arcana__rank i { width: 7cqi; aspect-ratio: 1; background: var(--persona-ink); opacity: 0.18; clip-path: polygon(50% 0, 62% 35%, 100% 37%, 70% 59%, 81% 96%, 50% 74%, 19% 96%, 30% 59%, 0 37%, 38% 35%); }
@@ -79,7 +80,7 @@
   background: repeating-conic-gradient(from 3deg at 50% 118%, color-mix(in srgb, var(--persona-deep) 55%, var(--persona-ink)) 0 5deg, var(--persona-ink) 5deg 10deg);
 }
 
-.persona-spread__ghost { position: absolute; z-index: 0; top: 50%; left: 50%; color: var(--persona-main); font: 400 58cqi/1 var(--persona-display); white-space: nowrap; transform: translate(-50%, -54%) skewX(-9deg); }
+.persona-spread__ghost { position: absolute; z-index: 0; top: 50%; left: 50%; color: var(--persona-main); font: 400 58cqi/1 var(--persona-display); text-transform: uppercase; white-space: nowrap; transform: translate(-50%, -54%) skewX(-9deg); }
 
 .persona-spread > button {
   position: absolute;

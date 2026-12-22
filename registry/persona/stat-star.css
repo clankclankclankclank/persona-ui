@@ -32,6 +32,7 @@
   background: var(--persona-paper);
   color: var(--persona-ink);
   font: 400 1.15rem/1.3 var(--persona-display);
+  text-transform: uppercase;
   white-space: nowrap;
   clip-path: polygon(0 8%, 100% 0, 97% 92%, 4% 100%);
   transform: translate(-50%, -50%) rotate(-4deg);

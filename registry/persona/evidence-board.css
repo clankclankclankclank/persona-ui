@@ -2,7 +2,7 @@
 /* Chalk marks from the last case. */
 .persona-board::before { content: ""; position: absolute; z-index: 0; inset: 0; background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 8cqi), repeating-linear-gradient(rgb(255 255 255 / 0.07) 0 1px, transparent 1px 8cqi); rotate: -2deg; scale: 1.1; }
 
-.persona-board button { position: absolute; width: clamp(6.2rem, 23cqi, 17rem); padding: 0.45rem 0.45rem 0.3rem; border: 0; background: var(--persona-paper); color: var(--persona-ink); font: 400 clamp(0.85rem, 1.9cqi, 1.4rem)/1.15 var(--persona-display); text-align: left; cursor: grab; touch-action: none; translate: -50% -0.7rem; rotate: var(--lean); transform-origin: 50% 0.7rem; box-shadow: 0.5rem 0.6rem 0 rgb(0 0 0 / 0.5); transition: rotate 0.25s cubic-bezier(0.2, 1.8, 0.4, 1), scale 0.2s var(--persona-snap); }
+.persona-board button { position: absolute; width: clamp(6.2rem, 23cqi, 17rem); padding: 0.45rem 0.45rem 0.3rem; border: 0; background: var(--persona-paper); color: var(--persona-ink); font: 400 clamp(0.85rem, 1.9cqi, 1.4rem)/1.15 var(--persona-display); text-transform: uppercase; text-align: left; cursor: grab; touch-action: none; translate: -50% -0.7rem; rotate: var(--lean); transform-origin: 50% 0.7rem; box-shadow: 0.5rem 0.6rem 0 rgb(0 0 0 / 0.5); transition: rotate 0.25s cubic-bezier(0.2, 1.8, 0.4, 1), scale 0.2s var(--persona-snap); }
 .persona-board button:is(:hover, :focus-visible) { rotate: calc(var(--lean) * -0.4); }
 .persona-board button:focus-visible { outline: 4px solid var(--persona-main); outline-offset: 3px; }
 .persona-board button:active { cursor: grabbing; scale: 1.06; }

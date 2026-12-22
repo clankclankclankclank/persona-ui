@@ -6,11 +6,12 @@
   border-collapse: separate;
   border-spacing: 0 0.4rem;
   font: 500 1.2rem/1.3 var(--persona-body);
+  text-transform: none;
   font-variant-numeric: tabular-nums;
 }
 
 .persona-table thead tr { background: var(--persona-ink); color: var(--persona-paper); clip-path: polygon(0 0, 100% 0.2rem, calc(100% - 0.7rem) 100%, 0.3rem calc(100% - 0.15rem)); }
-.persona-table th { padding: 0.35rem 1.1rem 0.45rem; font: 400 1.05rem/1.3 var(--persona-display); text-align: start; white-space: nowrap; }
+.persona-table th { padding: 0.35rem 1.1rem 0.45rem; font: 400 1.05rem/1.3 var(--persona-display); text-transform: uppercase; text-align: start; white-space: nowrap; }
 
 .persona-table tbody tr {
   background: linear-gradient(100deg, var(--persona-main) 50%, transparent 0) 100% 0 / 220% 100% no-repeat, var(--persona-paper);
@@ -24,7 +25,7 @@
 /* Red slashes across the row you're on. */
 .persona-table tbody tr:hover { background-position: 0 0; color: var(--persona-on-main); }
 .persona-table td { padding: 0.6rem 1.1rem 0.65rem; }
-.persona-table td:first-child { font: 400 1.25rem/1.2 var(--persona-display); }
+.persona-table td:first-child { font: 400 1.25rem/1.2 var(--persona-display); text-transform: uppercase; }
 
 @media (prefers-reduced-motion: reduce) {
   .persona-table tbody tr { transition: none; }

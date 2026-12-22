@@ -1,4 +1,4 @@
-.persona-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font: 400 1.35rem/1 var(--persona-display); }
+.persona-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; font: 400 1.35rem/1 var(--persona-display); text-transform: uppercase; }
 
 .persona-pages button {
   position: relative;

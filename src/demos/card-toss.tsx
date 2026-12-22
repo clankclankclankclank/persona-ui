@@ -20,9 +20,9 @@ export default function CardTossDemo() {
           id: job.id,
           label: `${job.title}, pays ${job.pay}`,
           content: (
-            <div style={{ background: `linear-gradient(transparent 45%, var(--persona-ink) 78%), url(${job.src}) 50% / cover`, backgroundBlendMode: "normal, multiply", backgroundColor: "var(--persona-main)", display: "grid", alignContent: "end", boxSizing: "border-box", padding: "0.8rem", color: "var(--persona-paper)", font: "400 2.3rem/1.05 var(--persona-display)", textAlign: "left" }}>
+            <div style={{ background: `linear-gradient(transparent 45%, var(--persona-ink) 78%), url(${job.src}) 50% / cover`, backgroundBlendMode: "normal, multiply", backgroundColor: "var(--persona-main)", display: "grid", alignContent: "end", boxSizing: "border-box", padding: "0.8rem", color: "var(--persona-paper)", font: "400 2.3rem/1.05 var(--persona-display)", textTransform: "uppercase", textAlign: "left" }}>
               {job.title}
-              <span style={{ font: "700 1.15rem var(--persona-body)" }}>Pays {job.pay}</span>
+              <span style={{ font: "700 1.15rem var(--persona-body)", textTransform: "none" }}>Pays {job.pay}</span>
             </div>
           ),
         }))}

@@ -118,10 +118,11 @@
   background: var(--persona-paper);
   color: var(--persona-ink);
   font: 500 max(0.95rem, 2cqi)/1.25 var(--persona-body);
+  text-transform: none;
   clip-path: polygon(1.6cqi 0, 100% 0, 100% 100%, 0 100%);
 }
 
-.persona-wheel__hint b { flex: none; padding: 0 0.5em; background: var(--persona-main); color: var(--persona-on-main); font: 400 1em/1.4 var(--persona-display); }
+.persona-wheel__hint b { flex: none; padding: 0 0.5em; background: var(--persona-main); color: var(--persona-on-main); font: 400 1em/1.4 var(--persona-display); text-transform: uppercase; }
 
 @media (prefers-reduced-motion: no-preference) {
   .persona-wheel__icon { animation: persona-wheel-icon 0.4s var(--persona-snap); }

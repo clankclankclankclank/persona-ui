@@ -20,4 +20,4 @@
   calc(var(--x) - var(--r) * 1) calc(var(--y) - var(--r) * 0.16), calc(var(--x) - var(--r) * 0.44) calc(var(--y) - var(--r) * 0.24),
   calc(var(--x) - var(--r) * 0.6) calc(var(--y) - var(--r) * 0.82), calc(var(--x) - var(--r) * 0.16) calc(var(--y) - var(--r) * 0.44)); }
 
-.persona-print figcaption { position: absolute; bottom: -0.9rem; left: -0.8rem; max-width: 88%; padding: 0.3em 1.6em 0.4em 1em; background: var(--persona-ink); color: var(--persona-paper); font: 400 clamp(1.2rem, 4.6cqi, 2.2rem)/1.15 var(--persona-display); clip-path: polygon(0 12%, 97% 0, 100% 88%, 2% 100%); rotate: -3deg; }
+.persona-print figcaption { position: absolute; bottom: -0.9rem; left: -0.8rem; max-width: 88%; padding: 0.3em 1.6em 0.4em 1em; background: var(--persona-ink); color: var(--persona-paper); font: 400 clamp(1.2rem, 4.6cqi, 2.2rem)/1.15 var(--persona-display); text-transform: uppercase; clip-path: polygon(0 12%, 97% 0, 100% 88%, 2% 100%); rotate: -3deg; }

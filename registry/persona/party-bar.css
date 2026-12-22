@@ -1,4 +1,4 @@
-.persona-party { container-type: inline-size; position: relative; isolation: isolate; width: 100%; color: var(--persona-paper); font: 400 1.1rem/1 var(--persona-display); }
+.persona-party { container-type: inline-size; position: relative; isolation: isolate; width: 100%; color: var(--persona-paper); font: 400 1.1rem/1 var(--persona-display); text-transform: uppercase; }
 .persona-party__row { position: relative; display: flex; align-items: flex-end; gap: 0.4rem; padding: 0.5rem 1.1rem 0.6rem 0; }
 
 /* The strip they stand on. */

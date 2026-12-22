@@ -1,4 +1,4 @@
-.persona-combo { --left: 1; position: relative; display: grid; justify-items: end; gap: 0.3rem; width: max-content; color: var(--persona-paper); font-family: var(--persona-display); line-height: 1; }
+.persona-combo { --left: 1; position: relative; display: grid; justify-items: end; gap: 0.3rem; width: max-content; color: var(--persona-paper); font-family: var(--persona-display); text-transform: uppercase; line-height: 1; }
 .persona-combo[data-idle] { visibility: hidden; }
 
 .persona-combo__count { position: relative; display: flex; align-items: flex-end; gap: 0.4rem; }
@@ -22,7 +22,7 @@
 .persona-combo__shards i:nth-child(3n) { background: var(--persona-paper); }
 
 .persona-combo__word { padding: 0.1em 0.7em 0.16em; background: var(--persona-main); color: var(--persona-on-main); font-size: 1.9rem; font-weight: 400; text-transform: uppercase; clip-path: polygon(4% 0, 100% 10%, 96% 100%, 0 88%); rotate: -4deg; }
-.persona-combo__damage { font: 700 1.15rem/1.2 var(--persona-body); }
+.persona-combo__damage { font: 700 1.15rem/1.2 var(--persona-body); text-transform: none; }
 .persona-combo__timer { width: 100%; height: 0.45rem; background: linear-gradient(90deg, var(--persona-paper) calc(var(--left) * 100%), rgb(255 255 255 / 0.2) 0); transform: skewX(-30deg); }
 
 @media (prefers-reduced-motion: no-preference) {

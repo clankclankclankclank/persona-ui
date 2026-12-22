@@ -1,5 +1,5 @@
 .persona-select { width: min(100%, 18rem); }
-.persona-select > label { display: block; margin-bottom: 0.45rem; font: 400 1.25rem/1.3 var(--persona-display); }
+.persona-select > label { display: block; margin-bottom: 0.45rem; font: 400 1.25rem/1.3 var(--persona-display); text-transform: uppercase; }
 
 .persona-select > div:focus-within { outline: 3px solid var(--persona-paper); outline-offset: 7px; }
 
@@ -12,6 +12,7 @@
   background: none;
   color: inherit;
   font: 400 1.25rem/1.3 var(--persona-display);
+  text-transform: uppercase;
   cursor: pointer;
 }
 

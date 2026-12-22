@@ -3,7 +3,7 @@
 .persona-keypad__board { --u: min(17cqi, 5.6rem); --h: 1.9rem; position: relative; display: grid; grid-template-columns: repeat(3, var(--u)); grid-auto-rows: calc(var(--u) * 0.82); gap: 0.7rem; width: max-content; margin: 0 auto 2.8rem; padding: 0.4rem 0 2.6rem; transform-style: preserve-3d; transform: perspective(70rem) rotateX(46deg) rotateZ(-22deg); }
 .persona-keypad__base { position: absolute; inset: -1rem -1.1rem 1.4rem; background: var(--persona-dots) 0 0 / 10px 10px, var(--persona-main); box-shadow: 0 0 0 6px var(--persona-paper), -1.4rem 1.6rem 0 6px var(--persona-deep); }
 
-.persona-keypad__key { --top: var(--persona-paper); --side: var(--persona-ink); position: relative; padding: 0; border: 0; background: none; color: var(--persona-ink); font: 400 calc(var(--u) * 0.56) / 1 var(--persona-display); transform-style: preserve-3d; rotate: var(--lean, 0deg); transition: transform 0.16s cubic-bezier(0.2, 2.2, 0.4, 1); }
+.persona-keypad__key { --top: var(--persona-paper); --side: var(--persona-ink); position: relative; padding: 0; border: 0; background: none; color: var(--persona-ink); font: 400 calc(var(--u) * 0.56) / 1 var(--persona-display); text-transform: uppercase; transform-style: preserve-3d; rotate: var(--lean, 0deg); transition: transform 0.16s cubic-bezier(0.2, 2.2, 0.4, 1); }
 button.persona-keypad__key { cursor: pointer; }
 .persona-keypad__top { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(130deg, var(--top) 55%, transparent 160%), radial-gradient(circle, rgb(0 0 0 / 0.55) 30%, transparent 34%) 0 0 / 8px 8px, var(--top); box-shadow: inset 0 0 0 4px var(--side); transform: translateZ(var(--h)); }
 /* The two sides you can see: one hangs off the front edge, one off the left. */

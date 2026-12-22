@@ -11,6 +11,7 @@
   isolation: isolate;
   color: var(--persona-ink);
   font: 700 1.05rem/1.25 var(--persona-body);
+  text-transform: none;
   visibility: hidden;
   transform: translateX(-50%) rotate(16deg) scale(0.3);
   transform-origin: 50% 100%;

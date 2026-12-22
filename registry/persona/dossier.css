@@ -1,4 +1,4 @@
-.persona-dossier { container-type: inline-size; position: relative; isolation: isolate; display: grid; grid-template-columns: 34% 1fr; width: 100%; min-height: 30rem; overflow: hidden; background: var(--persona-ink); color: var(--persona-paper); font-family: var(--persona-display); }
+.persona-dossier { container-type: inline-size; position: relative; isolation: isolate; display: grid; grid-template-columns: 34% 1fr; width: 100%; min-height: 30rem; overflow: hidden; background: var(--persona-ink); color: var(--persona-paper); font-family: var(--persona-display); text-transform: uppercase; }
 
 .persona-dossier__side { position: relative; }
 .persona-dossier__side::before,
@@ -41,7 +41,7 @@
 .persona-dossier__skills span { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; background: var(--persona-ink); color: var(--persona-paper); font-size: 1.25rem; rotate: -5deg; }
 .persona-dossier__skills strong { font-size: 1.25rem; font-weight: 400; line-height: 1.2; }
 .persona-dossier__skills em { font-size: 1.05rem; font-style: normal; }
-.persona-dossier__skills p { grid-column: 2 / 4; margin: 0; font: 500 1rem/1.25 var(--persona-body); }
+.persona-dossier__skills p { grid-column: 2 / 4; margin: 0; font: 500 1rem/1.25 var(--persona-body); text-transform: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .persona-dossier dl i { animation: persona-dossier-fill 0.6s steps(12) calc(var(--i) * 80ms) backwards; }

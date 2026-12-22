@@ -5,6 +5,7 @@
   flex-wrap: wrap;
   gap: 0.5rem 0;
   font: 400 1.05rem/1.2 var(--persona-display);
+  text-transform: uppercase;
 }
 
 .persona-segments label,

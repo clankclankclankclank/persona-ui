@@ -12,8 +12,8 @@
 .persona-bar__size::before { inset: -0.7rem -0.45rem 0 0.35rem; background: var(--persona-main); clip-path: polygon(0 1.1rem, 34% 0.2rem, 52% 0.8rem, 100% 0, 92% 44%, 100% 100%, 4% 100%); }
 .persona-bar__size::after { background: linear-gradient(transparent 30%, rgb(0 0 0 / 0.22)), radial-gradient(circle, rgb(0 0 0 / 0.2) 30%, transparent 34%) 0 0 / 8px 8px, var(--persona-paper); clip-path: polygon(0 0.9rem, 46% 0.35rem, 58% 0.75rem, 100% 0, 95% 50%, 100% 100%, 0 100%, 6% 48%); }
 
-.persona-bar__value { position: absolute; z-index: 1; bottom: calc(100% + 0.55rem); left: 50%; font: 400 clamp(1rem, 3.6cqi, 1.35rem)/1 var(--persona-display); white-space: nowrap; translate: -50% 0; rotate: -4deg; }
-.persona-bar__label { position: absolute; z-index: 1; top: calc(100% + 0.85rem); left: 50%; font: 400 clamp(1rem, 3.4cqi, 1.2rem)/1.2 var(--persona-display); translate: -50% 0; white-space: nowrap; }
+.persona-bar__value { position: absolute; z-index: 1; bottom: calc(100% + 0.55rem); left: 50%; font: 400 clamp(1rem, 3.6cqi, 1.35rem)/1 var(--persona-display); text-transform: uppercase; white-space: nowrap; translate: -50% 0; rotate: -4deg; }
+.persona-bar__label { position: absolute; z-index: 1; top: calc(100% + 0.85rem); left: 50%; font: 400 clamp(1rem, 3.4cqi, 1.2rem)/1.2 var(--persona-display); text-transform: uppercase; translate: -50% 0; white-space: nowrap; }
 
 .persona-bar[data-highlight] { z-index: 1; flex: 1.45; }
 .persona-bar[data-highlight] .persona-bar__size::before { background: var(--persona-paper); }

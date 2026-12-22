@@ -20,7 +20,7 @@
 .persona-safe__rim { position: absolute; inset: -1.6cqi; border-radius: 50%; background: var(--persona-ink); transform: translateZ(calc(var(--z) * 0.6rem)); }
 .persona-safe__rim:nth-child(4) { background: var(--persona-paper); inset: -0.6cqi; }
 .persona-safe__dial svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: translateZ(1.9rem); fill: var(--persona-ink); }
-.persona-safe__dial text { font: 400 15px var(--persona-display); }
+.persona-safe__dial text { font: 400 15px var(--persona-display); text-transform: uppercase; }
 .persona-safe__knob { fill: var(--persona-main); }
 .persona-safe__dial:focus-visible .persona-safe__rim:nth-child(4) { inset: -2.6cqi; }
 

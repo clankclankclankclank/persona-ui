@@ -1,4 +1,4 @@
-.persona-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font: 400 1.25rem/1.3 var(--persona-display); }
+.persona-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font: 400 1.25rem/1.3 var(--persona-display); text-transform: uppercase; }
 .persona-crumbs li { position: relative; }
 
 /* Each step is a torn arrow that tucks under the one after it. */

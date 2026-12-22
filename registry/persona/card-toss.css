@@ -14,7 +14,7 @@
 .persona-toss li > b[data-side="right"] { left: -8%; rotate: -9deg; background: var(--persona-paper); color: var(--persona-ink); opacity: calc(var(--way) * 4); }
 
 .persona-toss__keys { display: flex; gap: 1rem; }
-.persona-toss__keys button { min-width: 7.5rem; padding: 0.35em 1.3em 0.45em; border: 0; background: var(--persona-paper); color: var(--persona-ink); font: 400 1.45rem/1.2 var(--persona-display); cursor: pointer; clip-path: polygon(0 50%, 1.1rem 0, 100% 8%, 96% 100%, 1.1rem 92%); transition: translate 0.16s var(--persona-snap); }
+.persona-toss__keys button { min-width: 7.5rem; padding: 0.35em 1.3em 0.45em; border: 0; background: var(--persona-paper); color: var(--persona-ink); font: 400 1.45rem/1.2 var(--persona-display); text-transform: uppercase; cursor: pointer; clip-path: polygon(0 50%, 1.1rem 0, 100% 8%, 96% 100%, 1.1rem 92%); transition: translate 0.16s var(--persona-snap); }
 .persona-toss__keys button + button { background: var(--persona-main); color: var(--persona-on-main); clip-path: polygon(4% 8%, calc(100% - 1.1rem) 0, 100% 50%, calc(100% - 1.1rem) 92%, 0 100%); }
 .persona-toss__keys button:is(:hover, :focus-visible) { translate: -0.5rem 0; outline: none; background: var(--persona-paper); color: var(--persona-ink); text-decoration: underline; text-decoration-thickness: 3px; }
 .persona-toss__keys button + button:is(:hover, :focus-visible) { translate: 0.5rem 0; }
