@@ -3,6 +3,7 @@
 import "./persona.css";
 import "./card-toss.css";
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { cx } from "./cx";
 import { useStill } from "./use-frame";
 
@@ -39,13 +40,17 @@ export function CardToss({ cards, onToss, left = "No", right = "Yes", ratio = 3 
     flying.current = true;
     const way = side === "left" ? -1 : 1;
     const out = card.offsetWidth * 1.6 * way;
-    if (!still)
-      await card
-        .animate({ transform: [getComputedStyle(card).transform, `translate3d(${out}px, ${pull.y * 1.8 - 60}px, 9rem) rotateY(${way * 50}deg) rotate(${way * 38}deg)`], opacity: [1, 1, 0] }, { duration: 340, easing: "cubic-bezier(0.3, 0.1, 0.7, 1)" })
-        .finished.catch(() => {});
+    const flight =
+      !still &&
+      card.animate({ transform: [getComputedStyle(card).transform, `translate3d(${out}px, ${pull.y * 1.8 - 60}px, 9rem) rotateY(${way * 50}deg) rotate(${way * 38}deg)`], opacity: [1, 1, 0] }, { duration: 340, easing: "cubic-bezier(0.3, 0.1, 0.7, 1)", fill: "forwards" });
+    if (flight) await flight.finished.catch(() => {});
     flying.current = false;
-    setPull({ x: 0, y: 0 });
-    setThrown((now) => now + 1);
+    // The pile has to be reordered before the thrown card shows itself again.
+    flushSync(() => {
+      setPull({ x: 0, y: 0 });
+      setThrown((now) => now + 1);
+    });
+    if (flight) flight.cancel();
     onToss?.(cards[thrown % count].id, side);
   }
 
