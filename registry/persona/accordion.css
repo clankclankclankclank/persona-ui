@@ -1,47 +1,66 @@
-.persona-accordion { display: grid; gap: 0.55rem; width: 100%; interpolate-size: allow-keywords; }
+.persona-accordion { display: grid; gap: 0.8rem; width: 100%; padding-right: 0.6rem; interpolate-size: allow-keywords; }
 
 .persona-accordion summary {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  padding: 0.5rem 1.2rem 0.55rem 0.9rem;
-  background: var(--persona-paper);
-  color: var(--persona-ink);
-  font: 400 1.3rem/1.3 var(--persona-display);
+  gap: 0.7rem;
+  padding: 0.5rem 2.4rem 0.6rem 0.5rem;
+  color: var(--persona-paper);
+  font: 400 1.4rem/1.25 var(--persona-display);
   list-style: none;
   cursor: pointer;
-  clip-path: polygon(0 5px, 100% 0, calc(100% - 9px) 100%, 5px calc(100% - 3px));
-  transition: translate 0.14s var(--persona-snap);
+  transition: translate 0.18s cubic-bezier(0.2, 1.5, 0.4, 1), rotate 0.18s cubic-bezier(0.2, 1.5, 0.4, 1);
 }
-
 .persona-accordion summary::-webkit-details-marker { display: none; }
 
-.persona-accordion summary::before {
+/* Two sheets: a paper one that shows as a rim, and an ink one that a coloured blade runs across. */
+.persona-accordion summary::before,
+.persona-accordion summary::after { content: ""; position: absolute; z-index: -2; inset: -4px -6px -5px -4px; background: var(--persona-paper); clip-path: polygon(0 7px, 100% 0, calc(100% - 1.3rem) 52%, calc(100% - 3px) 100%, 5px calc(100% - 3px)); }
+.persona-accordion summary::after { z-index: -1; inset: 0; background: linear-gradient(112deg, var(--persona-main) 50%, var(--persona-ink) 50.2%) 100% 0 / 230% 100% no-repeat; transition: background-position 0.24s cubic-bezier(0.3, 0, 0.1, 1); }
+
+/* The star with an arrow cut into it. */
+.persona-accordion summary > span { flex: 1; }
+.persona-accordion summary > span::before {
   content: "";
-  flex: none;
-  width: 1.1rem;
-  height: 1.1rem;
-  background: var(--persona-main-text);
-  clip-path: polygon(0 0, 100% 50%, 0 100%, 28% 50%);
-  transition: rotate 0.16s var(--persona-snap);
+  float: left;
+  width: 2.3rem;
+  height: 2.3rem;
+  margin: -0.3rem 0.7rem -0.4rem 0;
+  background: linear-gradient(var(--persona-ink) 0 0) 50% 50% / 0.3rem 1rem no-repeat, linear-gradient(var(--persona-ink) 0 0) 50% 50% / 1rem 0.3rem no-repeat, var(--persona-paper);
+  clip-path: polygon(50% 0, 60% 22%, 84% 8%, 78% 33%, 100% 42%, 80% 58%, 94% 82%, 68% 78%, 58% 100%, 42% 80%, 18% 94%, 24% 68%, 0 58%, 21% 42%, 8% 16%, 34% 24%);
+  transition: rotate 0.24s cubic-bezier(0.2, 1.6, 0.4, 1);
 }
 
-.persona-accordion summary:hover { translate: 0.4rem 0; }
+.persona-accordion summary:hover { translate: 0.5rem 0; }
+.persona-accordion summary:is(:hover, :focus-visible)::after { background-position: 62% 0; }
 .persona-accordion summary:focus-visible { outline: none; text-decoration: underline 3px; text-underline-offset: 0.2em; }
-.persona-accordion [open] > summary { background: var(--persona-main); color: var(--persona-on-main); }
-.persona-accordion [open] > summary::before { rotate: 90deg; background: var(--persona-on-main); }
+
+.persona-accordion [open] > summary { z-index: 1; color: var(--persona-on-main); translate: 0.4rem 0; rotate: -1deg; }
+.persona-accordion [open] > summary::after { background-position: 0 0; }
+.persona-accordion [open] > summary > span::before { background: linear-gradient(var(--persona-ink) 0 0) 50% 50% / 1rem 0.3rem no-repeat, var(--persona-paper); rotate: 180deg; }
 
 .persona-accordion details::details-content {
   height: 0;
   overflow: clip;
-  transition: height 0.2s ease-out, content-visibility 0.2s allow-discrete;
+  transition: height 0.22s cubic-bezier(0.2, 0, 0, 1), content-visibility 0.22s allow-discrete;
 }
-
 .persona-accordion details[open]::details-content { height: auto; }
-.persona-accordion details > div { padding: 0.8rem 1.2rem 0.9rem 2.8rem; font: 500 1.15rem/1.4 var(--persona-body); }
+
+/* A sheet that hangs from the strip. */
+.persona-accordion details > div {
+  margin: -0.2rem 1.6rem 0.3rem 1.6rem;
+  padding: 1.1rem 1.5rem 1.2rem;
+  background: linear-gradient(118deg, var(--persona-paper) 62%, transparent 130%), radial-gradient(circle, rgb(0 0 0 / 0.3) 30%, transparent 34%) 0 0 / 8px 8px, var(--persona-paper);
+  color: var(--persona-ink);
+  font: 500 1.15rem/1.4 var(--persona-body);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) calc(100% - 7px), 46% calc(100% - 2px), 7px 100%);
+}
 
 @media (prefers-reduced-motion: reduce) {
   .persona-accordion summary,
-  .persona-accordion summary::before,
+  .persona-accordion summary::after,
+  .persona-accordion summary > span::before,
   .persona-accordion details::details-content { transition: none; }
 }
