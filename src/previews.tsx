@@ -4,6 +4,7 @@ import { CutInEyes } from "@/components/persona/cut-in";
 import { Magpie } from "@/components/persona/magpie";
 import { Mask } from "@/components/persona/masks";
 import { RansomText } from "@/components/persona/ransom-text";
+import { Tooltip } from "@/components/persona/tooltip";
 import { Boundary } from "./boundary";
 import type { Entry } from "./catalog";
 
@@ -50,28 +51,42 @@ const posed: Record<string, ComponentType> = {
     </div>
   ),
   toast: () => (
-    <ol className="persona-toaster" style={{ position: "static" }}>
+    <ol className="persona-toaster" style={{ position: "static", marginLeft: "1.4rem" }}>
       <li className="persona-slab" data-tone="ink">
+        <span className="persona-toaster__star">
+          <Magpie />
+        </span>
         Safe cracked
         <button type="button" />
       </li>
       <li className="persona-slab" data-tone="paper">
+        <span className="persona-toaster__star">
+          <Mask name="owl" />
+        </span>
         You've been spotted
         <button type="button" />
       </li>
     </ol>
   ),
   tooltip: () => (
-    <div className="posed-tip">
-      <span>It's a trap. It's always a trap.</span>
-      <Button tone="paper">Open the red door</Button>
+    <div className="posed-tip" style={{ paddingTop: "4rem" }}>
+      <Tooltip text="It's a trap. It's always a trap.">
+        <Button tone="paper">Open the red door</Button>
+      </Tooltip>
     </div>
+  ),
+  "ransom-text": () => (
+    <RansomText seed={4} style={{ fontSize: "3.6rem", lineHeight: 1, textAlign: "center" }}>
+      Nobody saw us
+    </RansomText>
   ),
   popover: () => (
     <div className="stack">
       <Button>Who's the bird?</Button>
-      <div className="persona-slab" data-tone="paper" style={{ padding: "0.9rem 1.3rem 1rem", rotate: "-1.5deg" }}>
-        She found the crew, not the other way round. Likes shiny things and bad ideas.
+      <div className="persona-popover__body" style={{ position: "relative", inset: 0 }}>
+        <div className="persona-slab" data-tone="paper">
+          She found the crew, not the other way round. Likes shiny things and bad ideas.
+        </div>
       </div>
     </div>
   ),
@@ -79,6 +94,8 @@ const posed: Record<string, ComponentType> = {
 
 export const PosedCutIn = posed["cut-in"];
 export const PosedFinisher = posed.finisher;
+
+const small = ["badge", "breadcrumb", "button", "pagination", "segmented-control", "select", "switch", "toggle-group"];
 
 /** A live, miniature demo. It mounts when it's nearly on screen, and can't be focused or clicked. */
 export function Preview({ entry }: { entry: Entry }) {
@@ -98,7 +115,7 @@ export function Preview({ entry }: { entry: Entry }) {
   }, []);
   const Demo = posed[entry.id] ?? entry.Demo;
   return (
-    <div ref={ref} className="preview" inert data-wide={entry.group === "Showpieces" || undefined}>
+    <div ref={ref} className="preview" inert data-wide={entry.group === "Showpieces" || undefined} data-small={small.includes(entry.id) || undefined}>
       {near && (
         <div>
           <Boundary>
