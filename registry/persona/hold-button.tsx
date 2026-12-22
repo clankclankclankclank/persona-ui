@@ -75,7 +75,12 @@ export function HoldButton({ children, doneLabel = "Done", hold = 1.2, onConfirm
         event.preventDefault();
         if (!event.repeat) press();
       }}
-      onKeyUp={release}
+      onKeyUp={(event) => {
+        // Some browsers click on the way up. That click is prevented, so there is none to wait for.
+        event.preventDefault();
+        pressed.current = false;
+        release();
+      }}
       onBlur={release}
       onClick={() => {
         // Every real press ends in a click too. One that comes alone is from assistive tech.
