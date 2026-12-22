@@ -1,0 +1,20 @@
+.persona-glass { position: relative; isolation: isolate; width: 100%; overflow: hidden; background: var(--persona-ink); color: var(--persona-paper); }
+.persona-glass__pane { position: absolute; z-index: -1; inset: 0; container-type: size; }
+/* Big enough to reach every corner from a hit in any other. */
+.persona-glass svg { position: absolute; width: 230cqmax; height: 230cqmax; translate: -50% -50%; overflow: visible; }
+
+.persona-glass g { transform-box: fill-box; transform-origin: 50% 50%; transform: translate(var(--dx), var(--dy)) rotate(var(--turn)); }
+.persona-glass polygon[data-tone] { fill: var(--persona-main); stroke: var(--persona-paper); stroke-width: 0.22; stroke-linejoin: bevel; }
+.persona-glass polygon[data-tone="1"] { fill: color-mix(in srgb, var(--persona-main) 82%, var(--persona-ink)); }
+.persona-glass polygon[data-tone="2"] { fill: color-mix(in srgb, var(--persona-main) 60%, var(--persona-deep)); }
+.persona-glass polygon[data-tone="3"] { fill: var(--persona-deep); }
+.persona-glass polygon[data-tone="4"] { fill: color-mix(in srgb, var(--persona-main) 86%, var(--persona-paper)); }
+.persona-glass pattern circle { fill: var(--persona-deep); }
+.persona-glass__flash { fill: var(--persona-paper); opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .persona-glass g { animation: persona-glass-crack 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) calc(var(--ring) * 28ms) backwards; }
+  .persona-glass__flash { animation: persona-glass-flash 0.22s steps(3); }
+}
+@keyframes persona-glass-crack { from { transform: none; } 35% { transform: translate(calc(var(--dx) * 2.6), calc(var(--dy) * 2.6)) rotate(calc(var(--turn) * 2.2)); } }
+@keyframes persona-glass-flash { from { opacity: 1; scale: 0.4; } to { opacity: 1; scale: 1.5; } }

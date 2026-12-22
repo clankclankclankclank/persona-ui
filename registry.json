@@ -1581,6 +1581,35 @@
       ]
     },
     {
+      "name": "persona-broken-glass",
+      "type": "registry:block",
+      "title": "Broken Glass",
+      "description": "A pane that shatters from wherever you click.",
+      "categories": [
+        "backgrounds"
+      ],
+      "registryDependencies": [
+        "https://persona-ui-six.vercel.app/r/persona-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/persona/broken-glass.tsx",
+          "type": "registry:component",
+          "target": "@components/persona/broken-glass.tsx"
+        },
+        {
+          "path": "registry/persona/broken-glass.css",
+          "type": "registry:file",
+          "target": "@components/persona/broken-glass.css"
+        },
+        {
+          "path": "registry/persona/paint.ts",
+          "type": "registry:file",
+          "target": "@components/persona/paint.ts"
+        }
+      ]
+    },
+    {
       "name": "persona-all",
       "type": "registry:block",
       "title": "Everything",
@@ -1645,7 +1674,8 @@
         "https://persona-ui-six.vercel.app/r/persona-shout.json",
         "https://persona-ui-six.vercel.app/r/persona-speed-lines.json",
         "https://persona-ui-six.vercel.app/r/persona-star-tunnel.json",
-        "https://persona-ui-six.vercel.app/r/persona-night-city.json"
+        "https://persona-ui-six.vercel.app/r/persona-night-city.json",
+        "https://persona-ui-six.vercel.app/r/persona-broken-glass.json"
       ],
       "files": []
     }
