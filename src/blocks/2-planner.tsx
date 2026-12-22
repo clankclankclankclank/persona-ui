@@ -25,7 +25,7 @@ export default function Planner() {
   const [done, setDone] = useState([0, 1]);
   const [sent, setSent] = useState(false);
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 2fr) minmax(16rem, 1fr)", gap: "1.5rem", padding: "1.5rem", background: "#000" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 22rem), 1fr))", gap: "1.5rem", padding: "1.5rem", background: "#000" }}>
       <RouteMap aria-label="Getaway routes" stations={stations} lines={lines} value={stop} onValueChange={setStop} />
       <div style={{ display: "grid", alignContent: "start", gap: "1.6rem", color: "var(--persona-paper)" }}>
         <Countdown seconds={5400} label="Until the doors lock" />
